@@ -1,555 +1,310 @@
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Diário de Aprendizagem — Técnico de Instalações Elétricas, IEFP Braga" />
-  <title>Diário de Aprendizagem · Técnico de Instalações Elétricas · IEFP Braga</title>
-  <style>
-    :root {
-      --bg: #0a0f1c;
-      --surface: #131a2c;
-      --surface-2: #1a2337;
-      --text: #e8ecf4;
-      --muted: #8b95ab;
-      --accent: #4f8ff7;
-      --accent-2: #22c55e;
-      --accent-soft: rgba(79, 143, 247, 0.14);
-      --border: #232c42;
-      --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
-      --radius: 16px;
-      --radius-sm: 10px;
-    }
-    body.light {
-      --bg: #f4f7fc;
-      --surface: #ffffff;
-      --surface-2: #eef2f9;
-      --text: #0f172a;
-      --muted: #5a677d;
-      --accent: #2563eb;
-      --accent-2: #16a34a;
-      --accent-soft: rgba(37, 99, 235, 0.1);
-      --border: #dde4ef;
-      --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      padding: 24px 16px 80px;
-      transition: background 0.3s ease, color 0.3s ease;
-    }
-    .container { max-width: 1180px; margin: 0 auto; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gonzalo Segovia - Portfólio IEFP</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+            --card-bg: #fff;
+            --primary: #0056b3;
+            --secondary: #6c757d;
+            --border-radius: 12px;
+            --hover-bg: #eef2f5;
+        }
+        body.dark-mode {
+            --bg-color: #121212;
+            --text-color: #e0e0e0;
+            --card-bg: #1e1e1e;
+            --primary: #4da3ff;
+            --secondary: #a0a0a0;
+            --hover-bg: #2a2a2a;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-color); transition: background 0.3s, color 0.3s; line-height: 1.6; }
+        
+        /* Header */
+        header { padding: 3rem 1rem; text-align: center; background: var(--card-bg); border-bottom: 1px solid #ddd; margin-bottom: 2rem; }
+        .profile-img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin-bottom: 1rem; border: 3px solid var(--primary); }
+        h1 { margin-bottom: 0.5rem; color: var(--primary); }
+        .subtitle { color: var(--secondary); font-size: 1.1rem; margin-bottom: 1rem; }
+        
+        /* Stats */
+        .stats-container { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; }
+        .stat-box { background: var(--bg-color); padding: 1rem 2rem; border-radius: var(--border-radius); text-align: center; min-width: 120px; border: 1px solid #ddd; }
+        .stat-box h3 { font-size: 2rem; color: var(--primary); margin-bottom: 0.2rem; }
+        .stat-box p { font-size: 0.9rem; color: var(--secondary); text-transform: uppercase; letter-spacing: 1px; }
 
-    header.perfil {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 20px;
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 24px; margin-bottom: 20px;
-      box-shadow: var(--shadow);
-    }
-    .avatar {
-      position: relative; width: 80px; height: 80px; flex-shrink: 0;
-      border-radius: 50%; overflow: hidden;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 4px 20px rgba(79, 143, 247, 0.3);
-    }
-    .avatar-fallback { font-size: 1.7rem; font-weight: 700; color: #fff; letter-spacing: 0.02em; }
-    .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+        /* Main Container */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 1rem; }
+        section { margin-bottom: 3rem; }
+        section > h2 { border-bottom: 2px solid var(--primary); padding-bottom: 0.5rem; margin-bottom: 1.5rem; font-size: 1.8rem; display: flex; align-items: center; gap: 10px; }
+        
+        /* Diário */
+        .diario-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+        .diario-card { background: var(--card-bg); padding: 1.5rem; border-radius: var(--border-radius); box-shadow: 0 4px 6px rgba(0,0,0,0.05); border-left: 4px solid var(--primary); }
+        .diario-card .date { font-weight: bold; color: var(--primary); margin-bottom: 0.5rem; font-size: 0.9rem; }
+        .diario-card .formador { font-weight: bold; margin-bottom: 1rem; }
+        .diario-card .texto { font-size: 0.95rem; color: var(--secondary); }
 
-    .perfil-info { flex: 1 1 300px; }
-    .perfil-info .badge {
-      display: inline-block; font-size: 0.72rem; font-weight: 600;
-      color: var(--accent); background: var(--accent-soft);
-      padding: 4px 10px; border-radius: 999px;
-      letter-spacing: 0.03em; text-transform: uppercase; margin-bottom: 8px;
-    }
-    .perfil-info h1 { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 2px; }
-    .perfil-info .cargo { color: var(--muted); font-size: 0.92rem; margin-bottom: 6px; }
-    .perfil-info .descricao { color: var(--muted); font-size: 0.88rem; max-width: 600px; }
+        /* Navegador Jerárquico (Evidências) */
+        .navegacion { background: var(--card-bg); border-radius: var(--border-radius); padding: 1.5rem; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .nav-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem; }
+        .nav-breadcrumb { font-size: 1.1rem; font-weight: bold; color: var(--primary); }
+        .btn-volver { background: var(--primary); color: white; border: none; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-weight: bold; display: none; }
+        .btn-volver:hover { opacity: 0.9; }
+        
+        .lista-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; }
+        .item-navegable { background: var(--hover-bg); padding: 1.5rem; border-radius: 8px; cursor: pointer; transition: background 0.2s, transform 0.2s; border: 1px solid #ddd; display: flex; flex-direction: column; align-items: flex-start; }
+        .item-navegable:hover { background: var(--primary); color: white; transform: translateY(-2px); }
+        .item-navegable:hover .item-sub { color: #eee; }
+        .item-navegable h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+        .item-sub { font-size: 0.9rem; color: var(--secondary); }
 
-    .header-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-    button, .btn-link {
-      background: var(--surface-2); color: var(--text);
-      border: 1px solid var(--border); border-radius: var(--radius-sm);
-      padding: 9px 16px; font-size: 0.86rem; font-weight: 600;
-      font-family: inherit; cursor: pointer; text-decoration: none;
-      display: inline-flex; align-items: center; gap: 6px;
-      transition: border-color 0.15s, transform 0.15s, color 0.15s;
-      white-space: nowrap;
-    }
-    button:hover, .btn-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+        /* Galería Final (Fotos) */
+        .galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+        .foto-card { background: var(--card-bg); border-radius: var(--border-radius); overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.1); transition: transform 0.2s; aspect-ratio: 1; }
+        .foto-card:hover { transform: scale(1.02); }
+        .foto-card a { display: block; width: 100%; height: 100%; }
+        .foto-card img { width: 100%; height: 100%; object-fit: cover; }
+        .pdf-card { display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--hover-bg); height: 100%; text-decoration: none; color: var(--text-color); }
+        .pdf-card span { font-size: 3rem; margin-bottom: 0.5rem; }
 
-    .stats {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px; margin-bottom: 28px;
-    }
-    .stat {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius-sm); padding: 16px 18px; box-shadow: var(--shadow);
-    }
-    .stat-valor { font-size: 1.7rem; font-weight: 700; letter-spacing: -0.02em; color: var(--accent); line-height: 1.2; }
-    .stat-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; margin-top: 4px; }
-
-    .seccion { margin-bottom: 36px; }
-    .seccion-header {
-      display: flex; justify-content: space-between; align-items: baseline;
-      gap: 12px; margin-bottom: 16px; padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-    .seccion-titulo { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
-    .seccion-count { font-size: 0.82rem; color: var(--muted); font-weight: 500; }
-
-    .diario-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px;
-    }
-    .diario-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 20px;
-      display: flex; flex-direction: column; gap: 10px;
-      box-shadow: var(--shadow); transition: transform 0.2s, border-color 0.2s;
-    }
-    .diario-card:hover { transform: translateY(-2px); border-color: var(--accent); }
-    .diario-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .diario-fecha {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: var(--accent-soft); color: var(--accent);
-      font-size: 0.8rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
-    }
-    .diario-uc {
-      font-size: 0.72rem; font-weight: 700; background: var(--surface-2);
-      color: var(--text); padding: 3px 8px; border-radius: 6px;
-      border: 1px solid var(--border);
-    }
-    .diario-formador { font-size: 0.85rem; color: var(--muted); font-weight: 500; }
-    .diario-resumen {
-      font-size: 0.93rem; color: var(--text); line-height: 1.65;
-      border-left: 3px solid var(--accent); padding-left: 12px;
-    }
-    .diario-footer {
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 0.78rem; color: var(--muted);
-      border-top: 1px solid var(--border); padding-top: 10px;
-    }
-    .diario-evidencias { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; color: var(--accent); }
-
-    .uc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
-    .uc-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
-    }
-    .uc-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
-    .uc-nombre { font-size: 0.92rem; font-weight: 600; line-height: 1.4; flex: 1; }
-    .uc-curta {
-      font-size: 0.8rem; font-weight: 700; background: var(--accent-soft);
-      color: var(--accent); padding: 3px 9px; border-radius: 6px; white-space: nowrap;
-    }
-    .uc-meta { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted); margin-bottom: 10px; }
-    .uc-progress-bar { width: 100%; height: 6px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
-    .uc-progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      border-radius: 999px; transition: width 0.5s ease;
-    }
-    .uc-formadores { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; }
-    .uc-formador-tag {
-      font-size: 0.7rem; padding: 2px 8px; border-radius: 999px;
-      background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
-    }
-
-    .controls {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 16px; margin-bottom: 20px;
-      display: flex; flex-direction: column; gap: 14px; box-shadow: var(--shadow);
-    }
-    .controls-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .filtros { display: flex; flex-wrap: wrap; gap: 8px; flex: 1; }
-    .filtro-btn {
-      background: var(--surface-2); color: var(--muted);
-      border: 1px solid var(--border); border-radius: 999px;
-      padding: 6px 13px; font-size: 0.82rem; font-weight: 600;
-      font-family: inherit; cursor: pointer; transition: all 0.15s; white-space: nowrap;
-    }
-    .filtro-btn:hover { color: var(--text); border-color: var(--accent); }
-    .filtro-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-
-    .formador-select, .search-input {
-      background: var(--surface-2); color: var(--text);
-      border: 1px solid var(--border); border-radius: var(--radius-sm);
-      padding: 9px 14px; font-size: 0.88rem; font-family: inherit;
-      transition: border-color 0.15s;
-    }
-    .formador-select:focus, .search-input:focus { outline: none; border-color: var(--accent); }
-    .formador-select { min-width: 180px; cursor: pointer; }
-    .search-input { flex: 1; min-width: 220px; }
-
-    .entradas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
-    .entrada-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); overflow: hidden;
-      display: flex; flex-direction: column;
-      box-shadow: var(--shadow); transition: transform 0.2s, border-color 0.2s;
-    }
-    .entrada-card:hover { transform: translateY(-2px); border-color: var(--accent); }
-    .entrada-media {
-      width: 100%; height: 200px; background: var(--surface-2);
-      display: flex; align-items: center; justify-content: center;
-      overflow: hidden; border-bottom: 1px solid var(--border);
-    }
-    .entrada-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
-    .entrada-card:hover .entrada-media img { transform: scale(1.04); }
-    .doc-placeholder { text-align: center; color: var(--muted); padding: 20px; }
-    .doc-ext { display: block; font-size: 2rem; font-weight: 800; color: var(--accent); letter-spacing: -0.02em; margin-bottom: 6px; }
-    .doc-label { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
-
-    .entrada-body { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-    .entrada-meta {
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 8px; font-size: 0.75rem; color: var(--muted); flex-wrap: wrap;
-    }
-    .uc-tag {
-      background: var(--accent-soft); color: var(--accent);
-      font-weight: 700; padding: 2px 9px; border-radius: 999px; font-size: 0.72rem;
-    }
-    .sesion-tag { font-size: 0.72rem; color: var(--muted); }
-    .entrada-titulo { font-size: 1.02rem; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; }
-    .entrada-desc { font-size: 0.87rem; color: var(--muted); flex: 1; line-height: 1.55; }
-    .entrada-footer {
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 8px; padding-top: 10px; border-top: 1px solid var(--border);
-      font-size: 0.76rem; color: var(--muted);
-    }
-    .archivo-nombre {
-      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-      max-width: 60%; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.72rem;
-    }
-    .btn-abrir {
-      background: transparent; color: var(--accent);
-      border: 1px solid var(--accent); border-radius: 8px;
-      padding: 5px 12px; font-size: 0.78rem; font-weight: 600;
-      text-decoration: none; transition: all 0.15s;
-    }
-    .btn-abrir:hover { background: var(--accent); color: #fff; }
-
-    .empty-state {
-      background: var(--surface); border: 1px dashed var(--border);
-      border-radius: var(--radius); padding: 40px 24px;
-      text-align: center; color: var(--muted); font-size: 0.92rem;
-      grid-column: 1 / -1;
-    }
-
-    footer.rodape {
-      margin-top: 60px; padding-top: 24px;
-      border-top: 1px solid var(--border);
-      text-align: center; font-size: 0.8rem; color: var(--muted);
-    }
-
-    @media (max-width: 640px) {
-      header.perfil { flex-direction: column; text-align: center; }
-      .header-actions { justify-content: center; }
-      .perfil-info h1 { font-size: 1.3rem; }
-      .stat-valor { font-size: 1.4rem; }
-      .archivo-nombre { max-width: 55%; }
-    }
-  </style>
+        /* Theme Toggle */
+        .theme-toggle { position: fixed; top: 20px; right: 20px; background: var(--card-bg); border: 1px solid #ddd; padding: 10px; border-radius: 50%; cursor: pointer; font-size: 1.2rem; box-shadow: 0 2px 5px rgba(0,0,0,0.1); z-index: 1000; }
+    </style>
 </head>
 <body>
-  <div class="container">
-    <header class="perfil">
-      <div class="avatar" aria-label="Foto de perfil">
-        <span class="avatar-fallback">GS</span>
-        <img src="perfil.jpg" alt="Foto de perfil" onerror="this.style.display='none'" />
-      </div>
-      <div class="perfil-info">
-        <span class="badge">IEFP Braga · Técnico de Instalações Elétricas</span>
+
+    <button class="theme-toggle" id="themeToggle" title="Alternar modo claro/escuro">🌙</button>
+
+    <header>
+        <!-- Asegúrate de tener perfil.jpg en la raíz -->
+        <img src="perfil.jpg" alt="Foto de Gonzalo Segovia" class="profile-img" onerror="this.style.display='none'">
         <h1>Gonzalo Segovia</h1>
-        <p class="cargo">Formando · Curso de Técnico de Instalações Elétricas</p>
-        <p class="descricao">Diário de aprendizagem com as evidências práticas, sessões e unidades de competência do curso. Atualização automática a partir do repositório GitHub.</p>
-      </div>
-      <div class="header-actions">
-        <a class="btn-link" href="https://github.com/gonzasego/gonzalosegovia.github.io" target="_blank" rel="noopener">Ver Repositório</a>
-        <button id="themeToggle" type="button">Modo Claro</button>
-      </div>
+        <p class="subtitle">IEFP Braga · Técnico de Instalações Elétricas</p>
+        
+        <div class="stats-container" id="stats">
+            <div class="stat-box"><h3 id="stat-evid">-</h3><p>Evidências</p></div>
+            <div class="stat-box"><h3 id="stat-ucs">-</h3><p>UCs</p></div>
+            <div class="stat-box"><h3 id="stat-sessoes">-</h3><p>Sessões</p></div>
+            <div class="stat-box"><h3 id="stat-formadores">-</h3><p>Formadores</p></div>
+        </div>
     </header>
 
-    <section class="stats" id="stats"></section>
+    <main class="container">
+        
+        <section id="diario-section">
+            <h2>Diário de Aprendizagem</h2>
+            <div class="diario-grid" id="diario-grid"></div>
+        </section>
 
-    <section class="seccion">
-      <div class="seccion-header">
-        <h2 class="seccion-titulo">Diário de Aprendizagem</h2>
-        <span class="seccion-count" id="diarioCount"></span>
-      </div>
-      <div class="diario-grid" id="diarioGrid"></div>
-    </section>
+        <section id="evidencias-section">
+            <h2>Explorador de Evidências</h2>
+            <div class="navegacion">
+                <div class="nav-header">
+                    <div class="nav-breadcrumb" id="nav-breadcrumb">Seleciona um Formador</div>
+                    <button class="btn-volver" id="btn-volver">⬅ Voltar</button>
+                </div>
+                <div class="lista-items" id="nav-content"></div>
+                <div class="galeria" id="galeria" style="display: none;"></div>
+            </div>
+        </section>
 
-    <section class="seccion">
-      <div class="seccion-header">
-        <h2 class="seccion-titulo">Unidades de Competência</h2>
-        <span class="seccion-count" id="ucCount"></span>
-      </div>
-      <div class="uc-grid" id="ucGrid"></div>
-    </section>
+    </main>
 
-    <section class="controls">
-      <div class="controls-row">
-        <div class="filtros" id="filtrosContainer"></div>
-      </div>
-      <div class="controls-row">
-        <select class="formador-select" id="formadorSelect">
-          <option value="Todos">Todos os formadores</option>
-        </select>
-        <input type="search" id="buscador" class="search-input" placeholder="Pesquisar montagem, RTIEBT, componente..." />
-      </div>
-    </section>
+    <script>
+        let todosLosDatos = null;
+        
+        // Estado de navegación: 'formadores', 'ucs', 'sessoes', 'fotos'
+        let nivelActual = 'formadores';
+        let seleccionFormador = null;
+        let seleccionUC = null;
+        let seleccionSesion = null;
 
-    <section class="seccion">
-      <div class="seccion-header">
-        <h2 class="seccion-titulo">Evidências</h2>
-        <span class="seccion-count" id="evidenciasCount"></span>
-      </div>
-      <div class="entradas-grid" id="entradasGrid"></div>
-    </section>
+        // DOM
+        const themeToggle = document.getElementById('themeToggle');
+        const navBreadcrumb = document.getElementById('nav-breadcrumb');
+        const btnVolver = document.getElementById('btn-volver');
+        const navContent = document.getElementById('nav-content');
+        const galeria = document.getElementById('galeria');
 
-    <footer class="rodape">
-      <p>Gerado automaticamente a partir do repositório GitHub · Análise com Gemini</p>
-    </footer>
-  </div>
-
-  <script>
-    const META_SESOES_POR_UC = 20;
-
-    let datosGlobal = { ucs: [], formadores: [], entradas: [], resumos_diarios: {} };
-    let ucActiva = "Todas";
-    let formadorActivo = "Todos";
-    let busqueda = "";
-
-    const themeBtn = document.getElementById("themeToggle");
-    themeBtn.addEventListener("click", () => {
-      document.body.classList.toggle("light");
-      themeBtn.textContent = document.body.classList.contains("light") ? "Modo Escuro" : "Modo Claro";
-    });
-
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
-
-    function esImagen(ruta) {
-      return /\.(png|jpe?g|gif|webp)$/i.test(ruta || "");
-    }
-
-    function formatearFecha(iso) {
-      if (!iso) return "";
-      const m = iso.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-      if (m) return `${m[3]}/${m[2]}/${m[1]}`;
-      return iso;
-    }
-
-    function compararPorFecha(a, b) {
-      const da = a.fecha_sesion || "";
-      const db = b.fecha_sesion || "";
-      if (da && db) return db.localeCompare(da);
-      if (da) return -1;
-      if (db) return 1;
-      return (b.fecha_analisis || "").localeCompare(a.fecha_analisis || "");
-    }
-
-    function renderStats() {
-      const totalEvid = datosGlobal.entradas.length;
-      const totalUC = new Set(datosGlobal.entradas.map(e => e.uc).filter(Boolean)).size;
-      const totalSesiones = new Set(datosGlobal.entradas.map(e => e.sesion || "").filter(Boolean)).size;
-      const totalFormadores = new Set(datosGlobal.entradas.map(e => e.formador).filter(Boolean)).size;
-      document.getElementById("stats").innerHTML = `
-        <div class="stat"><div class="stat-valor">${totalEvid}</div><div class="stat-label">Evidências</div></div>
-        <div class="stat"><div class="stat-valor">${totalUC}</div><div class="stat-label">Unidades de Competência</div></div>
-        <div class="stat"><div class="stat-valor">${totalSesiones}</div><div class="stat-label">Sessões Registadas</div></div>
-        <div class="stat"><div class="stat-valor">${totalFormadores}</div><div class="stat-label">Formadores</div></div>
-      `;
-    }
-
-    function renderDiario() {
-      const grid = document.getElementById("diarioGrid");
-      const resumos = Object.values(datosGlobal.resumos_diarios || {}).sort((a, b) =>
-        (b.fecha || "").localeCompare(a.fecha || "")
-      );
-      document.getElementById("diarioCount").textContent = resumos.length
-        ? `${resumos.length} ${resumos.length === 1 ? "sessão registada" : "sessões registadas"}`
-        : "";
-      if (!resumos.length) {
-        grid.innerHTML = `<div class="empty-state">Ainda não existem resumos de sessões. Assim que os primeiros materiais forem analisados, o diário de aprendizagem aparecerá aqui automaticamente.</div>`;
-        return;
-      }
-      grid.innerHTML = resumos.map(r => `
-        <article class="diario-card">
-          <div class="diario-top">
-            <span class="diario-fecha">📅 ${escapeHtml(formatearFecha(r.fecha) || "Sem data")}</span>
-            <span class="diario-uc">${escapeHtml(r.uc_curta || "")}</span>
-          </div>
-          <div class="diario-formador">${escapeHtml(r.formador || "Formador não identificado")}</div>
-          <p class="diario-resumen">${escapeHtml(r.resumen || "")}</p>
-          <div class="diario-footer">
-            <span class="diario-evidencias">${r.num_evidencias || 0} ${r.num_evidencias === 1 ? "evidência" : "evidências"}</span>
-            <span>${escapeHtml(r.sesion || "")}</span>
-          </div>
-        </article>
-      `).join("");
-    }
-
-    function renderUCs() {
-      const grid = document.getElementById("ucGrid");
-      const mapa = new Map();
-      datosGlobal.entradas.forEach(e => {
-        if (!e.uc) return;
-        if (!mapa.has(e.uc)) {
-          mapa.set(e.uc, { uc: e.uc, uc_curta: e.uc_curta || e.uc, sesiones: new Set(), evidencias: 0, formadores: new Set() });
+        // 1. Tema
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            themeToggle.textContent = '☀️';
         }
-        const item = mapa.get(e.uc);
-        if (e.sesion) item.sesiones.add(e.sesion);
-        else if (e.fecha_sesion) item.sesiones.add(e.fecha_sesion);
-        item.evidencias++;
-        if (e.formador) item.formadores.add(e.formador);
-      });
-      const ucs = Array.from(mapa.values()).sort((a, b) => a.uc_curta.localeCompare(b.uc_curta));
-      document.getElementById("ucCount").textContent = ucs.length
-        ? `${ucs.length} ${ucs.length === 1 ? "UC" : "UCs"}`
-        : "";
-      if (!ucs.length) {
-        grid.innerHTML = `<div class="empty-state">Sem unidades de competência registadas.</div>`;
-        return;
-      }
-      grid.innerHTML = ucs.map(u => {
-        const pct = Math.min(100, Math.round((u.sesiones.size / META_SESOES_POR_UC) * 100));
-        return `
-          <div class="uc-card">
-            <div class="uc-card-top">
-              <span class="uc-nombre">${escapeHtml(u.uc)}</span>
-              <span class="uc-curta">${escapeHtml(u.uc_curta)}</span>
-            </div>
-            <div class="uc-meta">
-              <span>${u.sesiones.size} ${u.sesiones.size === 1 ? "sessão" : "sessões"} · ${u.evidencias} ${u.evidencias === 1 ? "evidência" : "evidências"}</span>
-              <span>${pct}%</span>
-            </div>
-            <div class="uc-progress-bar"><div class="uc-progress-fill" style="width: ${pct}%"></div></div>
-            ${u.formadores.size ? `
-              <div class="uc-formadores">
-                ${Array.from(u.formadores).map(f => `<span class="uc-formador-tag">${escapeHtml(f)}</span>`).join("")}
-              </div>
-            ` : ""}
-          </div>
-        `;
-      }).join("");
-    }
-
-    function renderFiltros() {
-      const contenedor = document.getElementById("filtrosContainer");
-      const ucsUnicas = Array.from(new Set(datosGlobal.entradas.map(e => e.uc_curta || e.uc).filter(Boolean))).sort();
-      const opciones = ["Todas", ...ucsUnicas];
-      contenedor.innerHTML = opciones.map(op => {
-        const active = op === ucActiva ? "active" : "";
-        const label = op === "Todas" ? "Todas as UC" : op;
-        return `<button type="button" class="filtro-btn ${active}" data-uc="${escapeHtml(op)}">${escapeHtml(label)}</button>`;
-      }).join("");
-      contenedor.querySelectorAll(".filtro-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          ucActiva = btn.dataset.uc;
-          renderFiltros();
-          renderEntradas();
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            if (document.body.classList.contains('dark-mode')) {
+                localStorage.setItem('theme', 'dark');
+                themeToggle.textContent = '☀️';
+            } else {
+                localStorage.setItem('theme', 'light');
+                themeToggle.textContent = '🌙';
+            }
         });
-      });
-    }
 
-    function renderFormadores() {
-      const select = document.getElementById("formadorSelect");
-      const formadores = Array.from(new Set(datosGlobal.entradas.map(e => e.formador).filter(Boolean))).sort();
-      select.innerHTML = `<option value="Todos">Todos os formadores</option>` +
-        formadores.map(f => `<option value="${escapeHtml(f)}" ${f === formadorActivo ? "selected" : ""}>${escapeHtml(f)}</option>`).join("");
-    }
+        // 2. Cargar datos
+        fetch('datos.json')
+            .then(res => res.json())
+            .then(datos => {
+                todosLosDatos = datos;
+                renderizarEstadisticas(datos);
+                renderizarDiario(datos.resumos_diarios);
+                renderizarNavegacion();
+            })
+            .catch(err => {
+                console.error("Error:", err);
+                navBreadcrumb.textContent = "Erro ao carregar os dados.";
+            });
 
-    function renderEntradas() {
-      const grid = document.getElementById("entradasGrid");
-      const filtradas = datosGlobal.entradas.filter(item => {
-        const coincideUc = ucActiva === "Todas" || (item.uc_curta || item.uc) === ucActiva;
-        const coincideFormador = formadorActivo === "Todos" || item.formador === formadorActivo;
-        const texto = `${item.titulo || ""} ${item.descripcion || ""} ${item.uc || ""} ${item.formador || ""} ${item.archivo || ""}`.toLowerCase();
-        const coincideTexto = !busqueda || texto.includes(busqueda);
-        return coincideUc && coincideFormador && coincideTexto;
-      }).sort(compararPorFecha);
+        // 3. Estadísticas y Diario
+        function renderizarEstadisticas(datos) {
+            document.getElementById('stat-evid').textContent = datos.entradas.length;
+            document.getElementById('stat-ucs').textContent = datos.ucs.length;
+            document.getElementById('stat-formadores').textContent = datos.formadores.length;
+            document.getElementById('stat-sessoes').textContent = new Set(datos.entradas.map(e => e.sessao)).size;
+        }
 
-      document.getElementById("evidenciasCount").textContent = `${filtradas.length} ${filtradas.length === 1 ? "evidência" : "evidências"}`;
+        function renderizarDiario(resumos) {
+            const grid = document.getElementById('diario-grid');
+            if (!resumos || Object.keys(resumos).length === 0) {
+                grid.innerHTML = '<p>Ainda não há registos no diário.</p>';
+                return;
+            }
+            
+            const lista = Object.values(resumos).sort((a, b) => new Date(b.fecha || 0) - new Date(a.fecha || 0));
+            
+            grid.innerHTML = lista.map(item => `
+                <div class="diario-card">
+                    <div class="date">📅 ${formatearFecha(item.fecha) || item.sessao}</div>
+                    <div class="formador">👨‍🏫 ${item.formador}</div>
+                    <div class="texto">${item.resumo || 'Sem resumo.'}</div>
+                </div>
+            `).join('');
+        }
 
-      if (!filtradas.length) {
-        grid.innerHTML = `<div class="empty-state">Não há evidências para este filtro. Envia fotografias ou apontamentos para o repositório para análise automática.</div>`;
-        return;
-      }
+        // 4. Navegador Jerárquico
+        function renderizarNavegacion() {
+            if (!todosLosDatos) return;
+            
+            navContent.style.display = 'grid';
+            galeria.style.display = 'none';
+            btnVolver.style.display = nivelActual === 'formadores' ? 'none' : 'block';
 
-      grid.innerHTML = filtradas.map(item => {
-        const ruta = escapeHtml(item.archivo || "");
-        const ext = (item.archivo || "").split(".").pop().toUpperCase() || "DOC";
-        const mediaHtml = esImagen(item.archivo)
-          ? `<img src="${escapeHtml(item.archivo)}" alt="${escapeHtml(item.titulo)}" loading="lazy" />`
-          : `<div class="doc-placeholder"><span class="doc-ext">${escapeHtml(ext.slice(0, 4))}</span><span class="doc-label">Documento</span></div>`;
-        const ucEtiqueta = item.uc_curta || item.uc || "";
-        return `
-          <article class="entrada-card">
-            <div class="entrada-media">${mediaHtml}</div>
-            <div class="entrada-body">
-              <div class="entrada-meta">
-                <span class="uc-tag">${escapeHtml(ucEtiqueta)}</span>
-                <span class="sesion-tag">${escapeHtml(item.sesion || formatearFecha(item.fecha_sesion) || "")}</span>
-              </div>
-              <h3 class="entrada-titulo">${escapeHtml(item.titulo || "Prática registada")}</h3>
-              <p class="entrada-desc">${escapeHtml(item.descripcion || "")}</p>
-              <div class="entrada-footer">
-                <span class="archivo-nombre" title="${ruta}">${escapeHtml((item.archivo || "").split("/").pop())}</span>
-                <a class="btn-abrir" href="${ruta}" target="_blank" rel="noopener">Abrir</a>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
+            if (nivelActual === 'formadores') {
+                navBreadcrumb.textContent = "Seleciona um Formador";
+                const formadores = todosLosDatos.formadores;
+                navContent.innerHTML = formadores.map(f => {
+                    const count = todosLosDatos.entradas.filter(e => e.formador === f).length;
+                    return `
+                        <div class="item-navegable" onclick="seleccionarFormador('${f}')">
+                            <h3>👨‍🏫 ${f}</h3>
+                            <span class="item-sub">${count} evidências</span>
+                        </div>
+                    `;
+                }).join('');
+            } 
+            else if (nivelActual === 'ucs') {
+                navBreadcrumb.textContent = `Formador: ${seleccionFormador}`;
+                const ucs = [...new Set(todosLosDatos.entradas.filter(e => e.formador === seleccionFormador).map(e => e.uc))];
+                navContent.innerHTML = ucs.map(uc => {
+                    const count = todosLosDatos.entradas.filter(e => e.formador === seleccionFormador && e.uc === uc).length;
+                    return `
+                        <div class="item-navegable" onclick="seleccionarUC('${uc}')">
+                            <h3>📚 ${uc}</h3>
+                            <span class="item-sub">${count} evidências</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+            else if (nivelActual === 'sessoes') {
+                navBreadcrumb.textContent = `UC: ${seleccionUC}`;
+                const sessoes = [...new Set(todosLosDatos.entradas.filter(e => e.formador === seleccionFormador && e.uc === seleccionUC).map(e => e.sessao))];
+                navContent.innerHTML = sessoes.map(s => {
+                    const count = todosLosDatos.entradas.filter(e => e.formador === seleccionFormador && e.uc === seleccionUC && e.sessao === s).length;
+                    return `
+                        <div class="item-navegable" onclick="seleccionarSesion('${s}')">
+                            <h3>📅 ${s}</h3>
+                            <span class="item-sub">${count} ficheiros</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+            else if (nivelActual === 'fotos') {
+                navBreadcrumb.textContent = `Sessão: ${seleccionSesion}`;
+                navContent.style.display = 'none';
+                galeria.style.display = 'grid';
+                
+                const fotos = todosLosDatos.entradas.filter(e => 
+                    e.formador === seleccionFormador && e.uc === seleccionUC && e.sessao === seleccionSesion
+                );
+                renderizarGaleria(fotos);
+            }
+        }
 
-    document.getElementById("buscador").addEventListener("input", (e) => {
-      busqueda = e.target.value.trim().toLowerCase();
-      renderEntradas();
-    });
-    document.getElementById("formadorSelect").addEventListener("change", (e) => {
-      formadorActivo = e.target.value;
-      renderEntradas();
-    });
+        // 5. Galería final (sin nombres de archivo)
+        function renderizarGaleria(fotos) {
+            galeria.innerHTML = fotos.map(e => {
+                const url = encodeURI(e.ruta);
+                const esPDF = e.tipo === 'pdf' || e.archivo.toLowerCase().endsWith('.pdf');
+                
+                if (esPDF) {
+                    return `
+                        <div class="foto-card">
+                            <a href="${url}" target="_blank" rel="noopener" class="pdf-card">
+                                <span>📄</span>
+                                <p>Documento PDF</p>
+                            </a>
+                        </div>
+                    `;
+                } else {
+                    return `
+                        <div class="foto-card">
+                            <a href="${url}" target="_blank" rel="noopener">
+                                <img src="${url}" loading="lazy" alt="Evidência" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'100%\\' height=\\'100%\\'><text x=\\'50%\\' y=\\'50%\\' font-size=\\'14\\' text-anchor=\\'middle\\' fill=\\'#999\\'>Imagem não encontrada</text></svg>'">
+                            </a>
+                        </div>
+                    `;
+                }
+            }).join('');
+        }
 
-    async function cargarDatos() {
-      try {
-        const resp = await fetch("datos.json?t=" + Date.now());
-        if (!resp.ok) throw new Error("Não foi possível carregar datos.json");
-        const data = await resp.json();
-        datosGlobal = {
-          ucs: Array.isArray(data.ucs) ? data.ucs : [],
-          formadores: Array.isArray(data.formadores) ? data.formadores : [],
-          entradas: Array.isArray(data.entradas) ? data.entradas : [],
-          resumos_diarios: (data.resumos_diarios && typeof data.resumos_diarios === "object") ? data.resumos_diarios : {},
-        };
-      } catch (err) {
-        console.error(err);
-        datosGlobal = { ucs: [], formadores: [], entradas: [], resumos_diarios: {} };
-      }
-      renderStats();
-      renderDiario();
-      renderUCs();
-      renderFiltros();
-      renderFormadores();
-      renderEntradas();
-    }
+        // 6. Funciones de navegación
+        window.seleccionarFormador = function(f) {
+            seleccionFormador = f;
+            nivelActual = 'ucs';
+            renderizarNavegacion();
+        }
 
-    cargarDatos();
-  </script>
+        window.seleccionarUC = function(uc) {
+            seleccionUC = uc;
+            nivelActual = 'sessoes';
+            renderizarNavegacion();
+        }
+
+        window.seleccionarSesion = function(s) {
+            seleccionSesion = s;
+            nivelActual = 'fotos';
+            renderizarNavegacion();
+        }
+
+        btnVolver.addEventListener('click', () => {
+            if (nivelActual === 'ucs') nivelActual = 'formadores';
+            else if (nivelActual === 'sessoes') nivelActual = 'ucs';
+            else if (nivelActual === 'fotos') nivelActual = 'sessoes';
+            renderizarNavegacion();
+        });
+
+        // Utilidad
+        function formatearFecha(fechaStr) {
+            if (!fechaStr) return '';
+            const [y, m, d] = fechaStr.split('-');
+            return `${d}/${m}/${y}`;
+        }
+    </script>
 </body>
 </html>
