@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bitácora de Progreso — Técnico en Instalaciones Eléctricas (IEFP Braga)</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --border: #283548;
+      --tag-bg: rgba(56, 189, 248, 0.12);
+    }
+
+    body.light {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-2: #16a34a;
+      --border: #cbd5e1;
+      --tag-bg: rgba(2, 132, 199, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--tag-bg);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    button, .btn-link {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+
+    button:hover, .btn-link:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .grid-modulos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .modulo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .modulo-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .modulo-count {
+      color: var(--accent);
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .filtros {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filtro-btn.active {
+      background: var(--accent);
+      color: #06101d;
+      border-color: var(--accent);
+    }
+
+    .search-input {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.9rem;
+      min-width: 240px;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .entradas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px;
+    }
+
+    .entrada-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .entrada-media {
+      width: 100%;
+      height: 200px;
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .entrada-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .doc-placeholder {
+      padding: 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .doc-ext {
+      display: inline-block;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .entrada-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .entrada-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .cat-tag {
+      background: var(--tag-bg);
+      color: var(--accent);
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .entrada-titulo {
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .entrada-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .entrada-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+      gap: 8px;
+    }
+
+    .archivo-nombre {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 170px;
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--muted);
+      grid-column: 1 / -1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">IEFP Braga · Técnico de Instalaciones Eléctricas</span>
+        <h1>Registro de Avances, Prácticas y Apuntes</h1>
+        <p class="subtitle">Bitácora técnica actualizada automáticamente con el análisis de archivos subidos al repositorio.</p>
+      </div>
+      <div class="header-actions">
+        <a class="btn-link" href="https://github.com/gonzasego/gonzalosegovia.github.io" target="_blank" rel="noopener">Ver Repositorio</a>
+        <button id="themeToggle" type="button">Modo Claro</button>
+      </div>
+    </header>
+
+    <section class="grid-modulos" id="modulosSummary"></section>
+
+    <section class="controls">
+      <div class="filtros" id="filtrosContainer"></div>
+      <input
+        type="search"
+        id="buscador"
+        class="search-input"
+        placeholder="Buscar montaje, normativa, componente..."
+      />
+    </section>
+
+    <section class="entradas-grid" id="entradasGrid"></section>
+  </div>
+
+  <script>
+    const CATEGORIAS = [
+      "Electrotecnia y AC",
+      "Electrónica Analógica",
+      "Instalaciones y RTIEBT",
+      "Seguridad y Medidas"
+    ];
+
+    const META_POR_CATEGORIA = 10; // Referencia visual para el porcentaje de barra por área
+
+    let todasLasEntradas = [];
+    let categoriaActiva = "Todas";
+
+    // Tema claro / oscuro
+    const themeBtn = document.getElementById("themeToggle");
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("light");
+      themeBtn.textContent = document.body.classList.contains("light") ? "Modo Oscuro" : "Modo Claro";
+    });
+
+    function esImagen(ruta) {
+      return /\.(png|jpe?g|gif|webp)$/i.test(ruta || "");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderModulos(entradas) {
+      const contenedor = document.getElementById("modulosSummary");
+      contenedor.innerHTML = CATEGORIAS.map((cat) => {
+        const count = entradas.filter((e) => e.categoria === cat).length;
+        const pct = Math.min(100, Math.round((count / META_POR_CATEGORIA) * 100));
+        return `
+          <div class="modulo-card">
+            <div class="modulo-top">
+              <span>${escapeHtml(cat)}</span>
+              <span class="modulo-count">${count} reg. (${pct}%)</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderFiltros() {
+      const contenedor = document.getElementById("filtrosContainer");
+      const opciones = ["Todas", ...CATEGORIAS];
+      contenedor.innerHTML = opciones
+        .map((op) => {
+          const active = op === categoriaActiva ? "active" : "";
+          return `<button type="button" class="filtro-btn ${active}" data-cat="${escapeHtml(op)}">${escapeHtml(op)}</button>`;
+        })
+        .join("");
+
+      contenedor.querySelectorAll(".filtro-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          categoriaActiva = btn.dataset.cat;
+          renderFiltros();
+          renderEntradas();
+        });
+      });
+    }
+
+    function renderEntradas() {
+      const query = document.getElementById("buscador").value.trim().toLowerCase();
+      const grid = document.getElementById("entradasGrid");
+
+      const filtradas = todasLasEntradas.filter((item) => {
+        const coincideCat = categoriaActiva === "Todas" || item.categoria === categoriaActiva;
+        const texto = `${item.titulo || ""} ${item.descripcion || ""} ${item.categoria || ""} ${item.archivo || ""}`.toLowerCase();
+        const coincideTexto = !query || texto.includes(query);
+        return coincideCat && coincideTexto;
+      });
+
+      if (!filtradas.length) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            No hay registros que coincidan con el filtro actual. Sube fotos o apuntes al repositorio y se analizarán automáticamente.
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtradas
+        .slice()
+        .reverse()
+        .map((item) => {
+          const ruta = escapeHtml(item.archivo || "");
+          const ext = (ruta.split(".").pop() || "ARCHIVO").toUpperCase();
+          const mediaHtml = esImagen(ruta)
+            ? `<img src="${ruta}" alt="${escapeHtml(item.titulo)}" loading="lazy" />`
+            : `<div class="doc-placeholder"><span class="doc-ext">${escapeHtml(ext)}</span><div>Documento técnico</div></div>`;
+
+          return `
+            <article class="entrada-card">
+              <div class="entrada-media">${mediaHtml}</div>
+              <div class="entrada-body">
+                <div class="entrada-meta">
+                  <span class="cat-tag">${escapeHtml(item.categoria || "Seguridad y Medidas")}</span>
+                  <span>${escapeHtml(item.fecha || "")}</span>
+                </div>
+                <h2 class="entrada-titulo">${escapeHtml(item.titulo || "Práctica registrada")}</h2>
+                <p class="entrada-desc">${escapeHtml(item.descripcion || "")}</p>
+                <div class="entrada-footer">
+                  <span class="archivo-nombre" title="${ruta}">${ruta}</span>
+                  <a class="btn-link" href="${ruta}" target="_blank" rel="noopener">Abrir</a>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    document.getElementById("buscador").addEventListener("input", renderEntradas);
+
+    async function cargarDatos() {
+      try {
+        const resp = await fetch("datos.json?t=" + Date.now());
+        if (!resp.ok) throw new Error("No se encontró datos.json");
+        const data = await resp.json();
+        todasLasEntradas = Array.isArray(data.entradas) ? data.entradas : [];
+      } catch (err) {
+        todasLasEntradas = [];
+      }
+      renderModulos(todasLasEntradas);
+      renderFiltros();
+      renderEntradas();
+    }
+
+    cargarDatos();
+  </script>
+</body>
+</html>
