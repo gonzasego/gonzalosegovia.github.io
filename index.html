@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="pt-PT">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bitácora de Progreso — Técnico en Instalaciones Eléctricas (IEFP Braga)</title>
+  <title>Registo de Progresso — Técnico de Instalações Elétricas (IEFP Braga)</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -103,21 +103,21 @@
       transform: translateY(-1px);
     }
 
-    .grid-modulos {
+    .grid-uc {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 14px;
       margin-bottom: 24px;
     }
 
-    .modulo-card {
+    .uc-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
     }
 
-    .modulo-top {
+    .uc-top {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
@@ -127,7 +127,7 @@
       font-weight: 600;
     }
 
-    .modulo-count {
+    .uc-count {
       color: var(--accent);
       font-size: 0.82rem;
       white-space: nowrap;
@@ -176,7 +176,7 @@
       border-radius: 10px;
       padding: 9px 14px;
       font-size: 0.9rem;
-      min-width: 240px;
+      min-width: 250px;
     }
 
     .search-input:focus {
@@ -248,7 +248,7 @@
       color: var(--muted);
     }
 
-    .cat-tag {
+    .uc-tag {
       background: var(--tag-bg);
       color: var(--accent);
       font-weight: 600;
@@ -300,17 +300,17 @@
   <div class="container">
     <header>
       <div>
-        <span class="badge">IEFP Braga · Técnico de Instalaciones Eléctricas</span>
-        <h1>Registro de Avances, Prácticas y Apuntes</h1>
-        <p class="subtitle">Bitácora técnica actualizada automáticamente con el análisis de archivos subidos al repositorio.</p>
+        <span class="badge">IEFP Braga · Técnico de Instalações Elétricas</span>
+        <h1>Acompanhamento de Progresso por UC</h1>
+        <p class="subtitle">Registo técnico atualizado automaticamente a partir das fotografias e documentos enviados para o repositório.</p>
       </div>
       <div class="header-actions">
-        <a class="btn-link" href="https://github.com/gonzasego/gonzalosegovia.github.io" target="_blank" rel="noopener">Ver Repositorio</a>
+        <a class="btn-link" href="https://github.com/gonzasego/gonzalosegovia.github.io" target="_blank" rel="noopener">Ver Repositório</a>
         <button id="themeToggle" type="button">Modo Claro</button>
       </div>
     </header>
 
-    <section class="grid-modulos" id="modulosSummary"></section>
+    <section class="grid-uc" id="ucSummary"></section>
 
     <section class="controls">
       <div class="filtros" id="filtrosContainer"></div>
@@ -318,7 +318,7 @@
         type="search"
         id="buscador"
         class="search-input"
-        placeholder="Buscar montaje, normativa, componente..."
+        placeholder="Pesquisar montagem, RTIEBT, componente..."
       />
     </section>
 
@@ -326,23 +326,22 @@
   </div>
 
   <script>
-    const CATEGORIAS = [
-      "Electrotecnia y AC",
-      "Electrónica Analógica",
-      "Instalaciones y RTIEBT",
-      "Seguridad y Medidas"
+    const UCS = [
+      "UC 1 - Eletrotecnia e CA",
+      "UC 2 - Eletrónica e Medidas",
+      "UC 3 - Instalações e RTIEBT",
+      "UC 4 - Segurança Elétrica"
     ];
 
-    const META_POR_CATEGORIA = 10; // Referencia visual para el porcentaje de barra por área
+    const META_POR_UC = 10;
 
-    let todasLasEntradas = [];
-    let categoriaActiva = "Todas";
+    let todasAsEntradas = [];
+    let ucAtiva = "Todas";
 
-    // Tema claro / oscuro
     const themeBtn = document.getElementById("themeToggle");
     themeBtn.addEventListener("click", () => {
       document.body.classList.toggle("light");
-      themeBtn.textContent = document.body.classList.contains("light") ? "Modo Oscuro" : "Modo Claro";
+      themeBtn.textContent = document.body.classList.contains("light") ? "Modo Escuro" : "Modo Claro";
     });
 
     function esImagen(ruta) {
@@ -357,16 +356,16 @@
         .replace(/"/g, "&quot;");
     }
 
-    function renderModulos(entradas) {
-      const contenedor = document.getElementById("modulosSummary");
-      contenedor.innerHTML = CATEGORIAS.map((cat) => {
-        const count = entradas.filter((e) => e.categoria === cat).length;
-        const pct = Math.min(100, Math.round((count / META_POR_CATEGORIA) * 100));
+    function renderUCs(entradas) {
+      const contenedor = document.getElementById("ucSummary");
+      contenedor.innerHTML = UCS.map((uc) => {
+        const count = entradas.filter((e) => e.uc === uc).length;
+        const pct = Math.min(100, Math.round((count / META_POR_UC) * 100));
         return `
-          <div class="modulo-card">
-            <div class="modulo-top">
-              <span>${escapeHtml(cat)}</span>
-              <span class="modulo-count">${count} reg. (${pct}%)</span>
+          <div class="uc-card">
+            <div class="uc-top">
+              <span>${escapeHtml(uc)}</span>
+              <span class="uc-count">${count} reg. (${pct}%)</span>
             </div>
             <div class="progress-bar">
               <div class="progress-fill" style="width: ${pct}%"></div>
@@ -378,17 +377,18 @@
 
     function renderFiltros() {
       const contenedor = document.getElementById("filtrosContainer");
-      const opciones = ["Todas", ...CATEGORIAS];
+      const opciones = ["Todas", ...UCS];
       contenedor.innerHTML = opciones
         .map((op) => {
-          const active = op === categoriaActiva ? "active" : "";
-          return `<button type="button" class="filtro-btn ${active}" data-cat="${escapeHtml(op)}">${escapeHtml(op)}</button>`;
+          const active = op === ucAtiva ? "active" : "";
+          const label = op === "Todas" ? "Todas as UC" : op;
+          return `<button type="button" class="filtro-btn ${active}" data-uc="${escapeHtml(op)}">${escapeHtml(label)}</button>`;
         })
         .join("");
 
       contenedor.querySelectorAll(".filtro-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
-          categoriaActiva = btn.dataset.cat;
+          ucAtiva = btn.dataset.uc;
           renderFiltros();
           renderEntradas();
         });
@@ -400,16 +400,16 @@
       const grid = document.getElementById("entradasGrid");
 
       const filtradas = todasLasEntradas.filter((item) => {
-        const coincideCat = categoriaActiva === "Todas" || item.categoria === categoriaActiva;
-        const texto = `${item.titulo || ""} ${item.descripcion || ""} ${item.categoria || ""} ${item.archivo || ""}`.toLowerCase();
+        const coincideUc = ucAtiva === "Todas" || item.uc === ucAtiva;
+        const texto = `${item.titulo || ""} ${item.descripcion || ""} ${item.uc || ""} ${item.archivo || ""}`.toLowerCase();
         const coincideTexto = !query || texto.includes(query);
-        return coincideCat && coincideTexto;
+        return coincideUc && coincideTexto;
       });
 
       if (!filtradas.length) {
         grid.innerHTML = `
           <div class="empty-state">
-            No hay registros que coincidan con el filtro actual. Sube fotos o apuntes al repositorio y se analizarán automáticamente.
+            Ainda não existem registos para este filtro. Envie fotografias ou apontamentos para o repositório para análise automática.
           </div>
         `;
         return;
@@ -420,7 +420,7 @@
         .reverse()
         .map((item) => {
           const ruta = escapeHtml(item.archivo || "");
-          const ext = (ruta.split(".").pop() || "ARCHIVO").toUpperCase();
+          const ext = (ruta.split(".").pop() || "FICHEIRO").toUpperCase();
           const mediaHtml = esImagen(ruta)
             ? `<img src="${ruta}" alt="${escapeHtml(item.titulo)}" loading="lazy" />`
             : `<div class="doc-placeholder"><span class="doc-ext">${escapeHtml(ext)}</span><div>Documento técnico</div></div>`;
@@ -430,10 +430,10 @@
               <div class="entrada-media">${mediaHtml}</div>
               <div class="entrada-body">
                 <div class="entrada-meta">
-                  <span class="cat-tag">${escapeHtml(item.categoria || "Seguridad y Medidas")}</span>
+                  <span class="uc-tag">${escapeHtml(item.uc || "UC 4 - Segurança Elétrica")}</span>
                   <span>${escapeHtml(item.fecha || "")}</span>
                 </div>
-                <h2 class="entrada-titulo">${escapeHtml(item.titulo || "Práctica registrada")}</h2>
+                <h2 class="entrada-titulo">${escapeHtml(item.titulo || "Prática registada")}</h2>
                 <p class="entrada-desc">${escapeHtml(item.descripcion || "")}</p>
                 <div class="entrada-footer">
                   <span class="archivo-nombre" title="${ruta}">${ruta}</span>
@@ -451,13 +451,13 @@
     async function cargarDatos() {
       try {
         const resp = await fetch("datos.json?t=" + Date.now());
-        if (!resp.ok) throw new Error("No se encontró datos.json");
+        if (!resp.ok) throw new Error("Não foi possível carregar datos.json");
         const data = await resp.json();
         todasLasEntradas = Array.isArray(data.entradas) ? data.entradas : [];
       } catch (err) {
         todasLasEntradas = [];
       }
-      renderModulos(todasLasEntradas);
+      renderUCs(todasLasEntradas);
       renderFiltros();
       renderEntradas();
     }
