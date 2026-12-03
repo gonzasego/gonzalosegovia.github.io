@@ -302,7 +302,7 @@
       <div>
         <span class="badge">IEFP Braga · Técnico de Instalações Elétricas</span>
         <h1>Acompanhamento de Progresso por UC</h1>
-        <p class="subtitle">Registo técnico atualizado automaticamente a partir das fotografias e documentos enviados para o repositório.</p>
+        <p class="subtitle">As UC e os registos são atualizados automaticamente a partir da pasta <code>Formacao_IEFP</code> e do repositório.</p>
       </div>
       <div class="header-actions">
         <a class="btn-link" href="https://github.com/gonzasego/gonzalosegovia.github.io" target="_blank" rel="noopener">Ver Repositório</a>
@@ -326,15 +326,9 @@
   </div>
 
   <script>
-    const UCS = [
-      "UC 1 - Eletrotecnia e CA",
-      "UC 2 - Eletrónica e Medidas",
-      "UC 3 - Instalações e RTIEBT",
-      "UC 4 - Segurança Elétrica"
-    ];
-
     const META_POR_UC = 10;
 
+    let listaUcs = [];
     let todasAsEntradas = [];
     let ucAtiva = "Todas";
 
@@ -356,9 +350,21 @@
         .replace(/"/g, "&quot;");
     }
 
-    function renderUCs(entradas) {
+    function obterListaUcs(dataUcs, entradas) {
+      const set = new Set(Array.isArray(dataUcs) ? dataUcs : []);
+      entradas.forEach((e) => {
+        if (e && e.uc) set.add(e.uc);
+      });
+      return Array.from(set);
+    }
+
+    function renderUCs(ucs, entradas) {
       const contenedor = document.getElementById("ucSummary");
-      contenedor.innerHTML = UCS.map((uc) => {
+      if (!ucs.length) {
+        contenedor.innerHTML = "";
+        return;
+      }
+      contenedor.innerHTML = ucs.map((uc) => {
         const count = entradas.filter((e) => e.uc === uc).length;
         const pct = Math.min(100, Math.round((count / META_POR_UC) * 100));
         return `
@@ -375,9 +381,9 @@
       }).join("");
     }
 
-    function renderFiltros() {
+    function renderFiltros(ucs) {
       const contenedor = document.getElementById("filtrosContainer");
-      const opciones = ["Todas", ...UCS];
+      const opciones = ["Todas", ...ucs];
       contenedor.innerHTML = opciones
         .map((op) => {
           const active = op === ucAtiva ? "active" : "";
@@ -389,7 +395,7 @@
       contenedor.querySelectorAll(".filtro-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           ucAtiva = btn.dataset.uc;
-          renderFiltros();
+          renderFiltros(listaUcs);
           renderEntradas();
         });
       });
@@ -399,7 +405,7 @@
       const query = document.getElementById("buscador").value.trim().toLowerCase();
       const grid = document.getElementById("entradasGrid");
 
-      const filtradas = todasLasEntradas.filter((item) => {
+      const filtradas = todasAsEntradas.filter((item) => {
         const coincideUc = ucAtiva === "Todas" || item.uc === ucAtiva;
         const texto = `${item.titulo || ""} ${item.descripcion || ""} ${item.uc || ""} ${item.archivo || ""}`.toLowerCase();
         const coincideTexto = !query || texto.includes(query);
@@ -430,7 +436,7 @@
               <div class="entrada-media">${mediaHtml}</div>
               <div class="entrada-body">
                 <div class="entrada-meta">
-                  <span class="uc-tag">${escapeHtml(item.uc || "UC 4 - Segurança Elétrica")}</span>
+                  <span class="uc-tag">${escapeHtml(item.uc || "")}</span>
                   <span>${escapeHtml(item.fecha || "")}</span>
                 </div>
                 <h2 class="entrada-titulo">${escapeHtml(item.titulo || "Prática registada")}</h2>
@@ -453,12 +459,14 @@
         const resp = await fetch("datos.json?t=" + Date.now());
         if (!resp.ok) throw new Error("Não foi possível carregar datos.json");
         const data = await resp.json();
-        todasLasEntradas = Array.isArray(data.entradas) ? data.entradas : [];
+        todasAsEntradas = Array.isArray(data.entradas) ? data.entradas : [];
+        listaUcs = obterListaUcs(data.ucs, todasAsEntradas);
       } catch (err) {
-        todasLasEntradas = [];
+        todasAsEntradas = [];
+        listaUcs = [];
       }
-      renderUCs(todasLasEntradas);
-      renderFiltros();
+      renderUCs(listaUcs, todasAsEntradas);
+      renderFiltros(listaUcs);
       renderEntradas();
     }
 
