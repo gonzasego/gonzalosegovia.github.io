@@ -1,0 +1,44 @@
+name: Atualizar Progresso com Gemini
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "datos.json"
+      - ".github/**"
+
+permissions:
+  contents: write
+
+jobs:
+  analizar-archivos:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descarregar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar SDK do Google GenAI
+        run: pip install --no-cache-dir google-genai
+
+      - name: Analisar ficheiros novos com Gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/analizar_archivos.py
+
+      - name: Guardar alterações em datos.json
+        run: |
+          if git diff --quiet datos.json; then
+            echo "Sem alterações em datos.json."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add datos.json
+            git commit -m "chore: atualizar registo de progresso por UC"
+            git push
+          fi
