@@ -304,20 +304,11 @@
       return iso;
     }
 
-    function compararPorFecha(a, b) {
-      const da = a.fecha_sesion || "";
-      const db = b.fecha_sesion || "";
-      if (da && db) return db.localeCompare(da);
-      if (da) return -1;
-      if (db) return 1;
-      return (b.fecha_analisis || "").localeCompare(a.fecha_analisis || "");
-    }
-
     // --- Estatísticas ---
     function renderStats() {
       const totalEvid = datosGlobal.entradas.length;
       const totalUC = new Set(datosGlobal.entradas.map(e => e.uc).filter(Boolean)).size;
-      const totalSesiones = new Set(datosGlobal.entradas.map(e => e.sesion || "").filter(Boolean)).size;
+      const totalSesiones = new Set(datosGlobal.entradas.map(e => e.sessao).filter(Boolean)).size;
       const totalFormadores = new Set(datosGlobal.entradas.map(e => e.formador).filter(Boolean)).size;
       document.getElementById("stats").innerHTML = `
         <div class="stat"><div class="stat-valor">${totalEvid}</div><div class="stat-label">Evidências</div></div>
@@ -375,7 +366,7 @@
           mapa.set(e.formador, { nombre: e.formador, ucs: new Set(), evidencias: 0 });
         }
         const item = mapa.get(e.formador);
-        if (e.uc_curta || e.uc) item.ucs.add(e.uc_curta || e.uc);
+        if (e.uc) item.ucs.add(e.uc.split(" - ")[0]); // Pega apenas o código (ex: UC01781)
         item.evidencias++;
       });
       return Array.from(mapa.values()).sort((a, b) => a.nombre.localeCompare(b.nombre));
@@ -389,14 +380,13 @@
         if (!mapa.has(key)) {
           mapa.set(key, {
             uc: e.uc,
-            uc_curta: e.uc_curta || e.uc,
+            uc_curta: e.uc.split(" - ")[0],
             sesiones: new Set(),
             evidencias: 0
           });
         }
         const item = mapa.get(key);
-        if (e.sesion) item.sesiones.add(e.sesion);
-        else if (e.fecha_sesion) item.sesiones.add(e.fecha_sesion);
+        if (e.sessao) item.sesiones.add(e.sessao);
         item.evidencias++;
       });
       return Array.from(mapa.values()).sort((a, b) => a.uc_curta.localeCompare(b.uc_curta));
@@ -407,13 +397,13 @@
       datosGlobal.entradas
         .filter(e => e.formador === formador && e.uc === ucKey)
         .forEach(e => {
-          const key = e.sesion || e.fecha_sesion || "sem-sessao";
+          const key = e.sessao || "sem-sessao";
           if (!sesiones.has(key)) {
             sesiones.set(key, {
-              sesion: e.sesion || "",
-              fecha_sesion: e.fecha_sesion || "",
+              sesion: e.sessao || "",
+              fecha_sesion: e.fecha || "",
               uc: e.uc,
-              uc_curta: e.uc_curta || e.uc,
+              uc_curta: e.uc.split(" - ")[0],
               formador: e.formador,
               evidencias: [],
               resumen: ""
@@ -421,10 +411,12 @@
           }
           const s = sesiones.get(key);
           s.evidencias.push(e);
-          // Tenta obter resumo do dicionário de resumos_diarios
+          
+          // Busca o resumo no formato exato que o Python gera: "Formador||UC||Sessao"
           if (!s.resumen) {
-            const resumen = datosGlobal.resumos_diarios?.[key];
-            if (resumen && resumen.resumen) s.resumen = resumen.resumen;
+            const clave_resumen = `${e.formador}||${e.uc}||${e.sessao}`;
+            const resumen = datosGlobal.resumos_diarios?.[clave_resumen];
+            if (resumen && resumen.resumo) s.resumen = resumen.resumo;
           }
         });
       // Ordena por data descendente
@@ -538,7 +530,7 @@
       const sesion = sesiones.find(s =>
         (s.sesion || s.fecha_sesion || "") === navState.sesion
       );
-      const evidencias = sesion ? sesion.evidencias.slice().sort(compararPorFecha) : [];
+      const evidencias = sesion ? sesion.evidencias.slice() : [];
       countEl.textContent = `${evidencias.length} ${evidencias.length === 1 ? "evidência" : "evidências"}`;
       if (!evidencias.length) {
         cont.innerHTML = `<div class="empty-state">Não há evidências para esta sessão.</div>`;
@@ -546,21 +538,23 @@
       }
       cont.innerHTML = `<div class="entradas-grid">${
         evidencias.map(item => {
-          const ruta = escapeHtml(item.archivo || "");
+          // FIX 404: encodeURI() codifica los espacios y tildes
+          const ruta = encodeURI(item.ruta || "");
           const ext = (item.archivo || "").split(".").pop().toUpperCase() || "DOC";
-          const mediaHtml = esImagen(item.archivo)
-            ? `<img src="${escapeHtml(item.archivo)}" alt="${escapeHtml(item.titulo)}" loading="lazy" />`
+          
+          const mediaHtml = esImagen(item.ruta)
+            ? `<img src="${ruta}" alt="Evidência" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'100%\\' height=\\'100%\\'><text x=\\'50%\\' y=\\'50%\\' font-size=\\'14\\' text-anchor=\\'middle\\' fill=\\'#999\\'>Imagem não encontrada</text></svg>'" />`
             : `<div class="doc-placeholder"><span class="doc-ext">${escapeHtml(ext.slice(0, 4))}</span><span class="doc-label">Documento</span></div>`;
+          
           return `
             <article class="entrada-card">
               <div class="entrada-media">${mediaHtml}</div>
               <div class="entrada-body">
                 <div class="entrada-meta">
-                  <span class="uc-tag">${escapeHtml(item.uc_curta || item.uc || "")}</span>
-                  <span class="sesion-tag">${escapeHtml(item.sesion || formatearFecha(item.fecha_sesion) || "")}</span>
+                  <span class="uc-tag">${escapeHtml(item.uc.split(" - ")[0])}</span>
+                  <span class="sesion-tag">${escapeHtml(item.sessao || "")}</span>
                 </div>
-                <h3 class="entrada-titulo">${escapeHtml(item.titulo || "Prática registada")}</h3>
-                <p class="entrada-desc">${escapeHtml(item.descripcion || "")}</p>
+                <!-- Eliminado el nombre real del archivo como pediste -->
                 <div class="entrada-footer">
                   <a class="btn-abrir" href="${ruta}" target="_blank" rel="noopener">Abrir</a>
                 </div>
