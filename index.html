@@ -3,306 +3,272 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Registo de Progresso — Técnico de Instalações Elétricas (IEFP Braga)</title>
+  <meta name="description" content="Diário de Aprendizagem — Técnico de Instalações Elétricas, IEFP Braga" />
+  <title>Diário de Aprendizagem · Técnico de Instalações Elétricas · IEFP Braga</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-2: #1e293b;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
+      --bg: #0a0f1c;
+      --surface: #131a2c;
+      --surface-2: #1a2337;
+      --text: #e8ecf4;
+      --muted: #8b95ab;
+      --accent: #4f8ff7;
       --accent-2: #22c55e;
-      --border: #283548;
-      --tag-bg: rgba(56, 189, 248, 0.12);
+      --accent-soft: rgba(79, 143, 247, 0.14);
+      --border: #232c42;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+      --radius: 16px;
+      --radius-sm: 10px;
     }
-
     body.light {
-      --bg: #f8fafc;
+      --bg: #f4f7fc;
       --surface: #ffffff;
-      --surface-2: #f1f5f9;
+      --surface-2: #eef2f9;
       --text: #0f172a;
-      --muted: #475569;
-      --accent: #0284c7;
+      --muted: #5a677d;
+      --accent: #2563eb;
       --accent-2: #16a34a;
-      --border: #cbd5e1;
-      --tag-bg: rgba(2, 132, 199, 0.1);
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --border: #dde4ef;
+      --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
+    html { scroll-behavior: smooth; }
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, "Helvetica Neue", Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.55;
-      padding: 24px 16px 64px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding: 24px 16px 80px;
+      transition: background 0.3s ease, color 0.3s ease;
     }
+    .container { max-width: 1180px; margin: 0 auto; }
 
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
+    header.perfil {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 20px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px; margin-bottom: 20px;
+      box-shadow: var(--shadow);
     }
-
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      margin-bottom: 24px;
+    .avatar {
+      position: relative; width: 80px; height: 80px; flex-shrink: 0;
+      border-radius: 50%; overflow: hidden;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(79, 143, 247, 0.3);
     }
+    .avatar-fallback { font-size: 1.7rem; font-weight: 700; color: #fff; letter-spacing: 0.02em; }
+    .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
 
-    .badge {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--tag-bg);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
+    .perfil-info { flex: 1 1 300px; }
+    .perfil-info .badge {
+      display: inline-block; font-size: 0.72rem; font-weight: 600;
+      color: var(--accent); background: var(--accent-soft);
+      padding: 4px 10px; border-radius: 999px;
+      letter-spacing: 0.03em; text-transform: uppercase; margin-bottom: 8px;
     }
+    .perfil-info h1 { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 2px; }
+    .perfil-info .cargo { color: var(--muted); font-size: 0.92rem; margin-bottom: 6px; }
+    .perfil-info .descricao { color: var(--muted); font-size: 0.88rem; max-width: 600px; }
 
-    h1 {
-      font-size: 1.65rem;
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
-    }
-
-    .subtitle {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .header-actions {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-    }
-
+    .header-actions { display: flex; gap: 10px; flex-wrap: wrap; }
     button, .btn-link {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 14px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      transition: border-color 0.15s, transform 0.15s;
-    }
-
-    button:hover, .btn-link:hover {
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
-
-    .grid-uc {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-      margin-bottom: 24px;
-    }
-
-    .uc-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-    }
-
-    .uc-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      margin-bottom: 8px;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-
-    .uc-count {
-      color: var(--accent);
-      font-size: 0.82rem;
+      background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 9px 16px; font-size: 0.86rem; font-weight: 600;
+      font-family: inherit; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: border-color 0.15s, transform 0.15s, color 0.15s;
       white-space: nowrap;
     }
+    button:hover, .btn-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
 
-    .progress-bar {
-      width: 100%;
-      height: 8px;
-      background: var(--surface-2);
-      border-radius: 999px;
-      overflow: hidden;
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px; margin-bottom: 28px;
     }
+    .stat {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 16px 18px; box-shadow: var(--shadow);
+    }
+    .stat-valor { font-size: 1.7rem; font-weight: 700; letter-spacing: -0.02em; color: var(--accent); line-height: 1.2; }
+    .stat-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; margin-top: 4px; }
 
-    .progress-fill {
+    .seccion { margin-bottom: 36px; }
+    .seccion-header {
+      display: flex; justify-content: space-between; align-items: baseline;
+      gap: 12px; margin-bottom: 16px; padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .seccion-titulo { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .seccion-count { font-size: 0.82rem; color: var(--muted); font-weight: 500; }
+
+    .diario-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px;
+    }
+    .diario-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px;
+      display: flex; flex-direction: column; gap: 10px;
+      box-shadow: var(--shadow); transition: transform 0.2s, border-color 0.2s;
+    }
+    .diario-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .diario-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .diario-fecha {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--accent-soft); color: var(--accent);
+      font-size: 0.8rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    }
+    .diario-uc {
+      font-size: 0.72rem; font-weight: 700; background: var(--surface-2);
+      color: var(--text); padding: 3px 8px; border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    .diario-formador { font-size: 0.85rem; color: var(--muted); font-weight: 500; }
+    .diario-resumen {
+      font-size: 0.93rem; color: var(--text); line-height: 1.65;
+      border-left: 3px solid var(--accent); padding-left: 12px;
+    }
+    .diario-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.78rem; color: var(--muted);
+      border-top: 1px solid var(--border); padding-top: 10px;
+    }
+    .diario-evidencias { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; color: var(--accent); }
+
+    .uc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .uc-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
+    }
+    .uc-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+    .uc-nombre { font-size: 0.92rem; font-weight: 600; line-height: 1.4; flex: 1; }
+    .uc-curta {
+      font-size: 0.8rem; font-weight: 700; background: var(--accent-soft);
+      color: var(--accent); padding: 3px 9px; border-radius: 6px; white-space: nowrap;
+    }
+    .uc-meta { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted); margin-bottom: 10px; }
+    .uc-progress-bar { width: 100%; height: 6px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+    .uc-progress-fill {
       height: 100%;
       background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      border-radius: 999px;
-      transition: width 0.35s ease;
+      border-radius: 999px; transition: width 0.5s ease;
+    }
+    .uc-formadores { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; }
+    .uc-formador-tag {
+      font-size: 0.7rem; padding: 2px 8px; border-radius: 999px;
+      background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
     }
 
     .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 20px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px; margin-bottom: 20px;
+      display: flex; flex-direction: column; gap: 14px; box-shadow: var(--shadow);
     }
-
-    .filtros {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+    .controls-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .filtros { display: flex; flex-wrap: wrap; gap: 8px; flex: 1; }
+    .filtro-btn {
+      background: var(--surface-2); color: var(--muted);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 6px 13px; font-size: 0.82rem; font-weight: 600;
+      font-family: inherit; cursor: pointer; transition: all 0.15s; white-space: nowrap;
     }
+    .filtro-btn:hover { color: var(--text); border-color: var(--accent); }
+    .filtro-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-    .filtro-btn.active {
-      background: var(--accent);
-      color: #06101d;
-      border-color: var(--accent);
+    .formador-select, .search-input {
+      background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 9px 14px; font-size: 0.88rem; font-family: inherit;
+      transition: border-color 0.15s;
     }
+    .formador-select:focus, .search-input:focus { outline: none; border-color: var(--accent); }
+    .formador-select { min-width: 180px; cursor: pointer; }
+    .search-input { flex: 1; min-width: 220px; }
 
-    .search-input {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 0.9rem;
-      min-width: 250px;
-    }
-
-    .search-input:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    .entradas-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 18px;
-    }
-
+    .entradas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
     .entrada-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+      display: flex; flex-direction: column;
+      box-shadow: var(--shadow); transition: transform 0.2s, border-color 0.2s;
     }
-
+    .entrada-card:hover { transform: translateY(-2px); border-color: var(--accent); }
     .entrada-media {
-      width: 100%;
-      height: 200px;
-      background: var(--surface-2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      border-bottom: 1px solid var(--border);
+      width: 100%; height: 200px; background: var(--surface-2);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; border-bottom: 1px solid var(--border);
     }
+    .entrada-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+    .entrada-card:hover .entrada-media img { transform: scale(1.04); }
+    .doc-placeholder { text-align: center; color: var(--muted); padding: 20px; }
+    .doc-ext { display: block; font-size: 2rem; font-weight: 800; color: var(--accent); letter-spacing: -0.02em; margin-bottom: 6px; }
+    .doc-label { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
 
-    .entrada-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .doc-placeholder {
-      padding: 20px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .doc-ext {
-      display: inline-block;
-      font-weight: 700;
-      font-size: 1rem;
-      color: var(--accent);
-      margin-bottom: 6px;
-    }
-
-    .entrada-body {
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      gap: 10px;
-    }
-
+    .entrada-body { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
     .entrada-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.78rem;
-      color: var(--muted);
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; font-size: 0.75rem; color: var(--muted); flex-wrap: wrap;
     }
-
     .uc-tag {
-      background: var(--tag-bg);
-      color: var(--accent);
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+      font-weight: 700; padding: 2px 9px; border-radius: 999px; font-size: 0.72rem;
     }
-
-    .entrada-titulo {
-      font-size: 1.08rem;
-      font-weight: 700;
-    }
-
-    .entrada-desc {
-      font-size: 0.9rem;
-      color: var(--muted);
-      flex: 1;
-    }
-
+    .sesion-tag { font-size: 0.72rem; color: var(--muted); }
+    .entrada-titulo { font-size: 1.02rem; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; }
+    .entrada-desc { font-size: 0.87rem; color: var(--muted); flex: 1; line-height: 1.55; }
     .entrada-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      font-size: 0.8rem;
-      color: var(--muted);
-      gap: 8px;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; padding-top: 10px; border-top: 1px solid var(--border);
+      font-size: 0.76rem; color: var(--muted);
     }
-
     .archivo-nombre {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      max-width: 170px;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      max-width: 60%; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.72rem;
     }
+    .btn-abrir {
+      background: transparent; color: var(--accent);
+      border: 1px solid var(--accent); border-radius: 8px;
+      padding: 5px 12px; font-size: 0.78rem; font-weight: 600;
+      text-decoration: none; transition: all 0.15s;
+    }
+    .btn-abrir:hover { background: var(--accent); color: #fff; }
 
     .empty-state {
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: 16px;
-      padding: 40px 20px;
-      text-align: center;
-      color: var(--muted);
+      background: var(--surface); border: 1px dashed var(--border);
+      border-radius: var(--radius); padding: 40px 24px;
+      text-align: center; color: var(--muted); font-size: 0.92rem;
       grid-column: 1 / -1;
+    }
+
+    footer.rodape {
+      margin-top: 60px; padding-top: 24px;
+      border-top: 1px solid var(--border);
+      text-align: center; font-size: 0.8rem; color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      header.perfil { flex-direction: column; text-align: center; }
+      .header-actions { justify-content: center; }
+      .perfil-info h1 { font-size: 1.3rem; }
+      .stat-valor { font-size: 1.4rem; }
+      .archivo-nombre { max-width: 55%; }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <header>
-      <div>
+    <header class="perfil">
+      <div class="avatar" aria-label="Foto de perfil">
+        <span class="avatar-fallback">GS</span>
+        <img src="perfil.jpg" alt="Foto de perfil" onerror="this.style.display='none'" />
+      </div>
+      <div class="perfil-info">
         <span class="badge">IEFP Braga · Técnico de Instalações Elétricas</span>
-        <h1>Acompanhamento de Progresso por UC</h1>
-        <p class="subtitle">As UC e os registos são atualizados automaticamente a partir da pasta <code>Formacao_IEFP</code> e do repositório.</p>
+        <h1>Gonzalo Segovia</h1>
+        <p class="cargo">Formando · Curso de Técnico de Instalações Elétricas</p>
+        <p class="descricao">Diário de aprendizagem com as evidências práticas, sessões e unidades de competência do curso. Atualização automática a partir do repositório GitHub.</p>
       </div>
       <div class="header-actions">
         <a class="btn-link" href="https://github.com/gonzasego/gonzalosegovia.github.io" target="_blank" rel="noopener">Ver Repositório</a>
@@ -310,27 +276,56 @@
       </div>
     </header>
 
-    <section class="grid-uc" id="ucSummary"></section>
+    <section class="stats" id="stats"></section>
 
-    <section class="controls">
-      <div class="filtros" id="filtrosContainer"></div>
-      <input
-        type="search"
-        id="buscador"
-        class="search-input"
-        placeholder="Pesquisar montagem, RTIEBT, componente..."
-      />
+    <section class="seccion">
+      <div class="seccion-header">
+        <h2 class="seccion-titulo">Diário de Aprendizagem</h2>
+        <span class="seccion-count" id="diarioCount"></span>
+      </div>
+      <div class="diario-grid" id="diarioGrid"></div>
     </section>
 
-    <section class="entradas-grid" id="entradasGrid"></section>
+    <section class="seccion">
+      <div class="seccion-header">
+        <h2 class="seccion-titulo">Unidades de Competência</h2>
+        <span class="seccion-count" id="ucCount"></span>
+      </div>
+      <div class="uc-grid" id="ucGrid"></div>
+    </section>
+
+    <section class="controls">
+      <div class="controls-row">
+        <div class="filtros" id="filtrosContainer"></div>
+      </div>
+      <div class="controls-row">
+        <select class="formador-select" id="formadorSelect">
+          <option value="Todos">Todos os formadores</option>
+        </select>
+        <input type="search" id="buscador" class="search-input" placeholder="Pesquisar montagem, RTIEBT, componente..." />
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="seccion-header">
+        <h2 class="seccion-titulo">Evidências</h2>
+        <span class="seccion-count" id="evidenciasCount"></span>
+      </div>
+      <div class="entradas-grid" id="entradasGrid"></div>
+    </section>
+
+    <footer class="rodape">
+      <p>Gerado automaticamente a partir do repositório GitHub · Análise com Gemini</p>
+    </footer>
   </div>
 
   <script>
-    const META_POR_UC = 10;
+    const META_SESOES_POR_UC = 20;
 
-    let listaUcs = [];
-    let todasAsEntradas = [];
-    let ucAtiva = "Todas";
+    let datosGlobal = { ucs: [], formadores: [], entradas: [], resumos_diarios: {} };
+    let ucActiva = "Todas";
+    let formadorActivo = "Todos";
+    let busqueda = "";
 
     const themeBtn = document.getElementById("themeToggle");
     themeBtn.addEventListener("click", () => {
@@ -338,135 +333,219 @@
       themeBtn.textContent = document.body.classList.contains("light") ? "Modo Escuro" : "Modo Claro";
     });
 
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
     function esImagen(ruta) {
       return /\.(png|jpe?g|gif|webp)$/i.test(ruta || "");
     }
 
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    function formatearFecha(iso) {
+      if (!iso) return "";
+      const m = iso.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (m) return `${m[3]}/${m[2]}/${m[1]}`;
+      return iso;
     }
 
-    function obterListaUcs(dataUcs, entradas) {
-      const set = new Set(Array.isArray(dataUcs) ? dataUcs : []);
-      entradas.forEach((e) => {
-        if (e && e.uc) set.add(e.uc);
-      });
-      return Array.from(set);
+    function compararPorFecha(a, b) {
+      const da = a.fecha_sesion || "";
+      const db = b.fecha_sesion || "";
+      if (da && db) return db.localeCompare(da);
+      if (da) return -1;
+      if (db) return 1;
+      return (b.fecha_analisis || "").localeCompare(a.fecha_analisis || "");
     }
 
-    function renderUCs(ucs, entradas) {
-      const contenedor = document.getElementById("ucSummary");
-      if (!ucs.length) {
-        contenedor.innerHTML = "";
+    function renderStats() {
+      const totalEvid = datosGlobal.entradas.length;
+      const totalUC = new Set(datosGlobal.entradas.map(e => e.uc).filter(Boolean)).size;
+      const totalSesiones = new Set(datosGlobal.entradas.map(e => e.sesion || "").filter(Boolean)).size;
+      const totalFormadores = new Set(datosGlobal.entradas.map(e => e.formador).filter(Boolean)).size;
+      document.getElementById("stats").innerHTML = `
+        <div class="stat"><div class="stat-valor">${totalEvid}</div><div class="stat-label">Evidências</div></div>
+        <div class="stat"><div class="stat-valor">${totalUC}</div><div class="stat-label">Unidades de Competência</div></div>
+        <div class="stat"><div class="stat-valor">${totalSesiones}</div><div class="stat-label">Sessões Registadas</div></div>
+        <div class="stat"><div class="stat-valor">${totalFormadores}</div><div class="stat-label">Formadores</div></div>
+      `;
+    }
+
+    function renderDiario() {
+      const grid = document.getElementById("diarioGrid");
+      const resumos = Object.values(datosGlobal.resumos_diarios || {}).sort((a, b) =>
+        (b.fecha || "").localeCompare(a.fecha || "")
+      );
+      document.getElementById("diarioCount").textContent = resumos.length
+        ? `${resumos.length} ${resumos.length === 1 ? "sessão registada" : "sessões registadas"}`
+        : "";
+      if (!resumos.length) {
+        grid.innerHTML = `<div class="empty-state">Ainda não existem resumos de sessões. Assim que os primeiros materiais forem analisados, o diário de aprendizagem aparecerá aqui automaticamente.</div>`;
         return;
       }
-      contenedor.innerHTML = ucs.map((uc) => {
-        const count = entradas.filter((e) => e.uc === uc).length;
-        const pct = Math.min(100, Math.round((count / META_POR_UC) * 100));
+      grid.innerHTML = resumos.map(r => `
+        <article class="diario-card">
+          <div class="diario-top">
+            <span class="diario-fecha">📅 ${escapeHtml(formatearFecha(r.fecha) || "Sem data")}</span>
+            <span class="diario-uc">${escapeHtml(r.uc_curta || "")}</span>
+          </div>
+          <div class="diario-formador">${escapeHtml(r.formador || "Formador não identificado")}</div>
+          <p class="diario-resumen">${escapeHtml(r.resumen || "")}</p>
+          <div class="diario-footer">
+            <span class="diario-evidencias">${r.num_evidencias || 0} ${r.num_evidencias === 1 ? "evidência" : "evidências"}</span>
+            <span>${escapeHtml(r.sesion || "")}</span>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderUCs() {
+      const grid = document.getElementById("ucGrid");
+      const mapa = new Map();
+      datosGlobal.entradas.forEach(e => {
+        if (!e.uc) return;
+        if (!mapa.has(e.uc)) {
+          mapa.set(e.uc, { uc: e.uc, uc_curta: e.uc_curta || e.uc, sesiones: new Set(), evidencias: 0, formadores: new Set() });
+        }
+        const item = mapa.get(e.uc);
+        if (e.sesion) item.sesiones.add(e.sesion);
+        else if (e.fecha_sesion) item.sesiones.add(e.fecha_sesion);
+        item.evidencias++;
+        if (e.formador) item.formadores.add(e.formador);
+      });
+      const ucs = Array.from(mapa.values()).sort((a, b) => a.uc_curta.localeCompare(b.uc_curta));
+      document.getElementById("ucCount").textContent = ucs.length
+        ? `${ucs.length} ${ucs.length === 1 ? "UC" : "UCs"}`
+        : "";
+      if (!ucs.length) {
+        grid.innerHTML = `<div class="empty-state">Sem unidades de competência registadas.</div>`;
+        return;
+      }
+      grid.innerHTML = ucs.map(u => {
+        const pct = Math.min(100, Math.round((u.sesiones.size / META_SESOES_POR_UC) * 100));
         return `
           <div class="uc-card">
-            <div class="uc-top">
-              <span>${escapeHtml(uc)}</span>
-              <span class="uc-count">${count} reg. (${pct}%)</span>
+            <div class="uc-card-top">
+              <span class="uc-nombre">${escapeHtml(u.uc)}</span>
+              <span class="uc-curta">${escapeHtml(u.uc_curta)}</span>
             </div>
-            <div class="progress-bar">
-              <div class="progress-fill" style="width: ${pct}%"></div>
+            <div class="uc-meta">
+              <span>${u.sesiones.size} ${u.sesiones.size === 1 ? "sessão" : "sessões"} · ${u.evidencias} ${u.evidencias === 1 ? "evidência" : "evidências"}</span>
+              <span>${pct}%</span>
             </div>
+            <div class="uc-progress-bar"><div class="uc-progress-fill" style="width: ${pct}%"></div></div>
+            ${u.formadores.size ? `
+              <div class="uc-formadores">
+                ${Array.from(u.formadores).map(f => `<span class="uc-formador-tag">${escapeHtml(f)}</span>`).join("")}
+              </div>
+            ` : ""}
           </div>
         `;
       }).join("");
     }
 
-    function renderFiltros(ucs) {
+    function renderFiltros() {
       const contenedor = document.getElementById("filtrosContainer");
-      const opciones = ["Todas", ...ucs];
-      contenedor.innerHTML = opciones
-        .map((op) => {
-          const active = op === ucAtiva ? "active" : "";
-          const label = op === "Todas" ? "Todas as UC" : op;
-          return `<button type="button" class="filtro-btn ${active}" data-uc="${escapeHtml(op)}">${escapeHtml(label)}</button>`;
-        })
-        .join("");
-
-      contenedor.querySelectorAll(".filtro-btn").forEach((btn) => {
+      const ucsUnicas = Array.from(new Set(datosGlobal.entradas.map(e => e.uc_curta || e.uc).filter(Boolean))).sort();
+      const opciones = ["Todas", ...ucsUnicas];
+      contenedor.innerHTML = opciones.map(op => {
+        const active = op === ucActiva ? "active" : "";
+        const label = op === "Todas" ? "Todas as UC" : op;
+        return `<button type="button" class="filtro-btn ${active}" data-uc="${escapeHtml(op)}">${escapeHtml(label)}</button>`;
+      }).join("");
+      contenedor.querySelectorAll(".filtro-btn").forEach(btn => {
         btn.addEventListener("click", () => {
-          ucAtiva = btn.dataset.uc;
-          renderFiltros(listaUcs);
+          ucActiva = btn.dataset.uc;
+          renderFiltros();
           renderEntradas();
         });
       });
     }
 
-    function renderEntradas() {
-      const query = document.getElementById("buscador").value.trim().toLowerCase();
-      const grid = document.getElementById("entradasGrid");
+    function renderFormadores() {
+      const select = document.getElementById("formadorSelect");
+      const formadores = Array.from(new Set(datosGlobal.entradas.map(e => e.formador).filter(Boolean))).sort();
+      select.innerHTML = `<option value="Todos">Todos os formadores</option>` +
+        formadores.map(f => `<option value="${escapeHtml(f)}" ${f === formadorActivo ? "selected" : ""}>${escapeHtml(f)}</option>`).join("");
+    }
 
-      const filtradas = todasAsEntradas.filter((item) => {
-        const coincideUc = ucAtiva === "Todas" || item.uc === ucAtiva;
-        const texto = `${item.titulo || ""} ${item.descripcion || ""} ${item.uc || ""} ${item.archivo || ""}`.toLowerCase();
-        const coincideTexto = !query || texto.includes(query);
-        return coincideUc && coincideTexto;
-      });
+    function renderEntradas() {
+      const grid = document.getElementById("entradasGrid");
+      const filtradas = datosGlobal.entradas.filter(item => {
+        const coincideUc = ucActiva === "Todas" || (item.uc_curta || item.uc) === ucActiva;
+        const coincideFormador = formadorActivo === "Todos" || item.formador === formadorActivo;
+        const texto = `${item.titulo || ""} ${item.descripcion || ""} ${item.uc || ""} ${item.formador || ""} ${item.archivo || ""}`.toLowerCase();
+        const coincideTexto = !busqueda || texto.includes(busqueda);
+        return coincideUc && coincideFormador && coincideTexto;
+      }).sort(compararPorFecha);
+
+      document.getElementById("evidenciasCount").textContent = `${filtradas.length} ${filtradas.length === 1 ? "evidência" : "evidências"}`;
 
       if (!filtradas.length) {
-        grid.innerHTML = `
-          <div class="empty-state">
-            Ainda não existem registos para este filtro. Envie fotografias ou apontamentos para o repositório para análise automática.
-          </div>
-        `;
+        grid.innerHTML = `<div class="empty-state">Não há evidências para este filtro. Envia fotografias ou apontamentos para o repositório para análise automática.</div>`;
         return;
       }
 
-      grid.innerHTML = filtradas
-        .slice()
-        .reverse()
-        .map((item) => {
-          const ruta = escapeHtml(item.archivo || "");
-          const ext = (ruta.split(".").pop() || "FICHEIRO").toUpperCase();
-          const mediaHtml = esImagen(ruta)
-            ? `<img src="${ruta}" alt="${escapeHtml(item.titulo)}" loading="lazy" />`
-            : `<div class="doc-placeholder"><span class="doc-ext">${escapeHtml(ext)}</span><div>Documento técnico</div></div>`;
-
-          return `
-            <article class="entrada-card">
-              <div class="entrada-media">${mediaHtml}</div>
-              <div class="entrada-body">
-                <div class="entrada-meta">
-                  <span class="uc-tag">${escapeHtml(item.uc || "")}</span>
-                  <span>${escapeHtml(item.fecha || "")}</span>
-                </div>
-                <h2 class="entrada-titulo">${escapeHtml(item.titulo || "Prática registada")}</h2>
-                <p class="entrada-desc">${escapeHtml(item.descripcion || "")}</p>
-                <div class="entrada-footer">
-                  <span class="archivo-nombre" title="${ruta}">${ruta}</span>
-                  <a class="btn-link" href="${ruta}" target="_blank" rel="noopener">Abrir</a>
-                </div>
+      grid.innerHTML = filtradas.map(item => {
+        const ruta = escapeHtml(item.archivo || "");
+        const ext = (item.archivo || "").split(".").pop().toUpperCase() || "DOC";
+        const mediaHtml = esImagen(item.archivo)
+          ? `<img src="${escapeHtml(item.archivo)}" alt="${escapeHtml(item.titulo)}" loading="lazy" />`
+          : `<div class="doc-placeholder"><span class="doc-ext">${escapeHtml(ext.slice(0, 4))}</span><span class="doc-label">Documento</span></div>`;
+        const ucEtiqueta = item.uc_curta || item.uc || "";
+        return `
+          <article class="entrada-card">
+            <div class="entrada-media">${mediaHtml}</div>
+            <div class="entrada-body">
+              <div class="entrada-meta">
+                <span class="uc-tag">${escapeHtml(ucEtiqueta)}</span>
+                <span class="sesion-tag">${escapeHtml(item.sesion || formatearFecha(item.fecha_sesion) || "")}</span>
               </div>
-            </article>
-          `;
-        })
-        .join("");
+              <h3 class="entrada-titulo">${escapeHtml(item.titulo || "Prática registada")}</h3>
+              <p class="entrada-desc">${escapeHtml(item.descripcion || "")}</p>
+              <div class="entrada-footer">
+                <span class="archivo-nombre" title="${ruta}">${escapeHtml((item.archivo || "").split("/").pop())}</span>
+                <a class="btn-abrir" href="${ruta}" target="_blank" rel="noopener">Abrir</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
     }
 
-    document.getElementById("buscador").addEventListener("input", renderEntradas);
+    document.getElementById("buscador").addEventListener("input", (e) => {
+      busqueda = e.target.value.trim().toLowerCase();
+      renderEntradas();
+    });
+    document.getElementById("formadorSelect").addEventListener("change", (e) => {
+      formadorActivo = e.target.value;
+      renderEntradas();
+    });
 
     async function cargarDatos() {
       try {
         const resp = await fetch("datos.json?t=" + Date.now());
         if (!resp.ok) throw new Error("Não foi possível carregar datos.json");
         const data = await resp.json();
-        todasAsEntradas = Array.isArray(data.entradas) ? data.entradas : [];
-        listaUcs = obterListaUcs(data.ucs, todasAsEntradas);
+        datosGlobal = {
+          ucs: Array.isArray(data.ucs) ? data.ucs : [],
+          formadores: Array.isArray(data.formadores) ? data.formadores : [],
+          entradas: Array.isArray(data.entradas) ? data.entradas : [],
+          resumos_diarios: (data.resumos_diarios && typeof data.resumos_diarios === "object") ? data.resumos_diarios : {},
+        };
       } catch (err) {
-        todasAsEntradas = [];
-        listaUcs = [];
+        console.error(err);
+        datosGlobal = { ucs: [], formadores: [], entradas: [], resumos_diarios: {} };
       }
-      renderUCs(listaUcs, todasAsEntradas);
-      renderFiltros(listaUcs);
+      renderStats();
+      renderDiario();
+      renderUCs();
+      renderFiltros();
+      renderFormadores();
       renderEntradas();
     }
 
