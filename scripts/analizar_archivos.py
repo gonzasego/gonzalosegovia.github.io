@@ -22,22 +22,23 @@ ARCHIVOS_IGNORADOS = {
     "index.html", "datos.json", "requirements.txt", "README.md", ".gitignore"
 }
 
-CATEGORIAS_VALIDAS = [
-    "Electrotecnia y AC",
-    "Electrónica Analógica",
-    "Instalaciones y RTIEBT",
-    "Seguridad y Medidas",
+UCS_VALIDAS = [
+    "UC 1 - Eletrotecnia e CA",
+    "UC 2 - Eletrónica e Medidas",
+    "UC 3 - Instalações e RTIEBT",
+    "UC 4 - Segurança Elétrica",
 ]
 
 PROMPT_SISTEMA = """
-Eres un asistente técnico de formación profesional en Instalaciones Eléctricas y Electrotecnia (IEFP Braga).
-Analiza el archivo adjunto (que puede ser una foto sin nombre de un montaje, protoboard, multímetro, osciloscopio, cuadro eléctrico o esquema, o un documento/PDF de apuntes) y devuelve ÚNICAMENTE un JSON válido con esta estructura exacta:
+És um assistente técnico de formação profissional na área de Técnico de Instalações Elétricas (IEFP Braga).
+Escreve SEMPRE em português de Portugal (PT-PT).
+Analisa o ficheiro anexado (que pode ser uma fotografia sem nome de uma montagem, breadboard, multímetro, osciloscópio, quadro elétrico ou esquema, ou um documento/PDF de apontamentos) e devolve APENAS um JSON válido com esta estrutura exata:
 {
-  "titulo": "Título técnico breve y claro en español (máximo 8 palabras)",
-  "categoria": "Una de estas opciones exactas: Electrotecnia y AC | Electrónica Analógica | Instalaciones y RTIEBT | Seguridad y Medidas",
-  "descripcion": "Resumen técnico conciso (1 a 2 frases) de lo que se observa o trata el archivo, mencionando componentes, magnitudes, esquemas o normas si son visibles."
+  "titulo": "Título técnico curto e claro em português de Portugal (máximo 8 palavras)",
+  "uc": "Uma destas opções exatas: UC 1 - Eletrotecnia e CA | UC 2 - Eletrónica e Medidas | UC 3 - Instalações e RTIEBT | UC 4 - Segurança Elétrica",
+  "descripcion": "Resumo técnico conciso em português de Portugal (1 a 2 frases) sobre o que se observa ou aborda, indicando componentes, grandezas, esquemas ou normas visíveis."
 }
-No incluyas bloques markdown ni texto adicional fuera del JSON.
+Não inclua blocos markdown nem texto adicional fora do JSON.
 """
 
 
@@ -81,14 +82,14 @@ def analizar_con_gemini(client: genai.Client, ruta: Path) -> dict:
     if ext in {".txt", ".md"}:
         contenido_texto = ruta.read_text(encoding="utf-8", errors="replace")[:15000]
         contents = [
-            f"Nombre original del archivo: {ruta.name}\n\nContenido:\n{contenido_texto}",
+            f"Nome original do ficheiro: {ruta.name}\n\nConteúdo:\n{contenido_texto}",
             PROMPT_SISTEMA,
         ]
     else:
         file_bytes = ruta.read_bytes()
         contents = [
             types.Part.from_bytes(data=file_bytes, mime_type=mime_type),
-            f"Nombre original del archivo: {ruta.name}",
+            f"Nome original do ficheiro: {ruta.name}",
             PROMPT_SISTEMA,
         ]
 
@@ -102,21 +103,21 @@ def analizar_con_gemini(client: genai.Client, ruta: Path) -> dict:
     )
 
     parsed = json.loads(response.text)
-    categoria = parsed.get("categoria", "Seguridad y Medidas")
-    if categoria not in CATEGORIAS_VALIDAS:
-        categoria = "Seguridad y Medidas"
+    uc = parsed.get("uc", "UC 4 - Segurança Elétrica")
+    if uc not in UCS_VALIDAS:
+        uc = "UC 4 - Segurança Elétrica"
 
     return {
         "titulo": str(parsed.get("titulo", ruta.stem)).strip(),
-        "categoria": categoria,
-        "descripcion": str(parsed.get("descripcion", "Archivo técnico registrado en la bitácora.")).strip(),
+        "uc": uc,
+        "descripcion": str(parsed.get("descripcion", "Ficheiro técnico registado na bitácora.")).strip(),
     }
 
 
 def main() -> None:
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
-        print("Error: falta la variable de entorno GEMINI_API_KEY.", file=sys.stderr)
+        print("Erro: falta a variável de ambiente GEMINI_API_KEY.", file=sys.stderr)
         sys.exit(1)
 
     raiz = Path(".").resolve()
@@ -128,7 +129,7 @@ def main() -> None:
     nuevos = [p for p in candidatos if p.relative_to(raiz).as_posix() not in ya_procesados]
 
     if not nuevos:
-        print("No hay archivos nuevos para analizar.")
+        print("Não existem ficheiros novos para analisar.")
         return
 
     client = genai.Client(api_key=api_key)
@@ -136,28 +137,27 @@ def main() -> None:
 
     for ruta in nuevos:
         rel_path = ruta.relative_to(raiz).as_posix()
-        print(f"Analizando: {rel_path}...")
+        print(f"A analisar: {rel_path}...")
         try:
             info = analizar_con_gemini(client, ruta)
             entrada = {
                 "archivo": rel_path,
                 "fecha": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
                 "titulo": info["titulo"],
-                "categoria": info["categoria"],
+                "uc": info["uc"],
                 "descripcion": info["descripcion"],
             }
             data["entradas"].append(entrada)
             hubo_cambios = True
-            print(f"  -> Añadido: {entrada['titulo']} [{entrada['categoria']}]")
+            print(f"  -> Adicionado: {entrada['titulo']} [{entrada['uc']}]")
         except Exception as exc:
-            print(f"  -> Error analizando {rel_path}: {exc}", file=sys.stderr)
+            print(f"  -> Erro ao analisar {rel_path}: {exc}", file=sys.stderr)
 
-        # Pausa breve para respetar límites del nivel gratuito
         time.sleep(4)
 
     if hubo_cambios:
         guardar_datos(ruta_datos, data)
-        print("datos.json actualizado correctamente.")
+        print("datos.json atualizado com sucesso.")
 
 
 if __name__ == "__main__":
