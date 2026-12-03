@@ -12,7 +12,7 @@ from google import genai
 from google.genai import types
 
 CARPETA_IEFP = "Formacao_IEFP"
-MODELO_GEMINI = "gemini-2.5-flash"
+MODELO_GEMINI = "gemini-3.5-flash-lite"
 
 EXTENSIONES_SOPORTADAS = {".jpg", ".jpeg", ".png", ".webp", ".pdf", ".txt", ".md"}
 CARPETAS_IGNORADAS = {".git", ".github", "scripts", "node_modules", "assets"}
