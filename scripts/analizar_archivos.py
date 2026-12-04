@@ -1,236 +1,281 @@
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
-analizar_archivos.py
-Escanea Formacao_IEFP/ y genera datos.json con:
-  - ucs
-  - formadores
-  - entradas (evidencias)
-  - resumos_diarios (generados con Gemini 3.5 Flash Lite)
+Script de análise de evidências do curso Técnico de Instalações Elétricas (IEFP Braga).
+Escaneia Formacao_IEFP/, calcula hashes SHA-256, agrupa por sessões e gera resumos com Gemini.
 """
 
 import os
+import re
 import json
 import hashlib
-import re
 from pathlib import Path
 from datetime import datetime
 
 from google import genai
 from google.genai import types
 
-# ---------------------------------------------------------------------------
-# Configuración
-# ---------------------------------------------------------------------------
-BASE_DIR = Path("Formacao_IEFP")
-DATOS_JSON = Path("datos.json")
-MODELO = "gemini-3.5-flash-lite"
+# ============================================================
+# CONFIGURAÇÃO
+# ============================================================
 
-EXTENSIONES_IMAGEN = {".jpg", ".jpeg", ".png", ".webp", ".gif"}
-EXTENSIONES_PDF = {".pdf"}
-EXTENSIONES_VALIDAS = EXTENSIONES_IMAGEN | EXTENSIONES_PDF
+RAIZ = Path("Formacao_IEFP")
+FICHEIRO_SAIDA = Path("datos.json")
 
-# ---------------------------------------------------------------------------
-# Utilidades
-# ---------------------------------------------------------------------------
-def calcular_hash(ruta: Path) -> str:
-    """SHA-256 del contenido del archivo."""
+EXT_IMAGEM = {".jpg", ".jpeg", ".png", ".gif", ".webp", ".bmp", ".heic"}
+EXT_PDF    = {".pdf"}
+EXT_VIDEO  = {".mp4", ".mov", ".webm", ".avi", ".mkv"}
+EXT_VALIDAS = EXT_IMAGEM | EXT_PDF | EXT_VIDEO
+
+SYSTEM_PROMPT = (
+    "És um redator do Diário de Aprendizagem do IEFP. "
+    "Escreves APENAS um parágrafo corrido em português de Portugal (PT-PT), "
+    "de 3 a 5 frases, sem formatação markdown, sem títulos, sem listas, sem assinatura, "
+    "e NUNCA repetes os metadados da sessão (nome do formador, código da UC ou data). "
+    "Não uses a palavra 'Aqui tens' nem expressões do género. "
+    "Foca-te apenas no que foi feito e nas competências consolidadas."
+)
+
+
+# ============================================================
+# UTILITÁRIOS
+# ============================================================
+
+def sha256(caminho: Path) -> str:
     h = hashlib.sha256()
-    with open(ruta, "rb") as f:
-        for bloque in iter(lambda: f.read(65536), b""):
-            h.update(bloque)
+    with open(caminho, "rb") as f:
+        for bloco in iter(lambda: f.read(65536), b""):
+            h.update(bloco)
     return h.hexdigest()
 
-def cargar_datos_existentes() -> dict:
-    """Carga datos.json y migra formato antiguo si es necesario."""
-    if not DATOS_JSON.exists():
-        return {"ucs": [], "formadores": [], "entradas": [], "resumos_diarios": {}}
 
-    try:
-        with open(DATOS_JSON, "r", encoding="utf-8") as f:
-            datos = json.load(f)
-    except (json.JSONDecodeError, OSError):
-        return {"ucs": [], "formadores": [], "entradas": [], "resumos_diarios": {}}
+def classificar_tipo(sufixo: str) -> str:
+    ext = sufixo.lower()
+    if ext in EXT_IMAGEM: return "imagem"
+    if ext in EXT_PDF:    return "pdf"
+    if ext in EXT_VIDEO:  return "video"
+    return "outro"
 
-    # Migración: si solo tiene "entradas", añadir claves nuevas
-    if "ucs" not in datos:
-        datos["ucs"] = []
-    if "formadores" not in datos:
-        datos["formadores"] = []
-    if "entradas" not in datos:
-        datos["entradas"] = []
-    if "resumos_diarios" not in datos:
-        datos["resumos_diarios"] = {}
 
-    return datos
-
-def parsear_sessao(nombre_carpeta: str):
+def inferir_contexto(caminho: Path) -> dict | None:
     """
-    Extrae la fecha de una carpeta tipo 'Sessão 19-10-2026'.
-    Devuelve (etiqueta, fecha_iso) o (nombre_carpeta, None) si no coincide.
+    A partir de Formacao_IEFP/<Formador>/[<UC>/][<Sessão>/]<ficheiro>
+    tenta descobrir formador, UC, sessão e data.
     """
-    m = re.match(r"Sess[ãa]o\s+(\d{2})-(\d{2})-(\d{4})", nombre_carpeta, re.IGNORECASE)
-    if not m:
-        return nombre_carpeta, None
-    dia, mes, anio = m.groups()
     try:
-        fecha = datetime(int(anio), int(mes), int(dia))
-        return nombre_carpeta, fecha.strftime("%Y-%m-%d")
+        partes = caminho.relative_to(RAIZ).parts
     except ValueError:
-        return nombre_carpeta, None
+        return None
 
-# ---------------------------------------------------------------------------
-# Gemini
-# ---------------------------------------------------------------------------
-def crear_cliente():
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if len(partes) < 2:
+        return None  # ficheiro solto na raiz de Formacao_IEFP → ignora
+
+    formador = partes[0]
+    uc = None
+    sessao = None
+    data = None
+
+    # Percorre todas as pastas intermédias (exclui o nome do ficheiro)
+    for parte in partes[1:-1]:
+        # UC: começa por "UC" seguido de números
+        if re.match(r"^UC\d+", parte, re.IGNORECASE):
+            uc = parte
+        # Sessão: contém "sess" (Sessão, sessao, Session...)
+        elif "sess" in parte.lower():
+            sessao = parte
+            m = re.search(r"(\d{2})-(\d{2})-(\d{4})", parte)
+            if m:
+                d, mo, a = m.groups()
+                data = f"{a}-{mo}-{d}"
+
+    # Fallbacks
+    if not uc and len(partes) >= 3:
+        uc = partes[1]
+
+    if not sessao:
+        sessao = "Sem sessão"
+        try:
+            ts = caminho.stat().st_mtime
+            data = datetime.fromtimestamp(ts).strftime("%Y-%m-%d")
+        except Exception:
+            data = None
+
+    if not uc:
+        return None
+
+    return {"formador": formador, "uc": uc, "sessao": sessao, "fecha": data}
+
+
+def varrer_repositorio() -> list[dict]:
+    """Percorre recursivamente Formacao_IEFP/ e devolve todas as evidências válidas."""
+    entradas = []
+    if not RAIZ.exists():
+        print(f"⚠️  Pasta {RAIZ} não encontrada.")
+        return entradas
+
+    for caminho in sorted(RAIZ.rglob("*")):
+        if not caminho.is_file():
+            continue
+        if caminho.suffix.lower() not in EXT_VALIDAS:
+            continue
+
+        ctx = inferir_contexto(caminho)
+        if not ctx:
+            print(f"⏭️  Ignorado (contexto incompleto): {caminho}")
+            continue
+
+        try:
+            hash_ficheiro = sha256(caminho)
+        except Exception as e:
+            print(f"⚠️  Não foi possível ler {caminho}: {e}")
+            continue
+
+        entradas.append({
+            "formador": ctx["formador"],
+            "uc": ctx["uc"],
+            "sessao": ctx["sessao"],
+            "fecha": ctx["fecha"],
+            "archivo": caminho.name,
+            "ruta": str(caminho).replace("\\", "/"),
+            "hash": hash_ficheiro,
+            "tipo": classificar_tipo(caminho.suffix),
+        })
+
+    return entradas
+
+
+# ============================================================
+# GEMINI — GERAÇÃO DE RESUMOS
+# ============================================================
+
+def gerar_resumo(formador: str, uc: str, sessao: str, arquivos: list[str]) -> str:
+    api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
-        raise RuntimeError(
-            "GEMINI_API_KEY no está definida o está vacía. "
-            "Configúrala en Settings > Secrets and variables > Actions."
-        )
-    return genai.Client(api_key=api_key)
+        print("❌ GEMINI_API_KEY não definida no ambiente.")
+        return ""
 
-def resumir_sessao(client, archivos: list, formador: str, uc: str, sessao: str) -> str:
-    """
-    Pide a Gemini un párrafo de 'Diário de Aprendizagem' para una sesión.
-    Solo se envían los nombres de archivo (no el contenido binario) para
-    mantener el coste bajo y evitar límites de tamaño.
-    """
-    nombres = "\n".join(f"- {a.name}" for a in archivos)
+    client = genai.Client(api_key=api_key)
+
+    nomes = ", ".join(Path(a).name for a in arquivos[:8])
     prompt = (
-        f"Eres un formador del IEFP. Escribe un párrafo breve (3-5 frases) en "
-        f"portugués de Portugal (PT-PT) para el 'Diário de Aprendizagem'.\n\n"
-        f"Formador: {formador}\n"
-        f"UC: {uc}\n"
-        f"Sessão: {sessao}\n"
-        f"Evidências entregues nesta sessão:\n{nombres}\n\n"
-        f"Resume o que provavelmente se aprendeu nesta sessão com base nos "
-        f"nomes das evidências. Não inventes detalhes técnicos que não se "
-        f"possam inferir. Usa um tom profissional e claro."
+        f"Evidências recolhidas ({len(arquivos)} ficheiros: imagens, PDFs ou vídeos) "
+        f"na sessão '{sessao}' da UC '{uc}':\n{nomes}\n\n"
+        f"Escreve o resumo da sessão."
     )
 
     try:
-        respuesta = client.models.generate_content(
-            model=MODELO,
+        resp = client.models.generate_content(
+            model="gemini-3.5-flash-lite",
             contents=prompt,
+            config=types.GenerateContentConfig(
+                system_instruction=SYSTEM_PROMPT,
+                temperature=0.3,
+                max_output_tokens=300,
+            ),
         )
-        texto = (respuesta.text or "").strip()
-        return texto if texto else "Sem resumo disponível."
+        texto = (resp.text or "").strip()
+
+        # Limpezas de segurança
+        texto = texto.replace("**", "").replace("__", "")
+        for lixo in ("Aqui tens", "Estimados formandos", "Diário de Aprendizagem:", "Segue-se"):
+            if texto.startswith(lixo):
+                texto = texto[len(lixo):].lstrip(" :,\n")
+        if "\n*" in texto:
+            texto = texto.split("\n*")[0].strip()
+
+        return texto
     except Exception as e:
-        print(f"  -> Erro ao gerar resumo da sessão {sessao}: {e}")
-        return "Sem resumo disponível."
+        print(f"❌ Erro Gemini [{formador} / {uc} / {sessao}]: {e}")
+        return ""
 
-# ---------------------------------------------------------------------------
-# Escaneo
-# ---------------------------------------------------------------------------
-def escanear(base: Path):
-    """
-    Recorre Formacao_IEFP/Formador/UC/Sessão/archivos.
-    Devuelve lista de dicts con metadatos de cada evidencia.
-    """
-    evidencias = []
-    if not base.exists():
-        print(f"AVISO: {base} no existe. Nada que escanear.")
-        return evidencias
 
-    for ruta_formador in sorted(base.iterdir()):
-        if not ruta_formador.is_dir():
-            continue
-        formador = ruta_formador.name
+# ============================================================
+# AGREGAÇÃO
+# ============================================================
 
-        for ruta_uc in sorted(ruta_formador.iterdir()):
-            if not ruta_uc.is_dir():
-                continue
-            uc = ruta_uc.name
+def agrupar_por_sessao(entradas: list[dict]) -> dict:
+    grupos: dict = {}
+    for e in entradas:
+        chave = f"{e['formador']}||{e['uc']}||{e['sessao']}"
+        if chave not in grupos:
+            grupos[chave] = {
+                "formador": e["formador"],
+                "uc": e["uc"],
+                "sessao": e["sessao"],
+                "fecha": e["fecha"],
+                "arquivos": [],
+            }
+        grupos[chave]["arquivos"].append(e["ruta"])
+    return grupos
 
-            for ruta_sessao in sorted(ruta_uc.iterdir()):
-                if not ruta_sessao.is_dir():
-                    continue
-                sessao, fecha_iso = parsear_sessao(ruta_sessao.name)
 
-                for archivo in sorted(ruta_sessao.iterdir()):
-                    if not archivo.is_file():
-                        continue
-                    if archivo.suffix.lower() not in EXTENSIONES_VALIDAS:
-                        continue
+def precisa_resumo(chave: str, resumos_existentes: dict) -> bool:
+    r = resumos_existentes.get(chave)
+    return not (r and isinstance(r.get("resumo"), str) and len(r["resumo"].strip()) > 20)
 
-                    evidencias.append({
-                        "formador": formador,
-                        "uc": uc,
-                        "sessao": sessao,
-                        "fecha": fecha_iso,
-                        "archivo": archivo.name,
-                        "ruta": str(archivo).replace("\\", "/"),
-                        "hash": calcular_hash(archivo),
-                        "tipo": "pdf" if archivo.suffix.lower() in EXTENSIONES_PDF else "imagem",
-                    })
 
-    return evidencias
+# ============================================================
+# MAIN
+# ============================================================
 
-# ---------------------------------------------------------------------------
-# Main
-# ---------------------------------------------------------------------------
 def main():
-    print("== Iniciando análise ==")
-    datos = cargar_datos_existentes()
+    print("🔍 A varrer Formacao_IEFP/ ...")
+    entradas = varrer_repositorio()
+    print(f"   → {len(entradas)} evidências encontradas.")
 
-    # Índice de hashes ya procesados
-    hashes_procesados = {e["hash"] for e in datos["entradas"] if "hash" in e}
+    # Carregar resumos existentes (para reutilizar e para saber o que falta)
+    resumos_existentes: dict = {}
+    if FICHEIRO_SAIDA.exists():
+        try:
+            with open(FICHEIRO_SAIDA, "r", encoding="utf-8") as f:
+                dados_antigos = json.load(f)
+                resumos_existentes = dados_antigos.get("resumos_diarios", {}) or {}
+        except Exception as e:
+            print(f"⚠️  Não foi possível ler {FICHEIRO_SAIDA}: {e}")
 
-    nuevas = escanear(BASE_DIR)
-    print(f"Evidências encontradas: {len(nuevas)}")
+    # Agrupar por sessão
+    grupos = agrupar_por_sessao(entradas)
+    print(f"   → {len(grupos)} sessões distintas.")
 
-    # Añadir solo las nuevas (por hash)
-    anadidas = 0
-    for ev in nuevas:
-        if ev["hash"] in hashes_procesados:
-            continue
-        datos["entradas"].append(ev)
-        hashes_procesados.add(ev["hash"])
-        anadidas += 1
-    print(f"Evidências novas: {anadidas}")
+    # Gerar/atualizar resumos apenas para as que faltam
+    resumos_diarios: dict = {}
+    for chave, grupo in grupos.items():
+        if precisa_resumo(chave, resumos_existentes):
+            print(f"🤖 A gerar resumo: {chave}")
+            resumo = gerar_resumo(grupo["formador"], grupo["uc"], grupo["sessao"], grupo["arquivos"])
+            if resumo:
+                resumos_diarios[chave] = {
+                    "formador": grupo["formador"],
+                    "uc": grupo["uc"],
+                    "sessao": grupo["sessao"],
+                    "fecha": grupo["fecha"],
+                    "resumo": resumo,
+                }
+            else:
+                # Mantém o resumo antigo (se existir) para não perder
+                if chave in resumos_existentes:
+                    resumos_diarios[chave] = resumos_existentes[chave]
+                print(f"⚠️  Sem resumo para {chave} — será re-tentado na próxima execução.")
+        else:
+            # Reutiliza o resumo existente
+            resumos_diarios[chave] = resumos_existentes[chave]
 
-    # Recalcular listas de UCs y formadores
-    datos["ucs"] = sorted({e["uc"] for e in datos["entradas"]})
-    datos["formadores"] = sorted({e["formador"] for e in datos["entradas"]})
+    # Listas auxiliares
+    ucs_unicas = sorted({e["uc"] for e in entradas if e.get("uc")})
+    formadores_unicos = sorted({e["formador"] for e in entradas if e.get("formador")})
 
-    # Agrupar por (formador, uc, sessao) para generar resúmenes
-    grupos = {}
-    for e in datos["entradas"]:
-        clave = (e["formador"], e["uc"], e["sessao"])
-        grupos.setdefault(clave, []).append(e)
+    # Output final
+    resultado = {
+        "entradas": entradas,
+        "ucs": ucs_unicas,
+        "formadores": formadores_unicos,
+        "resumos_diarios": resumos_diarios,
+    }
 
-    # Solo generar resúmenes para grupos que aún no tienen uno
-    client = None
-    for (formador, uc, sessao), items in sorted(grupos.items()):
-        clave_resumen = f"{formador}||{uc}||{sessao}"
-        if clave_resumen in datos["resumos_diarios"]:
-            continue
+    with open(FICHEIRO_SAIDA, "w", encoding="utf-8") as f:
+        json.dump(resultado, f, ensure_ascii=False, indent=2)
 
-        if client is None:
-            client = crear_cliente()
-
-        print(f"Gerando resumo: {formador} / {uc} / {sessao}")
-        archivos_reales = [Path(e["ruta"]) for e in items]
-        resumen = resumir_sessao(client, archivos_reales, formador, uc, sessao)
-        datos["resumos_diarios"][clave_resumen] = {
-            "formador": formador,
-            "uc": uc,
-            "sessao": sessao,
-            "fecha": items[0].get("fecha"),
-            "resumo": resumen,
-        }
-
-    # Guardar
-    with open(DATOS_JSON, "w", encoding="utf-8") as f:
-        json.dump(datos, f, ensure_ascii=False, indent=2)
-
-    print("== Análise concluída ==")
-    print(f"Total entradas: {len(datos['entradas'])}")
-    print(f"Total UCs: {len(datos['ucs'])}")
-    print(f"Total formadores: {len(datos['formadores'])}")
-    print(f"Total resumos: {len(datos['resumos_diarios'])}")
+    print(f"✅ {FICHEIRO_SAIDA} atualizado: "
+          f"{len(entradas)} entradas, {len(ucs_unicas)} UCs, "
+          f"{len(formadores_unicos)} formadores, {len(resumos_diarios)} resumos.")
 
 
 if __name__ == "__main__":
