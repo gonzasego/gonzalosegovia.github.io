@@ -1932,8 +1932,6 @@
     }
   ],
   "ucs": [
-    "Material Celestino",
-    "Material Miguel",
     "UC01781 - Dimensionar condutores, proteções e circuitos de instalações de energia elétrica",
     "UC01782 - Executar circuitos de terra e de proteção contra descargas atmosféricas",
     "UC01795 - Verificar a qualidade da energia elétrica e implementar soluções perante perturbações na rede",
@@ -1960,6 +1958,7 @@
       "uc": "UC04672 - Executar projetos e instalações de iluminação",
       "sessao": "Sessão 04-11-2026",
       "fecha": "2026-11-04",
+      "firma_evidencias": "bd44d30ddc79f86552271b13b875eba72982704f3aa3bfce3321262937506d10",
       "resumo": "Na sessão de 04-11-2026 da UC04672 - Executar projetos e instalações de iluminação, sob a orientação do formador António Santos, os formandos documentaram o desenvolvimento prático das suas atividades através de registos fotográficos. As evidências recolhidas ao longo do dia ilustram as várias fases de execução e montagem associadas aos projetos de iluminação previstos. Este trabalho laboratorial permitiu consolidar competências técnicas essenciais na implementação física dos sistemas luminotécnicos."
     },
     "António Santos||UC04672 - Executar projetos e instalações de iluminação||Sessão 18-11-2026": {
@@ -1967,20 +1966,23 @@
       "uc": "UC04672 - Executar projetos e instalações de iluminação",
       "sessao": "Sessão 18-11-2026",
       "fecha": "2026-11-18",
-      "resumo": "Aqui tens o registo para o Diário de Aprendizagem, redigido em português de Portugal (PT-PT) e alinhado com as diretrizes do IEFP:\n\n**Formador:** António Santos  \n**UC:** UC04672 - Executar projetos e instalações de iluminação  \n**Sessão:** 18-11-2026  \n\nNa sessão de hoje, no âmbito da UC04672, avançámos na execução prática e na validação visual de projetos de iluminação. Através do registo fotográfico das evidências recolhidas, foi possível documentar o estado atual dos trabalhos práticos em desenvolvimento nas instalações. Os formandos demonstraram empenho na aplicação direta dos conceitos teóricos associados à montagem e teste dos sistemas luminosos. Continuamos assim a consolidar as competências técnicas essenciais para a qualificação profissional nesta área."
+      "firma_evidencias": "3954713c27e1ab75df8a11701abcf81d05d97e2e4039c0164c937a2c74f36f39",
+      "resumo": "Na sessão de hoje, no âmbito da UC04672, avançámos na execução prática e na validação visual de projetos de iluminação. Através do registo fotográfico das evidências recolhidas, foi possível documentar o estado atual dos trabalhos práticos em desenvolvimento nas instalações. Os formandos demonstraram empenho na aplicação direta dos conceitos teóricos associados à montagem e teste dos sistemas luminosos. Continuamos assim a consolidar as competências técnicas essenciais para a qualificação profissional nesta área."
     },
     "António Santos||UC04672 - Executar projetos e instalações de iluminação||Sessão 25-11-2026": {
       "formador": "António Santos",
       "uc": "UC04672 - Executar projetos e instalações de iluminação",
       "sessao": "Sessão 25-11-2026",
       "fecha": "2026-11-25",
-      "resumo": "Na sessão de 25-11-2026 da UC04672 - Executar projetos e instalações de iluminação, os formandos avançaram na componente prática através do registo fotográfico de montagens e ensaios no terreno. As evidências recolhidas (`WhatsApp Image...`) documentam diferentes fases da execução física e verificação de circuitos ou equipamentos de iluminação. Este trabalho prático permitiu consolidar competências essenciais na aplicação direta das normas e técnicas de instalação previstas no plano curricular."
+      "firma_evidencias": "9cdfc1046878ffde9b05e3482a908d11f022deb46caff3c03080ed0e45f926e5",
+      "resumo": "Na sessão de 25-11-2026 da UC04672 - Executar projetos e instalações de iluminação, os formandos avançaram na componente prática através do registo fotográfico de montagens e ensaios no terreno. As evidências recolhidas (WhatsApp Image...) documentam diferentes fases da execução física e verificação de circuitos ou equipamentos de iluminação. Este trabalho prático permitiu consolidar competências essenciais na aplicação direta das normas e técnicas de instalação previstas no plano curricular."
     },
     "António Santos||UC04672 - Executar projetos e instalações de iluminação||Sessão 28-10-2026": {
       "formador": "António Santos",
       "uc": "UC04672 - Executar projetos e instalações de iluminação",
       "sessao": "Sessão 28-10-2026",
       "fecha": "2026-10-28",
+      "firma_evidencias": "6704d19503898eb4d034506ec855d0789ef39f8251550175b445139ba192c55c",
       "resumo": "Na sessão de 28-10-2026 da UC04672 - Executar projetos e instalações de iluminação, sob a orientação do formador António Santos, os formandos consolidaram competências práticas através do registo fotográfico de trabalhos em oficina. As evidências recolhidas documentam as várias etapas da montagem e execução de sistemas de iluminação, permitindo avaliar a correta aplicação das técnicas abordadas no projeto. Este acompanhamento visual evidencia o progresso técnico na concretização das instalações elétricas propostas."
     },
     "Celestino Teixeira||Material Celestino||Material de Apoio": {
@@ -1988,6 +1990,7 @@
       "uc": "Material Celestino",
       "sessao": "Material de Apoio",
       "fecha": "2026-12-04",
+      "firma_evidencias": "9dba61b69ec55e8c7bb02389fcffb570d5780c41e4d899d0a8b3138bf6c57598",
       "resumo": "Durante esta sessão dedicada à análise de documentação técnica, procedeu-se à consulta e estudo de diversos manuais, normas e dossiers técnicos essenciais para a área das instalações elétricas. A recolha incluiu ficheiros normativos sobre correntes admissíveis, guias de ligação de terras em baixa tensão e manuais de segurança elétrica, complementados por esquemas e fichas técnicas de referência. Esta compilação de recursos permitiu aprofundar o conhecimento prático e normativo aplicável ao setor, consolidando competências fundamentais na interpretação de regulamentação técnica e no dimensionamento de sistemas elétricos seguros."
     },
     "Celestino Teixeira||UC01781 - Dimensionar condutores, proteções e circuitos de instalações de energia elétrica||Sessão 19-10-2026": {
@@ -1995,20 +1998,23 @@
       "uc": "UC01781 - Dimensionar condutores, proteções e circuitos de instalações de energia elétrica",
       "sessao": "Sessão 19-10-2026",
       "fecha": "2026-10-19",
-      "resumo": "Aqui tens a entrada para o Diário de Aprendizagem, redigida em português de Portugal (PT-PT) e com o tom profissional adequado:\n\nEstimados formandos, na sessão de 19-10-2026 da UC01781 relativa ao dimensionamento de condutores, proteções e circuitos de instalações de energia elétrica, demos continuidade à aplicação prática dos conteúdos programáticos. Através da análise e partilha de registos visuais e fotográficos das instalações, foi possível consolidar os conhecimentos sobre a disposição física e a correta aplicação dos componentes elétricos em contexto real. Estes registos servem de evidência do trabalho desenvolvido na aplicação das normas de dimensionamento e segurança. Continuem a demonstrar este empenho nas próximas sessões.\n\n*Celestino Teixeira*"
+      "firma_evidencias": "595e2549d4f3e93e04fd8f5c0fce2bf42ad2c69166f8d843da0085f686280e9d",
+      "resumo": "na sessão de 19-10-2026 da UC01781 relativa ao dimensionamento de condutores, proteções e circuitos de instalações de energia elétrica, demos continuidade à aplicação prática dos conteúdos programáticos. Através da análise e partilha de registos visuais e fotográficos das instalações, foi possível consolidar os conhecimentos sobre a disposição física e a correta aplicação dos componentes elétricos em contexto real. Estes registos servem de evidência do trabalho desenvolvido na aplicação das normas de dimensionamento e segurança. Continuem a demonstrar este empenho nas próximas sessões."
     },
     "Celestino Teixeira||UC01782 - Executar circuitos de terra e de proteção contra descargas atmosféricas||Sessão 18-11-2026": {
       "formador": "Celestino Teixeira",
       "uc": "UC01782 - Executar circuitos de terra e de proteção contra descargas atmosféricas",
       "sessao": "Sessão 18-11-2026",
       "fecha": "2026-11-18",
-      "resumo": "Aqui tens a sugestão de texto para o teu Diário de Aprendizagem, em português de Portugal (PT-PT), mantendo o tom profissional adequado ao contexto do IEFP:\n\nNa sessão de 18-11-2026 da UC01782, orientada pelo formador Celestino Teixeira, consolidámos conhecimentos práticos relacionados com a execução de circuitos de terra e de proteção contra descargas atmosféricas. Através dos registos fotográficos produzidos (`WhatsApp Image 2026-11-18 at 15.34.10.jpeg` e `WhatsApp Image 2026-11-18 at 15.55.28.jpeg`), foi possível documentar visualmente o trabalho desenvolvido em oficina ou em contexto de instalação. Estas evidências refletem a aplicação direta das normas técnicas e dos procedimentos de montagem de sistemas de segurança elétrica."
+      "firma_evidencias": "851af7956d4fe9ec3032aa922f3fdffdf5c5f9546095f2cefd3a9d09250229f1",
+      "resumo": "Na sessão de 18-11-2026 da UC01782, orientada pelo formador Celestino Teixeira, consolidámos conhecimentos práticos relacionados com a execução de circuitos de terra e de proteção contra descargas atmosféricas. Através dos registos fotográficos produzidos (WhatsApp Image 2026-11-18 at 15.34.10.jpeg e WhatsApp Image 2026-11-18 at 15.55.28.jpeg), foi possível documentar visualmente o trabalho desenvolvido em oficina ou em contexto de instalação. Estas evidências refletem a aplicação direta das normas técnicas e dos procedimentos de montagem de sistemas de segurança elétrica."
     },
     "Celestino Teixeira||UC01795 - Verificar a qualidade da energia elétrica e implementar soluções perante perturbações na rede||Sessão 03-12-2026": {
       "formador": "Celestino Teixeira",
       "uc": "UC01795 - Verificar a qualidade da energia elétrica e implementar soluções perante perturbações na rede",
       "sessao": "Sessão 03-12-2026",
       "fecha": "2026-12-03",
+      "firma_evidencias": "ae3581b8a7f538999554fe45c5db450156d2a057699316067eb3cb777c476f90",
       "resumo": "Na sessão de 03-12-2026 da UC01795, sob a orientação do formador Celestino Teixeira, os formandos documentaram diversas atividades práticas através de registos fotográficos. As evidências recolhidas ao longo do dia demonstram a análise e verificação prática no âmbito da qualidade da energia elétrica. Este conjunto de registos comprova a execução bem-sucedida dos procedimentos laboratoriais e a aplicação das metodologias previstas para a identificação de perturbações na rede."
     },
     "Celestino Teixeira||UC01795 - Verificar a qualidade da energia elétrica e implementar soluções perante perturbações na rede||Sessão 24-11-2026": {
@@ -2016,13 +2022,15 @@
       "uc": "UC01795 - Verificar a qualidade da energia elétrica e implementar soluções perante perturbações na rede",
       "sessao": "Sessão 24-11-2026",
       "fecha": "2026-11-24",
-      "resumo": "Estimados formandos, na sessão de hoje da UC01795, dedicada à verificação da qualidade da energia elétrica, analisámos registos visuais fundamentais para o diagnóstico de rede. Através das evidências descarregadas (imagens de WhatsApp datadas de 24-11-2026), documentámos o trabalho prático desenvolvido na identificação e monitorização de perturbações elétricas. Continuem a registar com este rigor as vossas análises no Diário de Aprendizagem. \n\nCom os melhores cumprimentos,  \nO formador, Celestino Teixeira"
+      "firma_evidencias": "b1edeea83d1eb421c076794bbac999baf29bb483b437a8cc5b53621cdc6bb8de",
+      "resumo": "na sessão de hoje da UC01795, dedicada à verificação da qualidade da energia elétrica, analisámos registos visuais fundamentais para o diagnóstico de rede. Através das evidências descarregadas (imagens de WhatsApp datadas de 24-11-2026), documentámos o trabalho prático desenvolvido na identificação e monitorização de perturbações elétricas. Continuem a registar com este rigor as vossas análises no Diário de Aprendizagem."
     },
     "Celestino Teixeira||UC01795 - Verificar a qualidade da energia elétrica e implementar soluções perante perturbações na rede||Sessão 27-11-2026": {
       "formador": "Celestino Teixeira",
       "uc": "UC01795 - Verificar a qualidade da energia elétrica e implementar soluções perante perturbações na rede",
       "sessao": "Sessão 27-11-2026",
       "fecha": "2026-11-27",
+      "firma_evidencias": "fc8a26a10965f3105687be39591ad6ba43a9b96c5df28e7d86ee2607b9e6a93a",
       "resumo": "Sem resumo disponível."
     },
     "João Baptista||UC01988 - Analisar o funcionamento de circuitos elétricos e eletrónicos||Sessão 23-09-2026": {
@@ -2030,6 +2038,7 @@
       "uc": "UC01988 - Analisar o funcionamento de circuitos elétricos e eletrónicos",
       "sessao": "Sessão 23-09-2026",
       "fecha": "2026-09-23",
+      "firma_evidencias": "e0d2e277ef42d6f4a01f068dbd6b61ab63cc51a23f210a227a8d0ffc5437fd82",
       "resumo": "Sem resumo disponível."
     },
     "João Baptista||UC01988 - Analisar o funcionamento de circuitos elétricos e eletrónicos||Sessão 28-09-2026": {
@@ -2037,6 +2046,7 @@
       "uc": "UC01988 - Analisar o funcionamento de circuitos elétricos e eletrónicos",
       "sessao": "Sessão 28-09-2026",
       "fecha": "2026-09-28",
+      "firma_evidencias": "20187848695ee723bddc11c531173a69014f8654a8a453446808b756ef32ca5d",
       "resumo": "Sem resumo disponível."
     },
     "João Baptista||UC01988 - Analisar o funcionamento de circuitos elétricos e eletrónicos||Material de Apoio": {
@@ -2044,6 +2054,7 @@
       "uc": "UC01988 - Analisar o funcionamento de circuitos elétricos e eletrónicos",
       "sessao": "Material de Apoio",
       "fecha": "2026-12-04",
+      "firma_evidencias": "9e6271be01996b5e450ca345fea94afdf36f75c65bf523d5b9c5bd22979f9978",
       "resumo": "A sessão de hoje centrou-se na análise aprofundada de conceitos fundamentais da eletrotecnia através da consulta de um documento de apoio dedicado à energia, potência elétrica e rendimento. Durante o estudo, foi possível explorar a relação matemática entre estas grandezas físicas e compreender a forma como a energia se dissipa ou converte nos circuitos elétricos. Esta leitura permitiu consolidar competências essenciais para o cálculo do desempenho de sistemas eletrónicos e para a otimização da eficiência energética. Ficou assim reforçada a capacidade técnica de interpretar fichas informativas e aplicar estes princípios na resolução de problemas práticos."
     },
     "João Baptista||UC01992 - Implementar circuitos com componentes eletrónicos passivos||Material de Apoio": {
@@ -2051,6 +2062,7 @@
       "uc": "UC01992 - Implementar circuitos com componentes eletrónicos passivos",
       "sessao": "Material de Apoio",
       "fecha": "2026-12-04",
+      "firma_evidencias": "793b26465c2bb10dd07804e49993a3d0a9f0263487ccc2e4e12256fa9bf023c3",
       "resumo": "A sessão foi dedicada à análise e consulta de documentação técnica essencial para o estudo da eletrónica, tendo como suporte um conjunto diversificado de ficheiros informativos. Foram explorados documentos em formato PDF que abordam desde os princípios fundamentais da eletricidade e o efeito térmico descrito na lei de Joule, até à aplicação prática em componentes específicos. A consulta incluiu também esquemas detalhados sobre a polarização do transístor BC547 e o funcionamento teórico de um circuito multivibrador astável. Com esta atividade, consolidou-se a capacidade de interpretar literatura técnica e diagramas esquemáticos fundamentais para a implementação de futuros circuitos."
     },
     "João Baptista||UC01993 - Executar análise de circuitos RLC||Sessão 02-11-2026": {
@@ -2058,6 +2070,7 @@
       "uc": "UC01993 - Executar análise de circuitos RLC",
       "sessao": "Sessão 02-11-2026",
       "fecha": "2026-11-02",
+      "firma_evidencias": "f7715142206f719745a88f332366f0f7a62e1f69812180ad6df666ba80c2ee27",
       "resumo": "Sem resumo disponível."
     },
     "João Baptista||UC01993 - Executar análise de circuitos RLC||Sessão 29-10-2026": {
@@ -2065,6 +2078,7 @@
       "uc": "UC01993 - Executar análise de circuitos RLC",
       "sessao": "Sessão 29-10-2026",
       "fecha": "2026-10-29",
+      "firma_evidencias": "c7921ac4c2edaf03cdd61916fcc6eac7cd6acc3bed55c9a34e6869f911bab788",
       "resumo": "Sem resumo disponível."
     },
     "João Baptista||UC01993 - Executar análise de circuitos RLC||Material de Apoio": {
@@ -2072,6 +2086,7 @@
       "uc": "UC01993 - Executar análise de circuitos RLC",
       "sessao": "Material de Apoio",
       "fecha": "2026-12-04",
+      "firma_evidencias": "a925955086da601a4ccc646100afb6a12be3c782d90ed67f737e8b999320037a",
       "resumo": "Durante a sessão foram consultados diversos manuais e documentos teóricos essenciais para a compreensão do comportamento dos circuitos elétricos. Através destes ficheiros de apoio, aprofundámos conceitos fundamentais desde o eletromagnetismo e as grandezas elétricas básicas até ao comportamento específico de componentes como resistores, bobinas e condensadores em corrente alternada. A análise detalhada dos módulos dedicados aos circuitos RL, RC e RLC permitiu consolidar a capacidade de interpretar fenómenos de ressonância e interações eletromagnéticas. Ficou assim assegurada uma sólida base de conhecimentos matemáticos e técnicos indispensável para a futura execução e resolução de análises em circuitos complexos."
     },
     "João Baptista||UC01997 - Efetuar soldadura simples em eletrónica||Sessão 13-11-2026": {
@@ -2079,6 +2094,7 @@
       "uc": "UC01997 - Efetuar soldadura simples em eletrónica",
       "sessao": "Sessão 13-11-2026",
       "fecha": "2026-11-13",
+      "firma_evidencias": "8e70e5203b2268af44e3c7b28876c53fa1d1f84db3222beaa4dfbe5e99fa4696",
       "resumo": "Sem resumo disponível."
     },
     "João Baptista||UC01997 - Efetuar soldadura simples em eletrónica||Sessão 16-11-2026": {
@@ -2086,6 +2102,7 @@
       "uc": "UC01997 - Efetuar soldadura simples em eletrónica",
       "sessao": "Sessão 16-11-2026",
       "fecha": "2026-11-16",
+      "firma_evidencias": "8736460e44fc032d158a3f6c930b622bf08d061f327c149de661a9847725d74b",
       "resumo": "Sem resumo disponível."
     },
     "João Baptista||UC01997 - Efetuar soldadura simples em eletrónica||Sessão 20-11-2026": {
@@ -2093,6 +2110,7 @@
       "uc": "UC01997 - Efetuar soldadura simples em eletrónica",
       "sessao": "Sessão 20-11-2026",
       "fecha": "2026-11-20",
+      "firma_evidencias": "143642531cfe4a157c69b282ef81c04b6494e8438be6a01b92e28ab2c8ad62f7",
       "resumo": "Sem resumo disponível."
     },
     "Miguel Barbosa||Material Miguel||Material de Apoio": {
@@ -2100,6 +2118,7 @@
       "uc": "Material Miguel",
       "sessao": "Material de Apoio",
       "fecha": "2026-12-04",
+      "firma_evidencias": "b3c0b7073e302a4472d0e50e5d4273f30889d7ac90a7629c4d5b9a4083f4d461",
       "resumo": "A sessão foi integralmente dedicada à consulta e análise de diversos manuais fundamentais de eletrónica, tendo sido recolhidos três extensos ficheiros em formato PDF com obras de referência na área dos dispositivos eletrónicos e teoria de circuitos. Através destes documentos de apoio, foi possível aprofundar o estudo detalhado sobre o comportamento de semicondutores e a análise matemática de circuitos elétricos complexos. Esta documentação técnica revelou-se essencial para consolidar o entendimento teórico e prático indispensável ao desenvolvimento das competências técnicas previstas no módulo."
     },
     "Miguel Barbosa||UC01995 - Implementar circuitos com semicondutores||Sessão 30-10-2026": {
@@ -2107,6 +2126,7 @@
       "uc": "UC01995 - Implementar circuitos com semicondutores",
       "sessao": "Sessão 30-10-2026",
       "fecha": "2026-10-30",
+      "firma_evidencias": "e20a00bcbe39b7b3d4d5b9a114b2339d0923ac9438fd782ae1b6e4f9efd6f283",
       "resumo": "Sem resumo disponível."
     },
     "Miguel Barbosa||UC02845 - Implementar circuitos amplificadores com transístores||Sessão 03-11-2026": {
@@ -2114,6 +2134,7 @@
       "uc": "UC02845 - Implementar circuitos amplificadores com transístores",
       "sessao": "Sessão 03-11-2026",
       "fecha": "2026-11-03",
+      "firma_evidencias": "47a80640c8b457dc59dc2640ea32e1cbfbf76263045d034c32bb77a2494546db",
       "resumo": "Sem resumo disponível."
     },
     "Miguel Barbosa||UC02845 - Implementar circuitos amplificadores com transístores||Sessão 05-11-2026": {
@@ -2121,6 +2142,7 @@
       "uc": "UC02845 - Implementar circuitos amplificadores com transístores",
       "sessao": "Sessão 05-11-2026",
       "fecha": "2026-11-05",
+      "firma_evidencias": "3b8755d5bed713d547f4f4ab08d4b54e9c1b585c412fbce4de33f27a9b3987a5",
       "resumo": "Sem resumo disponível."
     },
     "Miguel Barbosa||UC03918 - Implementar circuitos de eletrónica de potência||Sessão 02-12-2026": {
@@ -2128,6 +2150,7 @@
       "uc": "UC03918 - Implementar circuitos de eletrónica de potência",
       "sessao": "Sessão 02-12-2026",
       "fecha": "2026-12-02",
+      "firma_evidencias": "ad9ae68ba570190893acefb2c989f5fa40dd18b753db94e7adbbe9aca8e73334",
       "resumo": "Sem resumo disponível."
     },
     "Miguel Barbosa||UC03918 - Implementar circuitos de eletrónica de potência||Sessão 10-11-2026": {
@@ -2135,6 +2158,7 @@
       "uc": "UC03918 - Implementar circuitos de eletrónica de potência",
       "sessao": "Sessão 10-11-2026",
       "fecha": "2026-11-10",
+      "firma_evidencias": "8df8bedb25b0f488c7f7a542edf56d35e14a17aa6ba90cf7dd7962fa9447684f",
       "resumo": "Sem resumo disponível."
     },
     "Miguel Barbosa||UC03918 - Implementar circuitos de eletrónica de potência||Sessão 12-11-2026": {
@@ -2142,6 +2166,7 @@
       "uc": "UC03918 - Implementar circuitos de eletrónica de potência",
       "sessao": "Sessão 12-11-2026",
       "fecha": "2026-11-12",
+      "firma_evidencias": "b95511538257ca4882b008ac3adb501f879fadb578d9a4cbcde2e2328b95bf4c",
       "resumo": "Sem resumo disponível."
     },
     "Miguel Barbosa||UC03918 - Implementar circuitos de eletrónica de potência||Sessão 13-11-2026": {
@@ -2149,6 +2174,7 @@
       "uc": "UC03918 - Implementar circuitos de eletrónica de potência",
       "sessao": "Sessão 13-11-2026",
       "fecha": "2026-11-13",
+      "firma_evidencias": "1379e70d9dbde7d26c73c0546fc92723a83c8f4bb34b22756ed62a64c03bd821",
       "resumo": "Sem resumo disponível."
     },
     "Miguel Barbosa||UC03918 - Implementar circuitos de eletrónica de potência||Sessão 30-11-2026": {
@@ -2156,13 +2182,15 @@
       "uc": "UC03918 - Implementar circuitos de eletrónica de potência",
       "sessao": "Sessão 30-11-2026",
       "fecha": "2026-11-30",
-      "resumo": "Aqui tens o texto em português de Portugal (PT-PT), redigido com um tom profissional e adequado para o Diário de Aprendizagem do IEFP:\n\nNa sessão de 30-11-2026 da UC03918 - Implementar circuitos de eletrónica de potência, sob a orientação do formador Miguel Barbosa, os formandos documentaram o trabalho prático desenvolvido através de registos fotográficos. As evidências entregues mostram a montagem, o teste e a verificação de componentes ou esquemas associados aos circuitos de potência em laboratório. Esta documentação visual comprova a execução com sucesso das tarefas práticas propostas para o módulo."
+      "firma_evidencias": "d4cbd8961f1ecfe5253eca991a60281d17da2f080083f61631ccb7acc8a3f0c2",
+      "resumo": "Na sessão de 30-11-2026 da UC03918 - Implementar circuitos de eletrónica de potência, sob a orientação do formador Miguel Barbosa, os formandos documentaram o trabalho prático desenvolvido através de registos fotográficos. As evidências entregues mostram a montagem, o teste e a verificação de componentes ou esquemas associados aos circuitos de potência em laboratório. Esta documentação visual comprova a execução com sucesso das tarefas práticas propostas para o módulo."
     },
     "Ricardo Silva||UC01994 - Instalar e programar automatismos e autómatos||Material de Apoio": {
       "formador": "Ricardo Silva",
       "uc": "UC01994 - Instalar e programar automatismos e autómatos",
       "sessao": "Material de Apoio",
       "fecha": "2026-12-04",
+      "firma_evidencias": "cadf39f92646132106c46aba4b7cf2f193319bf1aa54614f82f1833ac7080c28",
       "resumo": "A sessão de hoje centrou-se na análise detalhada do documento Curso AP1 - 2017.pdf, um manual fundamental disponibilizado como material de apoio para aprofundar os conhecimentos na área. Através da consulta deste recurso, foi possível consolidar a compreensão sobre os princípios de funcionamento e as metodologias aplicadas na programação de autómatos. O estudo deste manual permitiu ainda assimilar melhor as diretrizes técnicas essenciais para a execução de projetos na área da automação industrial."
     },
     "Ricardo Silva||UC01994 - Instalar e programar automatismos e autómatos||Sessão 13-10-2026": {
@@ -2170,6 +2198,7 @@
       "uc": "UC01994 - Instalar e programar automatismos e autómatos",
       "sessao": "Sessão 13-10-2026",
       "fecha": "2026-10-13",
+      "firma_evidencias": "828696ff0b79d53c46e13634d903a8c197d689e8e542f5921051b3364722e3b3",
       "resumo": "Sem resumo disponível."
     },
     "Ricardo Silva||UC01994 - Instalar e programar automatismos e autómatos||Sessão 24-09-2026": {
@@ -2177,6 +2206,7 @@
       "uc": "UC01994 - Instalar e programar automatismos e autómatos",
       "sessao": "Sessão 24-09-2026",
       "fecha": "2026-09-24",
+      "firma_evidencias": "3fac7db1b7ef45c2494e37ff20ee9279e11c976a5b8f0f9fa9b16e195e44560b",
       "resumo": "Sem resumo disponível."
     },
     "Ricardo Silva||UC01994 - Instalar e programar automatismos e autómatos||Sessão 27-10-2026": {
@@ -2184,6 +2214,7 @@
       "uc": "UC01994 - Instalar e programar automatismos e autómatos",
       "sessao": "Sessão 27-10-2026",
       "fecha": "2026-10-27",
+      "firma_evidencias": "aaea83bb7a55f081cae135c300fc4ac66a2f2e2334fff714b31bf122d55d2c5d",
       "resumo": "Sem resumo disponível."
     },
     "Ricardo Silva||UC01994 - Instalar e programar automatismos e autómatos||Sessão 29-10-2026": {
@@ -2191,6 +2222,7 @@
       "uc": "UC01994 - Instalar e programar automatismos e autómatos",
       "sessao": "Sessão 29-10-2026",
       "fecha": "2026-10-29",
+      "firma_evidencias": "d48edc0132db54d0b3636f5b184dcbc5e07eaf52ed206771d7dede9de279041e",
       "resumo": "Sem resumo disponível."
     },
     "Ricardo Silva||UC01994 - Instalar e programar automatismos e autómatos||Sessão 30-10-2026": {
@@ -2198,6 +2230,7 @@
       "uc": "UC01994 - Instalar e programar automatismos e autómatos",
       "sessao": "Sessão 30-10-2026",
       "fecha": "2026-10-30",
+      "firma_evidencias": "608cc43690e8f6e9861c7f5ed9f35643b2cab2e0e98a4f1e6680c063e276412e",
       "resumo": "Sem resumo disponível."
     }
   }
