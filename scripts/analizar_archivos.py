@@ -33,7 +33,8 @@ SYSTEM_PROMPT = (
     "de 3 a 5 frases, sem formatação markdown, sem títulos, sem listas, sem assinatura, "
     "e NUNCA repetes os metadados da sessão (nome do formador, código da UC ou data). "
     "Não uses a palavra 'Aqui tens' nem expressões do género. "
-    "Foca-te apenas no que foi feito e nas competências consolidadas."
+    "Foca-te apenas no que foi feito e nas competências consolidadas. "
+    "Se for material de apoio, foca-te em descrever o tipo de documento (ex: manual, esquema, apontamentos)."
 )
 
 # ============================================================
@@ -65,7 +66,7 @@ def inferir_contexto(caminho: Path) -> dict | None:
 
     formador = partes[0]
     uc = None
-    sessao = None
+    sessao = "Material de Apoio" # NOVO: Valor por defeito para ficheiros soltos
     data = None
 
     for parte in partes[1:-1]:
@@ -78,11 +79,12 @@ def inferir_contexto(caminho: Path) -> dict | None:
                 d, mo, a = m.groups()
                 data = f"{a}-{mo}-{d}"
 
+    # Se a UC não for detetada, tenta a pasta seguinte
     if not uc and len(partes) >= 3:
         uc = partes[1]
 
-    if not sessao:
-        sessao = "Sem sessão"
+    # Se não for uma sessão formal, usa a data de modificação do ficheiro
+    if sessao == "Material de Apoio":
         try:
             ts = caminho.stat().st_mtime
             data = datetime.fromtimestamp(ts).strftime("%Y-%m-%d")
@@ -134,7 +136,6 @@ def varrer_repositorio() -> list[dict]:
 # ============================================================
 
 def _limpar_texto(texto: str) -> str:
-    """Aplica limpezas de segurança ao texto gerado por qualquer IA."""
     texto = texto.strip()
     texto = texto.replace("**", "").replace("__", "")
     for lixo in ("Aqui tens", "Estimados formandos", "Diário de Aprendizagem:", "Segue-se"):
@@ -145,7 +146,6 @@ def _limpar_texto(texto: str) -> str:
     return texto
 
 def _gerar_com_gemini(prompt: str) -> str:
-    """Tenta gerar o resumo com Gemini."""
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
         raise ValueError("GEMINI_API_KEY não definida.")
@@ -163,22 +163,32 @@ def _gerar_com_gemini(prompt: str) -> str:
     return _limpar_texto(resp.text or "")
 
 def _gerar_com_groq(prompt: str) -> str:
-    """Tenta gerar o resumo com Groq (Llama 3)."""
+    try:
+        from groq import Groq
+    except ImportError:
+        print("   ⚠️ A biblioteca 'groq' não está instalada. Ignorando Groq.")
+        return ""
+
     api_key = os.environ.get("GROQ_API_KEY")
     if not api_key:
-        raise ValueError("GROQ_API_KEY não definida.")
+        print("   ⚠️ GROQ_API_KEY não definida.")
+        return ""
 
-    client = Groq(api_key=api_key)
-    resp = client.chat.completions.create(
-        messages=[
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": prompt}
-        ],
-        model="llama-3.3-70b-versatile", # Modelo gratuito e rápido da Groq
-        temperature=0.3,
-        max_tokens=300,
-    )
-    return _limpar_texto(resp.choices[0].message.content or "")
+    try:
+        client = Groq(api_key=api_key)
+        resp = client.chat.completions.create(
+            messages=[
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": prompt}
+            ],
+            model="llama-3.3-70b-versatile",
+            temperature=0.3,
+            max_tokens=300,
+        )
+        return _limpar_texto(resp.choices[0].message.content or "")
+    except Exception as e:
+        print(f"   ❌ Erro na API da Groq: {e}")
+        return ""
 
 def gerar_resumo(formador: str, uc: str, sessao: str, arquivos: list[str]) -> str:
     nomes = ", ".join(Path(a).name for a in arquivos[:8])
@@ -188,14 +198,12 @@ def gerar_resumo(formador: str, uc: str, sessao: str, arquivos: list[str]) -> st
         f"Escreve o resumo da sessão."
     )
 
-    # 1ª Tentativa: Gemini
     try:
         print("   -> Tentando com Gemini...")
         return _gerar_com_gemini(prompt)
     except Exception as e:
         print(f"   ⚠️ Gemini falhou ({e}). A tentar com Groq...")
 
-    # 2ª Tentativa (Fallback): Groq
     try:
         print("   -> Tentando com Groq...")
         return _gerar_com_groq(prompt)
@@ -252,7 +260,6 @@ def main():
         if precisa_resumo(chave, resumos_existentes):
             print(f"🤖 A gerar resumo: {chave}")
             
-            # O try/except PROTETOR que havíamos combinado
             try:
                 resumo = gerar_resumo(grupo["formador"], grupo["uc"], grupo["sessao"], grupo["arquivos"])
             except Exception as e:
