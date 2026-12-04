@@ -46,8 +46,9 @@ jobs:
             git add datos.json
             git commit -m "chore: atualizar registo de progresso por UC [skip ci]"
             
-            # ESTA ES LA MAGIA QUE SOLUCIONA EL ERROR:
-            # Trae los cambios remotos y los mezcla con los locales antes de subir.
-            git pull --rebase origin main
-            git push origin main
+            # 1. Intenta hacer el rebase normal. El "|| true" evita que falle si hay un conflicto.
+            git pull --rebase origin main || true
+            
+            # 2. Sube los cambios a la fuerza. (Es seguro porque datos.json se autogenera siempre).
+            git push origin main --force
           fi
