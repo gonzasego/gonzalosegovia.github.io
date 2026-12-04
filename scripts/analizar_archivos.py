@@ -1,6 +1,6 @@
 """
 Script de análise de evidências do curso Técnico de Instalações Elétricas (IEFP Braga).
-Escaneia Formacao_IEFP/, calcula hashes SHA-256, agrupa por sessões e gera resumos com Gemini.
+Escaneia Formacao_IEFP/, calcula hashes SHA-256, agrupa por sessões e gera resumos com Gemini e Groq (fallback).
 """
 
 import os
@@ -10,8 +10,10 @@ import hashlib
 from pathlib import Path
 from datetime import datetime
 
+# Bibliotecas de IA
 from google import genai
 from google.genai import types
+from groq import Groq
 
 # ============================================================
 # CONFIGURAÇÃO
@@ -34,7 +36,6 @@ SYSTEM_PROMPT = (
     "Foca-te apenas no que foi feito e nas competências consolidadas."
 )
 
-
 # ============================================================
 # UTILITÁRIOS
 # ============================================================
@@ -46,7 +47,6 @@ def sha256(caminho: Path) -> str:
             h.update(bloco)
     return h.hexdigest()
 
-
 def classificar_tipo(sufixo: str) -> str:
     ext = sufixo.lower()
     if ext in EXT_IMAGEM: return "imagem"
@@ -54,31 +54,23 @@ def classificar_tipo(sufixo: str) -> str:
     if ext in EXT_VIDEO:  return "video"
     return "outro"
 
-
 def inferir_contexto(caminho: Path) -> dict | None:
-    """
-    A partir de Formacao_IEFP/<Formador>/[<UC>/][<Sessão>/]<ficheiro>
-    tenta descobrir formador, UC, sessão e data.
-    """
     try:
         partes = caminho.relative_to(RAIZ).parts
     except ValueError:
         return None
 
     if len(partes) < 2:
-        return None  # ficheiro solto na raiz de Formacao_IEFP → ignora
+        return None
 
     formador = partes[0]
     uc = None
     sessao = None
     data = None
 
-    # Percorre todas as pastas intermédias (exclui o nome do ficheiro)
     for parte in partes[1:-1]:
-        # UC: começa por "UC" seguido de números
         if re.match(r"^UC\d+", parte, re.IGNORECASE):
             uc = parte
-        # Sessão: contém "sess" (Sessão, sessao, Session...)
         elif "sess" in parte.lower():
             sessao = parte
             m = re.search(r"(\d{2})-(\d{2})-(\d{4})", parte)
@@ -86,7 +78,6 @@ def inferir_contexto(caminho: Path) -> dict | None:
                 d, mo, a = m.groups()
                 data = f"{a}-{mo}-{d}"
 
-    # Fallbacks
     if not uc and len(partes) >= 3:
         uc = partes[1]
 
@@ -103,9 +94,7 @@ def inferir_contexto(caminho: Path) -> dict | None:
 
     return {"formador": formador, "uc": uc, "sessao": sessao, "fecha": data}
 
-
 def varrer_repositorio() -> list[dict]:
-    """Percorre recursivamente Formacao_IEFP/ e devolve todas as evidências válidas."""
     entradas = []
     if not RAIZ.exists():
         print(f"⚠️  Pasta {RAIZ} não encontrada.")
@@ -119,7 +108,6 @@ def varrer_repositorio() -> list[dict]:
 
         ctx = inferir_contexto(caminho)
         if not ctx:
-            print(f"⏭️  Ignorado (contexto incompleto): {caminho}")
             continue
 
         try:
@@ -141,19 +129,58 @@ def varrer_repositorio() -> list[dict]:
 
     return entradas
 
-
 # ============================================================
-# GEMINI — GERAÇÃO DE RESUMOS
+# GERAÇÃO DE RESUMOS (GEMINI + GROQ FALLBACK)
 # ============================================================
 
-def gerar_resumo(formador: str, uc: str, sessao: str, arquivos: list[str]) -> str:
+def _limpar_texto(texto: str) -> str:
+    """Aplica limpezas de segurança ao texto gerado por qualquer IA."""
+    texto = texto.strip()
+    texto = texto.replace("**", "").replace("__", "")
+    for lixo in ("Aqui tens", "Estimados formandos", "Diário de Aprendizagem:", "Segue-se"):
+        if texto.startswith(lixo):
+            texto = texto[len(lixo):].lstrip(" :,\n")
+    if "\n*" in texto:
+        texto = texto.split("\n*")[0].strip()
+    return texto
+
+def _gerar_com_gemini(prompt: str) -> str:
+    """Tenta gerar o resumo com Gemini."""
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
-        print("❌ GEMINI_API_KEY não definida no ambiente.")
-        return ""
+        raise ValueError("GEMINI_API_KEY não definida.")
 
     client = genai.Client(api_key=api_key)
+    resp = client.models.generate_content(
+        model="gemini-3.5-flash-lite",
+        contents=prompt,
+        config=types.GenerateContentConfig(
+            system_instruction=SYSTEM_PROMPT,
+            temperature=0.3,
+            max_output_tokens=300,
+        ),
+    )
+    return _limpar_texto(resp.text or "")
 
+def _gerar_com_groq(prompt: str) -> str:
+    """Tenta gerar o resumo com Groq (Llama 3)."""
+    api_key = os.environ.get("GROQ_API_KEY")
+    if not api_key:
+        raise ValueError("GROQ_API_KEY não definida.")
+
+    client = Groq(api_key=api_key)
+    resp = client.chat.completions.create(
+        messages=[
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": prompt}
+        ],
+        model="llama-3.3-70b-versatile", # Modelo gratuito e rápido da Groq
+        temperature=0.3,
+        max_tokens=300,
+    )
+    return _limpar_texto(resp.choices[0].message.content or "")
+
+def gerar_resumo(formador: str, uc: str, sessao: str, arquivos: list[str]) -> str:
     nomes = ", ".join(Path(a).name for a in arquivos[:8])
     prompt = (
         f"Evidências recolhidas ({len(arquivos)} ficheiros: imagens, PDFs ou vídeos) "
@@ -161,38 +188,27 @@ def gerar_resumo(formador: str, uc: str, sessao: str, arquivos: list[str]) -> st
         f"Escreve o resumo da sessão."
     )
 
+    # 1ª Tentativa: Gemini
     try:
-        resp = client.models.generate_content(
-            model="gemini-3.5-flash-lite",
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                system_instruction=SYSTEM_PROMPT,
-                temperature=0.3,
-                max_output_tokens=300,
-            ),
-        )
-        texto = (resp.text or "").strip()
-
-        # Limpezas de segurança
-        texto = texto.replace("**", "").replace("__", "")
-        for lixo in ("Aqui tens", "Estimados formandos", "Diário de Aprendizagem:", "Segue-se"):
-            if texto.startswith(lixo):
-                texto = texto[len(lixo):].lstrip(" :,\n")
-        if "\n*" in texto:
-            texto = texto.split("\n*")[0].strip()
-
-        return texto
+        print("   -> Tentando com Gemini...")
+        return _gerar_com_gemini(prompt)
     except Exception as e:
-        print(f"❌ Erro Gemini [{formador} / {uc} / {sessao}]: {e}")
-        return ""
+        print(f"   ⚠️ Gemini falhou ({e}). A tentar com Groq...")
 
+    # 2ª Tentativa (Fallback): Groq
+    try:
+        print("   -> Tentando com Groq...")
+        return _gerar_com_groq(prompt)
+    except Exception as e:
+        print(f"   ❌ Groq também falhou ({e}).")
+        return ""
 
 # ============================================================
 # AGREGAÇÃO
 # ============================================================
 
 def agrupar_por_sessao(entradas: list[dict]) -> dict:
-    grupos: dict = {}
+    grupos = {}
     for e in entradas:
         chave = f"{e['formador']}||{e['uc']}||{e['sessao']}"
         if chave not in grupos:
@@ -206,11 +222,9 @@ def agrupar_por_sessao(entradas: list[dict]) -> dict:
         grupos[chave]["arquivos"].append(e["ruta"])
     return grupos
 
-
 def precisa_resumo(chave: str, resumos_existentes: dict) -> bool:
     r = resumos_existentes.get(chave)
     return not (r and isinstance(r.get("resumo"), str) and len(r["resumo"].strip()) > 20)
-
 
 # ============================================================
 # MAIN
@@ -221,8 +235,7 @@ def main():
     entradas = varrer_repositorio()
     print(f"   → {len(entradas)} evidências encontradas.")
 
-    # Carregar resumos existentes (para reutilizar e para saber o que falta)
-    resumos_existentes: dict = {}
+    resumos_existentes = {}
     if FICHEIRO_SAIDA.exists():
         try:
             with open(FICHEIRO_SAIDA, "r", encoding="utf-8") as f:
@@ -231,21 +244,19 @@ def main():
         except Exception as e:
             print(f"⚠️  Não foi possível ler {FICHEIRO_SAIDA}: {e}")
 
-    # Agrupar por sessão
     grupos = agrupar_por_sessao(entradas)
     print(f"   → {len(grupos)} sessões distintas.")
 
-    # Gerar/atualizar resumos apenas para as que faltam
-    resumos_diarios: dict = {}
+    resumos_diarios = {}
     for chave, grupo in grupos.items():
         if precisa_resumo(chave, resumos_existentes):
             print(f"🤖 A gerar resumo: {chave}")
             
-            # PROTECCIÓN: Si Gemini falla, no rompemos el Action
+            # O try/except PROTETOR que havíamos combinado
             try:
                 resumo = gerar_resumo(grupo["formador"], grupo["uc"], grupo["sessao"], grupo["arquivos"])
             except Exception as e:
-                print(f"⚠️ Error en Gemini, saltando esta sesión: {e}")
+                print(f"⚠️ Erro crítico ao gerar resumo: {e}")
                 resumo = ""
                 
             if resumo:
@@ -263,11 +274,9 @@ def main():
         else:
             resumos_diarios[chave] = resumos_existentes[chave]
 
-    # Listas auxiliares
     ucs_unicas = sorted({e["uc"] for e in entradas if e.get("uc")})
     formadores_unicos = sorted({e["formador"] for e in entradas if e.get("formador")})
 
-    # Output final
     resultado = {
         "entradas": entradas,
         "ucs": ucs_unicas,
@@ -281,7 +290,6 @@ def main():
     print(f"✅ {FICHEIRO_SAIDA} atualizado: "
           f"{len(entradas)} entradas, {len(ucs_unicas)} UCs, "
           f"{len(formadores_unicos)} formadores, {len(resumos_diarios)} resumos.")
-
 
 if __name__ == "__main__":
     main()
