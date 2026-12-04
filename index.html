@@ -104,7 +104,6 @@
     .seccion-titulo { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
     .seccion-count { font-size: 0.82rem; color: var(--muted); font-weight: 500; }
 
-    /* --- Navegação em migalhas --- */
     .breadcrumbs {
       display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
       margin-bottom: 16px; font-size: 0.88rem;
@@ -118,7 +117,6 @@
     .breadcrumbs .sep { color: var(--muted); }
     .breadcrumbs .current { color: var(--text); font-weight: 600; }
 
-    /* --- Grelha de formadores --- */
     .formadores-grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px;
     }
@@ -137,7 +135,6 @@
       background: var(--accent-soft); color: var(--accent); font-weight: 600;
     }
 
-    /* --- Grelha de UCs (por formador) --- */
     .uc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
     .uc-card {
       background: var(--surface); border: 1px solid var(--border);
@@ -153,7 +150,6 @@
     }
     .uc-meta { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted); }
 
-    /* --- Sessões --- */
     .sesiones-list { display: flex; flex-direction: column; gap: 14px; }
     .sesion-card {
       background: var(--surface); border: 1px solid var(--border);
@@ -172,7 +168,6 @@
     .sesion-footer { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 10px; }
     .sesion-evidencias { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; color: var(--accent); }
 
-    /* --- Evidências --- */
     .entradas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
     .entrada-card {
       background: var(--surface); border: 1px solid var(--border);
@@ -186,8 +181,10 @@
       display: flex; align-items: center; justify-content: center;
       overflow: hidden; border-bottom: 1px solid var(--border);
     }
-    .entrada-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
-    .entrada-card:hover .entrada-media img { transform: scale(1.04); }
+    .entrada-media img,
+    .entrada-media video { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+    .entrada-card:hover .entrada-media img,
+    .entrada-card:hover .entrada-media video { transform: scale(1.04); }
     .doc-placeholder { text-align: center; color: var(--muted); padding: 20px; }
     .doc-ext { display: block; font-size: 2rem; font-weight: 800; color: var(--accent); letter-spacing: -0.02em; margin-bottom: 6px; }
     .doc-label { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
@@ -202,8 +199,6 @@
       font-weight: 700; padding: 2px 9px; border-radius: 999px; font-size: 0.72rem;
     }
     .sesion-tag { font-size: 0.72rem; color: var(--muted); }
-    .entrada-titulo { font-size: 1.02rem; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; }
-    .entrada-desc { font-size: 0.87rem; color: var(--muted); flex: 1; line-height: 1.55; }
     .entrada-footer {
       display: flex; justify-content: flex-end; align-items: center;
       gap: 8px; padding-top: 10px; border-top: 1px solid var(--border);
@@ -274,8 +269,6 @@
 
   <script>
     let datosGlobal = { ucs: [], formadores: [], entradas: [], resumos_diarios: {} };
-
-    // Estado de navegação: null = lista de formadores
     let navState = { formador: null, uc: null, sesion: null };
 
     const themeBtn = document.getElementById("themeToggle");
@@ -294,7 +287,7 @@
     }
 
     function esImagen(ruta) {
-      return /\.(png|jpe?g|gif|webp)$/i.test(ruta || "");
+      return /\.(png|jpe?g|gif|webp|bmp|heic)$/i.test(ruta || "");
     }
 
     function formatearFecha(iso) {
@@ -304,7 +297,6 @@
       return iso;
     }
 
-    // --- Estatísticas ---
     function renderStats() {
       const totalEvid = datosGlobal.entradas.length;
       const totalUC = new Set(datosGlobal.entradas.map(e => e.uc).filter(Boolean)).size;
@@ -318,7 +310,6 @@
       `;
     }
 
-    // --- Migalhas ---
     function renderBreadcrumbs() {
       const cont = document.getElementById("breadcrumbs");
       const partes = [];
@@ -357,7 +348,6 @@
       });
     }
 
-    // --- Dados auxiliares ---
     function getFormadores() {
       const mapa = new Map();
       datosGlobal.entradas.forEach(e => {
@@ -366,7 +356,7 @@
           mapa.set(e.formador, { nombre: e.formador, ucs: new Set(), evidencias: 0 });
         }
         const item = mapa.get(e.formador);
-        if (e.uc) item.ucs.add(e.uc.split(" - ")[0]); // Pega apenas o código (ex: UC01781)
+        if (e.uc) item.ucs.add(e.uc.split(" - ")[0]);
         item.evidencias++;
       });
       return Array.from(mapa.values()).sort((a, b) => a.nombre.localeCompare(b.nombre));
@@ -411,15 +401,12 @@
           }
           const s = sesiones.get(key);
           s.evidencias.push(e);
-          
-          // Busca o resumo no formato exato que o Python gera: "Formador||UC||Sessao"
           if (!s.resumen) {
             const clave_resumen = `${e.formador}||${e.uc}||${e.sessao}`;
             const resumen = datosGlobal.resumos_diarios?.[clave_resumen];
             if (resumen && resumen.resumo) s.resumen = resumen.resumo;
           }
         });
-      // Ordena por data descendente
       return Array.from(sesiones.values()).sort((a, b) => {
         const da = a.fecha_sesion || "";
         const db = b.fecha_sesion || "";
@@ -430,13 +417,11 @@
       });
     }
 
-    // --- Renderização principal do diário ---
     function renderDiario() {
       renderBreadcrumbs();
       const cont = document.getElementById("diarioContenido");
       const countEl = document.getElementById("diarioCount");
 
-      // Nível 1: lista de formadores
       if (!navState.formador) {
         countEl.textContent = "";
         const formadores = getFormadores();
@@ -462,7 +447,6 @@
         return;
       }
 
-      // Nível 2: UCs do formador
       if (!navState.uc) {
         const ucs = getUCsDeFormador(navState.formador);
         countEl.textContent = `${ucs.length} ${ucs.length === 1 ? "UC" : "UCs"}`;
@@ -493,7 +477,6 @@
         return;
       }
 
-      // Nível 3: sessões da UC
       if (!navState.sesion) {
         const sesiones = getSesionesDeUC(navState.formador, navState.uc);
         countEl.textContent = `${sesiones.length} ${sesiones.length === 1 ? "sessão" : "sessões"}`;
@@ -525,7 +508,6 @@
         return;
       }
 
-      // Nível 4: evidências da sessão
       const sesiones = getSesionesDeUC(navState.formador, navState.uc);
       const sesion = sesiones.find(s =>
         (s.sesion || s.fecha_sesion || "") === navState.sesion
@@ -538,23 +520,26 @@
       }
       cont.innerHTML = `<div class="entradas-grid">${
         evidencias.map(item => {
-          // FIX 404: encodeURI() codifica los espacios y tildes
           const ruta = encodeURI(item.ruta || "");
           const ext = (item.archivo || "").split(".").pop().toUpperCase() || "DOC";
-          
-          const mediaHtml = esImagen(item.ruta)
-            ? `<img src="${ruta}" alt="Evidência" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'100%\\' height=\\'100%\\'><text x=\\'50%\\' y=\\'50%\\' font-size=\\'14\\' text-anchor=\\'middle\\' fill=\\'#999\\'>Imagem não encontrada</text></svg>'" />`
-            : `<div class="doc-placeholder"><span class="doc-ext">${escapeHtml(ext.slice(0, 4))}</span><span class="doc-label">Documento</span></div>`;
-          
+
+          let mediaHtml;
+          if (esImagen(item.ruta)) {
+            mediaHtml = `<img src="${ruta}" alt="Evidência" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'100%\\' height=\\'100%\\'><text x=\\'50%\\' y=\\'50%\\' font-size=\\'14\\' text-anchor=\\'middle\\' fill=\\'#999\\'>Imagem não encontrada</text></svg>'" />`;
+          } else if (item.tipo === "video") {
+            mediaHtml = `<video src="${ruta}" controls preload="metadata" playsinline></video>`;
+          } else {
+            mediaHtml = `<div class="doc-placeholder"><span class="doc-ext">${escapeHtml(ext.slice(0, 4))}</span><span class="doc-label">Documento</span></div>`;
+          }
+
           return `
             <article class="entrada-card">
               <div class="entrada-media">${mediaHtml}</div>
               <div class="entrada-body">
                 <div class="entrada-meta">
-                  <span class="uc-tag">${escapeHtml(item.uc.split(" - ")[0])}</span>
+                  <span class="uc-tag">${escapeHtml((item.uc || "").split(" - ")[0])}</span>
                   <span class="sesion-tag">${escapeHtml(item.sessao || "")}</span>
                 </div>
-                <!-- Eliminado el nombre real del archivo como pediste -->
                 <div class="entrada-footer">
                   <a class="btn-abrir" href="${ruta}" target="_blank" rel="noopener">Abrir</a>
                 </div>
