@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Diário de Aprendizagem — Técnico de Instalações Elétricas, IEFP Braga" />
+  <title>Diário de Aprendizagem · Técnico de Instalações Elétricas · IEFP Braga</title>
+  <style>
+    :root {
+      --bg: #0a0f1c;
+      --surface: #131a2c;
+      --surface-2: #1a2337;
+      --text: #e8ecf4;
+      --muted: #8b95ab;
+      --accent: #4f8ff7;
+      --accent-2: #22c55e;
+      --accent-soft: rgba(79, 143, 247, 0.14);
+      --border: #232c42;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+    body.light {
+      --bg: #f4f7fc;
+      --surface: #ffffff;
+      --surface-2: #eef2f9;
+      --text: #0f172a;
+      --muted: #5a677d;
+      --accent: #2563eb;
+      --accent-2: #16a34a;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --border: #dde4ef;
+      --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding: 24px 16px 80px;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    .container { max-width: 1180px; margin: 0 auto; }
+
+    header.perfil {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 20px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px; margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+    .avatar {
+      position: relative; width: 80px; height: 80px; flex-shrink: 0;
+      border-radius: 50%; overflow: hidden;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(79, 143, 247, 0.3);
+    }
+    .avatar-fallback { font-size: 1.7rem; font-weight: 700; color: #fff; letter-spacing: 0.02em; }
+    .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+
+    .perfil-info { flex: 1 1 300px; }
+    .perfil-info .badge {
+      display: inline-block; font-size: 0.72rem; font-weight: 600;
+      color: var(--accent); background: var(--accent-soft);
+      padding: 4px 10px; border-radius: 999px;
+      letter-spacing: 0.03em; text-transform: uppercase; margin-bottom: 8px;
+    }
+    .perfil-info h1 { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 2px; }
+    .perfil-info .cargo { color: var(--muted); font-size: 0.92rem; margin-bottom: 6px; }
+    .perfil-info .descricao { color: var(--muted); font-size: 0.88rem; max-width: 600px; }
+
+    .header-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    button, .btn-link {
+      background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 9px 16px; font-size: 0.86rem; font-weight: 600;
+      font-family: inherit; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: border-color 0.15s, transform 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+    button:hover, .btn-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+
+    .progresso-geral {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+    .progresso-topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 12px;
+    }
+    .progresso-titulo {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .progresso-atual {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .progresso-linha {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .progresso-extremo {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .progresso-pista {
+      position: relative;
+      flex: 1;
+      height: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progresso-barra {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #facc15 0%, #eab308 35%, #84cc16 70%, #22c55e 100%);
+      transition: width 0.6s ease;
+    }
+
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px; margin-bottom: 28px;
+    }
+    .stat {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 16px 18px; box-shadow: var(--shadow);
+    }
+    .stat-valor { font-size: 1.7rem; font-weight: 700; letter-spacing: -0.02em; color: var(--accent); line-height: 1.2; }
+    .stat-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; margin-top: 4px; }
+
+    .filtro-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .filtro-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 18px 20px; box-shadow: var(--shadow);
+      cursor: pointer; text-align: left; display: flex; flex-direction: column;
+      justify-content: center; transition: transform 0.2s, border-color 0.2s, background 0.2s;
+    }
+    .filtro-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .filtro-card.ativo {
+      border-color: var(--accent);
+      background: var(--surface-2);
+      box-shadow: 0 0 0 1px var(--accent), var(--shadow);
+    }
+    .filtro-valor {
+      font-size: 1.7rem; font-weight: 700; letter-spacing: -0.02em;
+      color: var(--accent); line-height: 1.2;
+    }
+    .filtro-label {
+      font-size: 0.8rem; color: var(--muted); text-transform: uppercase;
+      letter-spacing: 0.05em; font-weight: 700; margin-top: 4px;
+    }
+    .filtro-sub {
+      font-size: 0.78rem; color: var(--muted); margin-top: 4px;
+    }
+    .filtro-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent-soft); color: var(--accent);
+      font-size: 0.8rem; font-weight: 700; padding: 4px 12px; border-radius: 999px;
+    }
+    .btn-limpiar-filtro {
+      padding: 5px 12px; font-size: 0.78rem; border-radius: 999px;
+    }
+
+    .seccion { margin-bottom: 36px; }
+    .seccion-header {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 12px; margin-bottom: 16px; padding-bottom: 12px;
+      border-bottom: 1px solid var(--border); flex-wrap: wrap;
+    }
+    .seccion-titulo-wrap {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .seccion-titulo { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .seccion-count { font-size: 0.82rem; color: var(--muted); font-weight: 500; }
+
+    .breadcrumbs {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      margin-bottom: 16px; font-size: 0.88rem;
+    }
+    .breadcrumbs .crumb {
+      background: none; border: none; padding: 0;
+      color: var(--accent); font-weight: 600; cursor: pointer;
+      font-family: inherit; font-size: inherit; text-decoration: none;
+    }
+    .breadcrumbs .crumb:hover { text-decoration: underline; }
+    .breadcrumbs .sep { color: var(--muted); }
+    .breadcrumbs .current { color: var(--text); font-weight: 600; }
+
+    .formadores-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px;
+    }
+    .formador-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; cursor: pointer;
+      display: flex; flex-direction: column; gap: 8px;
+      box-shadow: var(--shadow); transition: transform 0.2s, border-color 0.2s;
+    }
+    .formador-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .formador-card .fc-nombre { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; }
+    .formador-card .fc-meta { font-size: 0.8rem; color: var(--muted); }
+    .formador-card .fc-ucs { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+    .formador-card .fc-tag {
+      font-size: 0.7rem; padding: 2px 8px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent); font-weight: 600;
+    }
+
+    .uc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .uc-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
+      cursor: pointer; transition: transform 0.2s, border-color 0.2s;
+    }
+    .uc-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .uc-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+    .uc-nombre { font-size: 0.92rem; font-weight: 600; line-height: 1.4; flex: 1; }
+    .uc-curta {
+      font-size: 0.8rem; font-weight: 700; background: var(--accent-soft);
+      color: var(--accent); padding: 3px 9px; border-radius: 6px; white-space: nowrap;
+    }
+    .uc-meta { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted); }
+
+    .sesiones-list { display: flex; flex-direction: column; gap: 14px; }
+    .sesion-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+      cursor: pointer; transition: transform 0.2s, border-color 0.2s;
+    }
+    .sesion-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .sesion-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .sesion-top-material { justify-content: center; }
+    .sesion-fecha {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--accent-soft); color: var(--accent);
+      font-size: 0.8rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    }
+    .sesion-num { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    .sesion-titulo-material {
+      width: 100%;
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .sesion-resumen { font-size: 0.93rem; color: var(--text); line-height: 1.65; border-left: 3px solid var(--accent); padding-left: 12px; margin: 8px 0; }
+    .sesion-footer { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 10px; }
+    .sesion-evidencias { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; color: var(--accent); }
+
+    .entradas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+    .entrada-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+      display: flex; flex-direction: column;
+      box-shadow: var(--shadow); transition: transform 0.2s, border-color 0.2s;
+    }
+    .entrada-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .entrada-media {
+      width: 100%; height: 200px; background: var(--surface-2);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; border-bottom: 1px solid var(--border);
+    }
+    .entrada-media img,
+    .entrada-media video { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+    .entrada-card:hover .entrada-media img,
+    .entrada-card:hover .entrada-media video { transform: scale(1.04); }
+    .doc-placeholder { text-align: center; color: var(--muted); padding: 20px; }
+    .doc-ext { display: block; font-size: 2rem; font-weight: 800; color: var(--accent); letter-spacing: -0.02em; margin-bottom: 6px; }
+    .doc-label { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+
+    .entrada-body { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .entrada-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; font-size: 0.75rem; color: var(--muted); flex-wrap: wrap;
+    }
+    .uc-tag {
+      background: var(--accent-soft); color: var(--accent);
+      font-weight: 700; padding: 2px 9px; border-radius: 999px; font-size: 0.72rem;
+    }
+    .sesion-tag { font-size: 0.72rem; color: var(--muted); }
+    .entrada-footer {
+      display: flex; justify-content: flex-end; align-items: center;
+      gap: 8px; padding-top: 10px; border-top: 1px solid var(--border);
+    }
+    .btn-abrir {
+      background: transparent; color: var(--accent);
+      border: 1px solid var(--accent); border-radius: 8px;
+      padding: 5px 12px; font-size: 0.78rem; font-weight: 600;
+      text-decoration: none; transition: all 0.15s;
+    }
+    .btn-abrir:hover { background: var(--accent); color: #fff; }
+
+    .empty-state {
+      background: var(--surface); border: 1px dashed var(--border);
+      border-radius: var(--radius); padding: 40px 24px;
+      text-align: center; color: var(--muted); font-size: 0.92rem;
+      grid-column: 1 / -1;
+    }
+
+    footer.rodape {
+      margin-top: 60px; padding-top: 24px;
+      border-top: 1px solid var(--border);
+      text-align: center; font-size: 0.8rem; color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      header.perfil { flex-direction: column; text-align: center; }
+      .header-actions { justify-content: center; }
+      .perfil-info h1 { font-size: 1.3rem; }
+      .stat-valor, .filtro-valor { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="perfil">
+      <div class="avatar" aria-label="Foto de perfil">
+        <span class="avatar-fallback">GS</span>
+        <img src="perfil.jpg" alt="Foto de perfil" onerror="this.style.display='none'" />
+      </div>
+      <div class="perfil-info">
+        <span class="badge">IEFP Braga · Técnico de Instalações Elétricas</span>
+        <h1>Gonzalo Segovia</h1>
+        <p class="cargo">Formando · Curso de Técnico de Instalações Elétricas</p>
+        <p class="descricao">Diário de aprendizagem com as evidências práticas, sessões e unidades de competência do curso. Atualização automática a partir do repositório GitHub.</p>
+      </div>
+      <div class="header-actions">
+        <a class="btn-link" href="https://github.com/gonzasego/gonzalosegovia.github.io" target="_blank" rel="noopener">Ver Repositório</a>
+        <button id="themeToggle" type="button">Modo Claro</button>
+      </div>
+    </header>
+
+    <section class="progresso-geral" aria-label="Progresso geral da formação">
+      <div class="progresso-topo">
+        <span class="progresso-titulo">Progresso da Formação</span>
+        <span class="progresso-atual" id="progressoAtual">0%</span>
+      </div>
+      <div class="progresso-linha">
+        <span class="progresso-extremo">0%</span>
+        <div class="progresso-pista" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressoAria">
+          <div class="progresso-barra" id="progressoBarra"></div>
+        </div>
+        <span class="progresso-extremo">100%</span>
+      </div>
+    </section>
+
+    <section class="stats" id="stats"></section>
+
+    <section class="seccion" id="diarioSecao">
+      <div class="seccion-header">
+        <div class="seccion-titulo-wrap">
+          <h2 class="seccion-titulo" id="diarioTitulo">Diário de Aprendizagem</h2>
+          <span id="filtroActivoWrap"></span>
+        </div>
+        <span class="seccion-count" id="diarioCount"></span>
+      </div>
+      <div class="breadcrumbs" id="breadcrumbs"></div>
+      <div id="diarioContenido"></div>
+    </section>
+
+    <section class="seccion" id="categoriasSecao">
+      <div class="seccion-header">
+        <h2 class="seccion-titulo">Explorar por Tipo de Evidência</h2>
+        <span class="seccion-count">Filtrar por Formador, UC e Dia</span>
+      </div>
+      <div class="filtro-grid" id="categoriasGrid"></div>
+    </section>
+
+    <footer class="rodape">
+      <p>Gerado automaticamente a partir do repositório GitHub · Análise com Gemini e Groq</p>
+    </footer>
+  </div>
+
+  <script>
+    let datosGlobal = { ucs: [], formadores: [], entradas: [], resumos_diarios: {} };
+    let navState = { formador: null, uc: null, sesion: null, tipo: null };
+
+    const CATEGORIAS = [
+      { id: "imagem", label: "Imagens", sub: "Fotografias e capturas de montagem" },
+      { id: "video", label: "Vídeos", sub: "Gravações de ensaios e práticas" },
+      { id: "documento", label: "Documentos", sub: "PDFs, manuais, esquemas e fichas" }
+    ];
+
+    const themeBtn = document.getElementById("themeToggle");
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("light");
+      themeBtn.textContent = document.body.classList.contains("light") ? "Modo Escuro" : "Modo Claro";
+    });
+
+    function atualizarBarraProgresso() {
+      const inicio = new Date(2026, 8, 15, 0, 0, 0);
+      const fim = new Date(2027, 8, 15, 23, 59, 59);
+      const agora = new Date();
+
+      const total = fim - inicio;
+      const decorrido = Math.min(Math.max(agora - inicio, 0), total);
+      const pct = total > 0 ? (decorrido / total) * 100 : 0;
+
+      const barra = document.getElementById("progressoBarra");
+      const atual = document.getElementById("progressoAtual");
+      const aria = document.getElementById("progressoAria");
+
+      if (barra) barra.style.width = `${pct.toFixed(2)}%`;
+      if (atual) atual.textContent = `${pct.toFixed(1).replace(".", ",")}%`;
+      if (aria) aria.setAttribute("aria-valuenow", Math.round(pct));
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function codificarRuta(ruta) {
+      return String(ruta || "")
+        .split("/")
+        .map(segmento => encodeURIComponent(segmento))
+        .join("/");
+    }
+
+    function esImagen(ruta) {
+      return /\.(png|jpe?g|gif|webp|bmp|heic)$/i.test(ruta || "");
+    }
+
+    function formatearFecha(iso) {
+      if (!iso) return "";
+      const m = iso.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (m) return `${m[3]}/${m[2]}/${m[1]}`;
+      return iso;
+    }
+
+    function normalizarCategoria(item) {
+      const tipo = (item?.tipo || "").toLowerCase();
+      if (tipo === "imagem" || esImagen(item?.ruta)) return "imagem";
+      if (tipo === "video" || /\.(mp4|mov|webm|avi|mkv)$/i.test(item?.ruta || "")) return "video";
+      return "documento";
+    }
+
+    function obtenerNombreCategoria(tipoId) {
+      const cat = CATEGORIAS.find(c => c.id === tipoId);
+      return cat ? cat.label : "";
+    }
+
+    function getEntradasFiltradas() {
+      if (!navState.tipo) return datosGlobal.entradas;
+      return datosGlobal.entradas.filter(e => normalizarCategoria(e) === navState.tipo);
+    }
+
+    function seleccionarCategoria(tipoId) {
+      if (navState.tipo === tipoId) {
+        navState = { formador: null, uc: null, sesion: null, tipo: null };
+      } else {
+        navState = { formador: null, uc: null, sesion: null, tipo: tipoId };
+      }
+      renderTodo();
+      document.getElementById("diarioSecao").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function renderStats() {
+      const totalEvid = datosGlobal.entradas.length;
+      const ucsSet = new Set(
+        datosGlobal.entradas
+          .map(e => e.uc)
+          .filter(uc => uc && !uc.toLowerCase().startsWith("material"))
+      );
+      const sesionesSet = new Set(
+        datosGlobal.entradas
+          .filter(e => e.formador && e.uc && e.sessao)
+          .map(e => `${e.formador}||${e.uc}||${e.sessao}`)
+      );
+      const formadoresSet = new Set(
+        datosGlobal.entradas.map(e => e.formador).filter(Boolean)
+      );
+
+      document.getElementById("stats").innerHTML = `
+        <div class="stat"><div class="stat-valor">${totalEvid}</div><div class="stat-label">Evidências</div></div>
+        <div class="stat"><div class="stat-valor">${ucsSet.size}</div><div class="stat-label">Unidades de Competência</div></div>
+        <div class="stat"><div class="stat-valor">${sesionesSet.size}</div><div class="stat-label">Sessões Registadas</div></div>
+        <div class="stat"><div class="stat-valor">${formadoresSet.size}</div><div class="stat-label">Formadores</div></div>
+      `;
+    }
+
+    function renderCategorias() {
+      const grid = document.getElementById("categoriasGrid");
+      const conteos = { imagem: 0, video: 0, documento: 0 };
+      datosGlobal.entradas.forEach(item => {
+        const cat = normalizarCategoria(item);
+        conteos[cat] = (conteos[cat] || 0) + 1;
+      });
+
+      grid.innerHTML = CATEGORIAS.map(cat => {
+        const activa = navState.tipo === cat.id;
+        return `
+          <button type="button" class="filtro-card ${activa ? "ativo" : ""}" data-tipo="${escapeHtml(cat.id)}">
+            <div class="filtro-valor">${conteos[cat.id] || 0}</div>
+            <div class="filtro-label">${escapeHtml(cat.label)}</div>
+            <div class="filtro-sub">${escapeHtml(cat.sub)}</div>
+          </button>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".filtro-card").forEach(btn => {
+        btn.addEventListener("click", () => seleccionarCategoria(btn.dataset.tipo));
+      });
+    }
+
+    function renderFiltroActivo() {
+      const wrap = document.getElementById("filtroActivoWrap");
+      if (!navState.tipo) {
+        wrap.innerHTML = "";
+        return;
+      }
+      const nombreCat = obtenerNombreCategoria(navState.tipo);
+      wrap.innerHTML = `
+        <span class="filtro-badge">Filtro: ${escapeHtml(nombreCat)}</span>
+        <button type="button" class="btn-limpiar-filtro" id="btnLimpiarFiltro">Mostrar tudo</button>
+      `;
+      document.getElementById("btnLimpiarFiltro").addEventListener("click", () => {
+        navState = { formador: null, uc: null, sesion: null, tipo: null };
+        renderTodo();
+      });
+    }
+
+    function renderBreadcrumbs() {
+      const cont = document.getElementById("breadcrumbs");
+      const partes = [];
+
+      if (navState.tipo) {
+        partes.push(`<span class="current">${escapeHtml(obtenerNombreCategoria(navState.tipo))}</span>`);
+        partes.push(`<span class="sep">›</span>`);
+      }
+
+      partes.push(`<button class="crumb" data-nivel="formadores">Formadores</button>`);
+      if (navState.formador) {
+        partes.push(`<span class="sep">›</span>`);
+        if (navState.uc) {
+          partes.push(`<button class="crumb" data-nivel="ucs" data-formador="${escapeHtml(navState.formador)}">${escapeHtml(navState.formador)}</button>`);
+          partes.push(`<span class="sep">›</span>`);
+          if (navState.sesion) {
+            partes.push(`<button class="crumb" data-nivel="sesiones" data-formador="${escapeHtml(navState.formador)}" data-uc="${escapeHtml(navState.uc)}">${escapeHtml(navState.uc)}</button>`);
+            partes.push(`<span class="sep">›</span>`);
+            partes.push(`<span class="current">${escapeHtml(navState.sesion)}</span>`);
+          } else {
+            partes.push(`<span class="current">${escapeHtml(navState.uc)}</span>`);
+          }
+        } else {
+          partes.push(`<span class="current">${escapeHtml(navState.formador)}</span>`);
+        }
+      }
+      cont.innerHTML = partes.join(" ");
+
+      cont.querySelectorAll(".crumb").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const nivel = btn.dataset.nivel;
+          if (nivel === "formadores") {
+            navState = { ...navState, formador: null, uc: null, sesion: null };
+          } else if (nivel === "ucs") {
+            navState = { ...navState, uc: null, sesion: null };
+          } else if (nivel === "sesiones") {
+            navState = { ...navState, sesion: null };
+          }
+          renderDiario();
+        });
+      });
+    }
+
+    function getFormadores() {
+      const base = getEntradasFiltradas();
+      const mapa = new Map();
+      base.forEach(e => {
+        if (!e.formador) return;
+        if (!mapa.has(e.formador)) {
+          mapa.set(e.formador, { nombre: e.formador, ucs: new Set(), evidencias: 0 });
+        }
+        const item = mapa.get(e.formador);
+        if (e.uc && !e.uc.toLowerCase().startsWith("material")) {
+          item.ucs.add(e.uc.split(" - ")[0]);
+        }
+        item.evidencias++;
+      });
+      return Array.from(mapa.values()).sort((a, b) => a.nombre.localeCompare(b.nombre));
+    }
+
+    function getUCsDeFormador(formador) {
+      const base = getEntradasFiltradas();
+      const mapa = new Map();
+      base.filter(e => e.formador === formador).forEach(e => {
+        if (!e.uc) return;
+        const key = e.uc;
+        if (!mapa.has(key)) {
+          mapa.set(key, {
+            uc: e.uc,
+            uc_curta: e.uc.split(" - ")[0],
+            sesiones: new Set(),
+            evidencias: 0
+          });
+        }
+        const item = mapa.get(key);
+        if (e.sessao) item.sesiones.add(e.sessao);
+        item.evidencias++;
+      });
+      return Array.from(mapa.values()).sort((a, b) => a.uc_curta.localeCompare(b.uc_curta));
+    }
+
+    function getSesionesDeUC(formador, ucKey) {
+      const base = getEntradasFiltradas();
+      const sesiones = new Map();
+      base
+        .filter(e => e.formador === formador && e.uc === ucKey)
+        .forEach(e => {
+          const key = e.sessao || "sem-sessao";
+          if (!sesiones.has(key)) {
+            sesiones.set(key, {
+              sesion: e.sessao || "",
+              fecha_sesion: e.fecha || "",
+              uc: e.uc,
+              uc_curta: e.uc.split(" - ")[0],
+              formador: e.formador,
+              evidencias: [],
+              resumen: ""
+            });
+          }
+          const s = sesiones.get(key);
+          s.evidencias.push(e);
+          if (!s.resumen) {
+            const clave_resumen = `${e.formador}||${e.uc}||${e.sessao}`;
+            const resumen = datosGlobal.resumos_diarios?.[clave_resumen];
+            if (resumen && resumen.resumo) s.resumen = resumen.resumo;
+          }
+        });
+      return Array.from(sesiones.values()).sort((a, b) => {
+        if (a.sesion === "Material de Apoio" && b.sesion !== "Material de Apoio") return 1;
+        if (b.sesion === "Material de Apoio" && a.sesion !== "Material de Apoio") return -1;
+        const da = a.fecha_sesion || "";
+        const db = b.fecha_sesion || "";
+        if (da && db) return db.localeCompare(da);
+        if (da) return -1;
+        if (db) return 1;
+        return 0;
+      });
+    }
+
+    function renderDiario() {
+      renderFiltroActivo();
+      renderBreadcrumbs();
+      const cont = document.getElementById("diarioContenido");
+      const countEl = document.getElementById("diarioCount");
+      const nomeCat = navState.tipo ? obtenerNombreCategoria(navState.tipo).toLowerCase() : "";
+
+      if (!navState.formador) {
+        countEl.textContent = "";
+        const formadores = getFormadores();
+        if (!formadores.length) {
+          const msg = navState.tipo
+            ? `Não existem ${escapeHtml(nomeCat)} registadas no diário.`
+            : "Ainda não existem formadores registados. Assim que os primeiros materiais forem analisados, o diário aparecerá aqui automaticamente.";
+          cont.innerHTML = `<div class="empty-state">${msg}</div>`;
+          return;
+        }
+        cont.innerHTML = `<div class="formadores-grid">${
+          formadores.map(f => `
+            <div class="formador-card" data-formador="${escapeHtml(f.nombre)}">
+              <div class="fc-nombre">${escapeHtml(f.nombre)}</div>
+              <div class="fc-meta">${f.ucs.size} ${f.ucs.size === 1 ? "UC" : "UCs"} · ${f.evidencias} ${f.evidencias === 1 ? "evidência" : "evidências"}</div>
+              <div class="fc-ucs">${Array.from(f.ucs).map(u => `<span class="fc-tag">${escapeHtml(u)}</span>`).join("")}</div>
+            </div>
+          `).join("")
+        }</div>`;
+        cont.querySelectorAll(".formador-card").forEach(card => {
+          card.addEventListener("click", () => {
+            navState = { ...navState, formador: card.dataset.formador, uc: null, sesion: null };
+            renderDiario();
+          });
+        });
+        return;
+      }
+
+      if (!navState.uc) {
+        const ucs = getUCsDeFormador(navState.formador);
+        countEl.textContent = `${ucs.length} ${ucs.length === 1 ? "UC" : "UCs"}`;
+        if (!ucs.length) {
+          cont.innerHTML = `<div class="empty-state">Este formador não tem registos correspondentes a este filtro.</div>`;
+          return;
+        }
+        cont.innerHTML = `<div class="uc-grid">${
+          ucs.map(u => `
+            <div class="uc-card" data-uc="${escapeHtml(u.uc)}">
+              <div class="uc-card-top">
+                <span class="uc-nombre">${escapeHtml(u.uc)}</span>
+                <span class="uc-curta">${escapeHtml(u.uc_curta)}</span>
+              </div>
+              <div class="uc-meta">
+                <span>${u.sesiones.size} ${u.sesiones.size === 1 ? "sessão" : "sessões"} · ${u.evidencias} ${u.evidencias === 1 ? "evidência" : "evidências"}</span>
+              </div>
+            </div>
+          `).join("")
+        }</div>`;
+        cont.querySelectorAll(".uc-card").forEach(card => {
+          card.addEventListener("click", () => {
+            navState = { ...navState, uc: card.dataset.uc, sesion: null };
+            renderDiario();
+          });
+        });
+        return;
+      }
+
+      if (!navState.sesion) {
+        const sesiones = getSesionesDeUC(navState.formador, navState.uc);
+        countEl.textContent = `${sesiones.length} ${sesiones.length === 1 ? "sessão" : "sessões"}`;
+        if (!sesiones.length) {
+          cont.innerHTML = `<div class="empty-state">Não há sessões registadas para esta UC com o filtro atual.</div>`;
+          return;
+        }
+        cont.innerHTML = `<div class="sesiones-list">${
+          sesiones.map(s => {
+            const esMaterialApoyo = s.sesion === "Material de Apoio";
+            const tituloSesion = esMaterialApoyo ? "Material de Apoio" : (s.sesion || "");
+            const fechaHtml = esMaterialApoyo
+              ? ""
+              : `<span class="sesion-fecha">📅 ${escapeHtml(formatearFecha(s.fecha_sesion) || "Sem data")}</span>`;
+
+            return `
+              <div class="sesion-card" data-sesion="${escapeHtml(s.sesion || s.fecha_sesion || "")}">
+                <div class="sesion-top ${esMaterialApoyo ? "sesion-top-material" : ""}">
+                  ${fechaHtml}
+                  <span class="sesion-num ${esMaterialApoyo ? "sesion-titulo-material" : ""}">${escapeHtml(tituloSesion)}</span>
+                </div>
+                <p class="sesion-resumen">${escapeHtml(s.resumen || "Sessão sem resumo disponível.")}</p>
+                <div class="sesion-footer">
+                  <span class="sesion-evidencias">${s.evidencias.length} ${s.evidencias.length === 1 ? "evidência" : "evidências"}</span>
+                  <span>Clique para ver as evidências</span>
+                </div>
+              </div>
+            `;
+          }).join("")
+        }</div>`;
+        cont.querySelectorAll(".sesion-card").forEach(card => {
+          card.addEventListener("click", () => {
+            navState = { ...navState, sesion: card.dataset.sesion };
+            renderDiario();
+          });
+        });
+        return;
+      }
+
+      const sesiones = getSesionesDeUC(navState.formador, navState.uc);
+      const sesion = sesiones.find(s =>
+        (s.sesion || s.fecha_sesion || "") === navState.sesion
+      );
+      const evidencias = sesion ? sesion.evidencias.slice() : [];
+      countEl.textContent = `${evidencias.length} ${evidencias.length === 1 ? "evidência" : "evidências"}`;
+      if (!evidencias.length) {
+        cont.innerHTML = `<div class="empty-state">Não há evidências para esta sessão.</div>`;
+        return;
+      }
+      cont.innerHTML = `<div class="entradas-grid">${
+        evidencias.map(item => {
+          const ruta = codificarRuta(item.ruta || "");
+          const ext = (item.archivo || "").split(".").pop().toUpperCase() || "DOC";
+          const cat = normalizarCategoria(item);
+
+          let mediaHtml;
+          if (cat === "imagem") {
+            mediaHtml = `<img src="${ruta}" alt="Evidência" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'100%\\' height=\\'100%\\'><text x=\\'50%\\' y=\\'50%\\' font-size=\\'14\\' text-anchor=\\'middle\\' fill=\\'#999\\'>Imagem não encontrada</text></svg>'" />`;
+          } else if (cat === "video") {
+            mediaHtml = `<video src="${ruta}" controls preload="metadata" playsinline></video>`;
+          } else {
+            mediaHtml = `<div class="doc-placeholder"><span class="doc-ext">${escapeHtml(ext.slice(0, 4))}</span><span class="doc-label">Documento</span></div>`;
+          }
+
+          return `
+            <article class="entrada-card">
+              <div class="entrada-media">${mediaHtml}</div>
+              <div class="entrada-body">
+                <div class="entrada-meta">
+                  <span class="uc-tag">${escapeHtml((item.uc || "").split(" - ")[0])}</span>
+                  <span class="sesion-tag">${escapeHtml(item.sessao || "")}</span>
+                </div>
+                <div class="entrada-footer">
+                  <a class="btn-abrir" href="${ruta}" target="_blank" rel="noopener">Abrir</a>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("")
+      }</div>`;
+    }
+
+    function renderTodo() {
+      atualizarBarraProgresso();
+      renderStats();
+      renderCategorias();
+      renderDiario();
+    }
+
+    async function cargarDatos() {
+      try {
+        const resp = await fetch("datos.json", { cache: "no-store" });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const data = await resp.json();
+        datosGlobal = {
+          ucs: Array.isArray(data.ucs) ? data.ucs : [],
+          formadores: Array.isArray(data.formadores) ? data.formadores : [],
+          entradas: Array.isArray(data.entradas) ? data.entradas : [],
+          resumos_diarios: data.resumos_diarios && typeof data.resumos_diarios === "object" ? data.resumos_diarios : {}
+        };
+      } catch (err) {
+        console.error("Erro ao carregar datos.json:", err);
+      } finally {
+        renderTodo();
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      atualizarBarraProgresso();
+      cargarDatos();
+    });
+  </script>
+</body>
+</html>
