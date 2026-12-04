@@ -240,7 +240,14 @@ def main():
     for chave, grupo in grupos.items():
         if precisa_resumo(chave, resumos_existentes):
             print(f"🤖 A gerar resumo: {chave}")
-            resumo = gerar_resumo(grupo["formador"], grupo["uc"], grupo["sessao"], grupo["arquivos"])
+            
+            # PROTECCIÓN: Si Gemini falla, no rompemos el Action
+            try:
+                resumo = gerar_resumo(grupo["formador"], grupo["uc"], grupo["sessao"], grupo["arquivos"])
+            except Exception as e:
+                print(f"⚠️ Error en Gemini, saltando esta sesión: {e}")
+                resumo = ""
+                
             if resumo:
                 resumos_diarios[chave] = {
                     "formador": grupo["formador"],
@@ -250,12 +257,10 @@ def main():
                     "resumo": resumo,
                 }
             else:
-                # Mantém o resumo antigo (se existir) para não perder
                 if chave in resumos_existentes:
                     resumos_diarios[chave] = resumos_existentes[chave]
                 print(f"⚠️  Sem resumo para {chave} — será re-tentado na próxima execução.")
         else:
-            # Reutiliza o resumo existente
             resumos_diarios[chave] = resumos_existentes[chave]
 
     # Listas auxiliares
