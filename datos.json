@@ -185,69 +185,9 @@
       "uc": "Material Celestino",
       "sessao": "Material de Apoio",
       "fecha": "2026-12-04",
-      "archivo": "$$$$$$$$$$ Icc metodo_simplificado.pdf",
-      "ruta": "Formacao_IEFP/Celestino Teixeira/Material Celestino/$$$$$$$$$$ Icc metodo_simplificado.pdf",
-      "hash": "16c66019fc719d339881924bdcb3d377e1d2ae14ace341eebeeaaf4c7a9c849e",
-      "tipo": "pdf"
-    },
-    {
-      "formador": "Celestino Teixeira",
-      "uc": "Material Celestino",
-      "sessao": "Material de Apoio",
-      "fecha": "2026-12-04",
-      "archivo": "18-hd-60364-5-52-correntes-admissiveis-30c MIGUELEZ.pdf",
-      "ruta": "Formacao_IEFP/Celestino Teixeira/Material Celestino/18-hd-60364-5-52-correntes-admissiveis-30c MIGUELEZ.pdf",
-      "hash": "e1bb52eb49bb2cea9f19a90bbf39bacd5fe86a42c92aa6b7f47aa4d278d9e216",
-      "tipo": "pdf"
-    },
-    {
-      "formador": "Celestino Teixeira",
-      "uc": "Material Celestino",
-      "sessao": "Material de Apoio",
-      "fecha": "2026-12-04",
-      "archivo": "APRESENTAR  $$$$$ ARCEL_LIGAÇÃO TERRAS BT - Copy.pdf",
-      "ruta": "Formacao_IEFP/Celestino Teixeira/Material Celestino/APRESENTAR  $$$$$ ARCEL_LIGAÇÃO TERRAS BT - Copy.pdf",
+      "archivo": "ARCEL LIGAÇÃO TERRAS BT.pdf",
+      "ruta": "Formacao_IEFP/Celestino Teixeira/Material Celestino/ARCEL LIGAÇÃO TERRAS BT.pdf",
       "hash": "19afd83be72f1754916e66db38895f0615b8fc9172f788d468102bce8faf57cb",
-      "tipo": "pdf"
-    },
-    {
-      "formador": "Celestino Teixeira",
-      "uc": "Material Celestino",
-      "sessao": "Material de Apoio",
-      "fecha": "2026-12-04",
-      "archivo": "APRESENTAR  $$$$$ ARCEL_LIGAÇÃO TERRAS BT.pdf",
-      "ruta": "Formacao_IEFP/Celestino Teixeira/Material Celestino/APRESENTAR  $$$$$ ARCEL_LIGAÇÃO TERRAS BT.pdf",
-      "hash": "b1c7c372108b1a2d5c0f53287e13b93db5785958799c703508a54aea91f27e7c",
-      "tipo": "pdf"
-    },
-    {
-      "formador": "Celestino Teixeira",
-      "uc": "Material Celestino",
-      "sessao": "Material de Apoio",
-      "fecha": "2026-12-04",
-      "archivo": "ARCEL_CERTIEL FICHAS RAPIDAS IPs WC.pdf",
-      "ruta": "Formacao_IEFP/Celestino Teixeira/Material Celestino/ARCEL_CERTIEL FICHAS RAPIDAS IPs WC.pdf",
-      "hash": "7ac133c1275bb2e3a18d7bbfed1eb7641c44b480d21d128a904bf823b9866545",
-      "tipo": "pdf"
-    },
-    {
-      "formador": "Celestino Teixeira",
-      "uc": "Material Celestino",
-      "sessao": "Material de Apoio",
-      "fecha": "2026-12-04",
-      "archivo": "ARCEL_CERTIEL MANUAL SEGURANÇA ELECTRICA.pdf",
-      "ruta": "Formacao_IEFP/Celestino Teixeira/Material Celestino/ARCEL_CERTIEL MANUAL SEGURANÇA ELECTRICA.pdf",
-      "hash": "f572f689496ff08486a18027569c614bf85cc8b63cdf1800fa0470ed72a0cb8b",
-      "tipo": "pdf"
-    },
-    {
-      "formador": "Celestino Teixeira",
-      "uc": "Material Celestino",
-      "sessao": "Material de Apoio",
-      "fecha": "2026-12-04",
-      "archivo": "As-Regras-Tecnicas-das-Instalacoes-Electricas-de-Baixa-Tensao-RTIEBT.pdf",
-      "ruta": "Formacao_IEFP/Celestino Teixeira/Material Celestino/As-Regras-Tecnicas-das-Instalacoes-Electricas-de-Baixa-Tensao-RTIEBT.pdf",
-      "hash": "d9058cabd87d55bd15a51d5348a4af0b112c18212773f6e8cd72cbd4a9b84ce5",
       "tipo": "pdf"
     },
     {
@@ -285,6 +225,36 @@
       "uc": "Material Celestino",
       "sessao": "Material de Apoio",
       "fecha": "2026-12-04",
+      "archivo": "FICHAS RAPIDAS IPs WC.pdf",
+      "ruta": "Formacao_IEFP/Celestino Teixeira/Material Celestino/FICHAS RAPIDAS IPs WC.pdf",
+      "hash": "7ac133c1275bb2e3a18d7bbfed1eb7641c44b480d21d128a904bf823b9866545",
+      "tipo": "pdf"
+    },
+    {
+      "formador": "Celestino Teixeira",
+      "uc": "Material Celestino",
+      "sessao": "Material de Apoio",
+      "fecha": "2026-12-04",
+      "archivo": "Icc metodo simplificado.pdf",
+      "ruta": "Formacao_IEFP/Celestino Teixeira/Material Celestino/Icc metodo simplificado.pdf",
+      "hash": "16c66019fc719d339881924bdcb3d377e1d2ae14ace341eebeeaaf4c7a9c849e",
+      "tipo": "pdf"
+    },
+    {
+      "formador": "Celestino Teixeira",
+      "uc": "Material Celestino",
+      "sessao": "Material de Apoio",
+      "fecha": "2026-12-04",
+      "archivo": "MANUAL SEGURANÇA ELECTRICA.pdf",
+      "ruta": "Formacao_IEFP/Celestino Teixeira/Material Celestino/MANUAL SEGURANÇA ELECTRICA.pdf",
+      "hash": "f572f689496ff08486a18027569c614bf85cc8b63cdf1800fa0470ed72a0cb8b",
+      "tipo": "pdf"
+    },
+    {
+      "formador": "Celestino Teixeira",
+      "uc": "Material Celestino",
+      "sessao": "Material de Apoio",
+      "fecha": "2026-12-04",
       "archivo": "RTIBT.pdf",
       "ruta": "Formacao_IEFP/Celestino Teixeira/Material Celestino/RTIBT.pdf",
       "hash": "67f63119777214896d4515a8c69b06ea244ae285f99f222b9c169b419c0aee4e",
@@ -295,9 +265,29 @@
       "uc": "Material Celestino",
       "sessao": "Material de Apoio",
       "fecha": "2026-12-04",
-      "archivo": "RTIEBT $$$$ ARCEL_CERTIEL FICHAS RAPIDAS.pdf",
-      "ruta": "Formacao_IEFP/Celestino Teixeira/Material Celestino/RTIEBT $$$$ ARCEL_CERTIEL FICHAS RAPIDAS.pdf",
+      "archivo": "RTIEBT FICHAS RAPIDAS.pdf",
+      "ruta": "Formacao_IEFP/Celestino Teixeira/Material Celestino/RTIEBT FICHAS RAPIDAS.pdf",
       "hash": "8dd036d5aefbcfde5621cabe183e2d78c6b3fe67843b293aeee0f30c85de0336",
+      "tipo": "pdf"
+    },
+    {
+      "formador": "Celestino Teixeira",
+      "uc": "Material Celestino",
+      "sessao": "Material de Apoio",
+      "fecha": "2026-12-04",
+      "archivo": "RTIEBT.pdf",
+      "ruta": "Formacao_IEFP/Celestino Teixeira/Material Celestino/RTIEBT.pdf",
+      "hash": "d9058cabd87d55bd15a51d5348a4af0b112c18212773f6e8cd72cbd4a9b84ce5",
+      "tipo": "pdf"
+    },
+    {
+      "formador": "Celestino Teixeira",
+      "uc": "Material Celestino",
+      "sessao": "Material de Apoio",
+      "fecha": "2026-12-04",
+      "archivo": "correntes-admissiveis.pdf",
+      "ruta": "Formacao_IEFP/Celestino Teixeira/Material Celestino/correntes-admissiveis.pdf",
+      "hash": "e1bb52eb49bb2cea9f19a90bbf39bacd5fe86a42c92aa6b7f47aa4d278d9e216",
       "tipo": "pdf"
     },
     {
@@ -1385,8 +1375,8 @@
       "uc": "Material Miguel",
       "sessao": "Material de Apoio",
       "fecha": "2026-12-04",
-      "archivo": "Electronica_Boylestad_10a_Ed.pdf",
-      "ruta": "Formacao_IEFP/Miguel Barbosa/Material Miguel/Electronica_Boylestad_10a_Ed.pdf",
+      "archivo": "Electronica Boylestad 10a Ed.pdf",
+      "ruta": "Formacao_IEFP/Miguel Barbosa/Material Miguel/Electronica Boylestad 10a Ed.pdf",
       "hash": "b64f6ae7b483649c40a5be0da43c72af0d758c6085254156a7d6d94eb3e5ae27",
       "tipo": "pdf"
     },
@@ -1395,8 +1385,8 @@
       "uc": "Material Miguel",
       "sessao": "Material de Apoio",
       "fecha": "2026-12-04",
-      "archivo": "pdfcoffee.com_dispositivos-eletronicos-e-teoria-de-circuitos-11-ediao-robert-l-boylestad-pdf-free.pdf",
-      "ruta": "Formacao_IEFP/Miguel Barbosa/Material Miguel/pdfcoffee.com_dispositivos-eletronicos-e-teoria-de-circuitos-11-ediao-robert-l-boylestad-pdf-free.pdf",
+      "archivo": "dispositivos eletronicos e teoria de circuitos 11 obert l boylestad.pdf",
+      "ruta": "Formacao_IEFP/Miguel Barbosa/Material Miguel/dispositivos eletronicos e teoria de circuitos 11 obert l boylestad.pdf",
       "hash": "552ab6a0b8986b1ec180999d2433cbc60a1d004d0a4e9b6e0c08589d38393744",
       "tipo": "pdf"
     },
@@ -1548,6 +1538,116 @@
       "archivo": "WhatsApp Image 2026-12-02 at 14.34.40.jpeg",
       "ruta": "Formacao_IEFP/Miguel Barbosa/UC03918 - Implementar circuitos de eletrónica de potência/Sessão 02-12-2026/WhatsApp Image 2026-12-02 at 14.34.40.jpeg",
       "hash": "b65ae72198c7ac5f0558768e1932f277f3eff34979765aa63d212707bb554a68",
+      "tipo": "imagem"
+    },
+    {
+      "formador": "Miguel Barbosa",
+      "uc": "UC03918 - Implementar circuitos de eletrónica de potência",
+      "sessao": "Sessão 04-12-2026",
+      "fecha": "2026-12-04",
+      "archivo": "WhatsApp Image 2026-12-04 at 08.47.59.jpeg",
+      "ruta": "Formacao_IEFP/Miguel Barbosa/UC03918 - Implementar circuitos de eletrónica de potência/Sessão 04-12-2026/WhatsApp Image 2026-12-04 at 08.47.59.jpeg",
+      "hash": "a721953e33d5a97ebce64d2329e2d2751c60f27b9194364f74daee97755caa71",
+      "tipo": "imagem"
+    },
+    {
+      "formador": "Miguel Barbosa",
+      "uc": "UC03918 - Implementar circuitos de eletrónica de potência",
+      "sessao": "Sessão 04-12-2026",
+      "fecha": "2026-12-04",
+      "archivo": "WhatsApp Image 2026-12-04 at 09.01.40.jpeg",
+      "ruta": "Formacao_IEFP/Miguel Barbosa/UC03918 - Implementar circuitos de eletrónica de potência/Sessão 04-12-2026/WhatsApp Image 2026-12-04 at 09.01.40.jpeg",
+      "hash": "804c7ee760d6af677818d04bddb4d036247061fd2488eb554a3dc30b365a38aa",
+      "tipo": "imagem"
+    },
+    {
+      "formador": "Miguel Barbosa",
+      "uc": "UC03918 - Implementar circuitos de eletrónica de potência",
+      "sessao": "Sessão 04-12-2026",
+      "fecha": "2026-12-04",
+      "archivo": "WhatsApp Image 2026-12-04 at 11.28.57.jpeg",
+      "ruta": "Formacao_IEFP/Miguel Barbosa/UC03918 - Implementar circuitos de eletrónica de potência/Sessão 04-12-2026/WhatsApp Image 2026-12-04 at 11.28.57.jpeg",
+      "hash": "59d4f80207231d4c15f5c89e22279cb4259e281da404d3f7af387f74d7c3c458",
+      "tipo": "imagem"
+    },
+    {
+      "formador": "Miguel Barbosa",
+      "uc": "UC03918 - Implementar circuitos de eletrónica de potência",
+      "sessao": "Sessão 04-12-2026",
+      "fecha": "2026-12-04",
+      "archivo": "WhatsApp Image 2026-12-04 at 11.31.11 (1).jpeg",
+      "ruta": "Formacao_IEFP/Miguel Barbosa/UC03918 - Implementar circuitos de eletrónica de potência/Sessão 04-12-2026/WhatsApp Image 2026-12-04 at 11.31.11 (1).jpeg",
+      "hash": "02d20887a2d1672694ea2f91880ea92211f0c392915a7f2c77ca9b11f83e68d6",
+      "tipo": "imagem"
+    },
+    {
+      "formador": "Miguel Barbosa",
+      "uc": "UC03918 - Implementar circuitos de eletrónica de potência",
+      "sessao": "Sessão 04-12-2026",
+      "fecha": "2026-12-04",
+      "archivo": "WhatsApp Image 2026-12-04 at 11.31.11.jpeg",
+      "ruta": "Formacao_IEFP/Miguel Barbosa/UC03918 - Implementar circuitos de eletrónica de potência/Sessão 04-12-2026/WhatsApp Image 2026-12-04 at 11.31.11.jpeg",
+      "hash": "8d373519552d1e35fab931cea153c884860571039a65ce9ad6b7c514a1dda5f4",
+      "tipo": "imagem"
+    },
+    {
+      "formador": "Miguel Barbosa",
+      "uc": "UC03918 - Implementar circuitos de eletrónica de potência",
+      "sessao": "Sessão 04-12-2026",
+      "fecha": "2026-12-04",
+      "archivo": "WhatsApp Image 2026-12-04 at 11.31.17.jpeg",
+      "ruta": "Formacao_IEFP/Miguel Barbosa/UC03918 - Implementar circuitos de eletrónica de potência/Sessão 04-12-2026/WhatsApp Image 2026-12-04 at 11.31.17.jpeg",
+      "hash": "1bdbcfbc00b6876717094bbb45f87a639f58b561939cf17fa164901d80138192",
+      "tipo": "imagem"
+    },
+    {
+      "formador": "Miguel Barbosa",
+      "uc": "UC03918 - Implementar circuitos de eletrónica de potência",
+      "sessao": "Sessão 04-12-2026",
+      "fecha": "2026-12-04",
+      "archivo": "WhatsApp Image 2026-12-04 at 16.00.10.jpeg",
+      "ruta": "Formacao_IEFP/Miguel Barbosa/UC03918 - Implementar circuitos de eletrónica de potência/Sessão 04-12-2026/WhatsApp Image 2026-12-04 at 16.00.10.jpeg",
+      "hash": "240cf78bf51fecb477038c98818dbf8f9ededcb2b59c9e453a0801b821ff635e",
+      "tipo": "imagem"
+    },
+    {
+      "formador": "Miguel Barbosa",
+      "uc": "UC03918 - Implementar circuitos de eletrónica de potência",
+      "sessao": "Sessão 04-12-2026",
+      "fecha": "2026-12-04",
+      "archivo": "WhatsApp Video 2026-12-04 at 11.31.17.mp4",
+      "ruta": "Formacao_IEFP/Miguel Barbosa/UC03918 - Implementar circuitos de eletrónica de potência/Sessão 04-12-2026/WhatsApp Video 2026-12-04 at 11.31.17.mp4",
+      "hash": "b367e89a4b69e0b909bb61f6a219f325b3fba7f3cd52bf2834cd9126409841d3",
+      "tipo": "video"
+    },
+    {
+      "formador": "Miguel Barbosa",
+      "uc": "UC03918 - Implementar circuitos de eletrónica de potência",
+      "sessao": "Sessão 04-12-2026",
+      "fecha": "2026-12-04",
+      "archivo": "darlington.mp4",
+      "ruta": "Formacao_IEFP/Miguel Barbosa/UC03918 - Implementar circuitos de eletrónica de potência/Sessão 04-12-2026/darlington.mp4",
+      "hash": "5f97f6371bea9110cf4a80513809aa0b0c854b15233527cb01ebb19f580801a0",
+      "tipo": "video"
+    },
+    {
+      "formador": "Miguel Barbosa",
+      "uc": "UC03918 - Implementar circuitos de eletrónica de potência",
+      "sessao": "Sessão 04-12-2026",
+      "fecha": "2026-12-04",
+      "archivo": "esquema darlington.jpeg",
+      "ruta": "Formacao_IEFP/Miguel Barbosa/UC03918 - Implementar circuitos de eletrónica de potência/Sessão 04-12-2026/esquema darlington.jpeg",
+      "hash": "4dc46fe0176b3ba861dc808f69fa2d18b8b38bf2b5a1fa35dae1604176afbaaf",
+      "tipo": "imagem"
+    },
+    {
+      "formador": "Miguel Barbosa",
+      "uc": "UC03918 - Implementar circuitos de eletrónica de potência",
+      "sessao": "Sessão 04-12-2026",
+      "fecha": "2026-12-04",
+      "archivo": "montage darlintog.jpeg",
+      "ruta": "Formacao_IEFP/Miguel Barbosa/UC03918 - Implementar circuitos de eletrónica de potência/Sessão 04-12-2026/montage darlintog.jpeg",
+      "hash": "7526e050284dc9d01939a256cb3b2eb270e714518c150dd94d61cda5d5b0406a",
       "tipo": "imagem"
     },
     {
@@ -2070,7 +2170,7 @@
       "uc": "Material Celestino",
       "sessao": "Material de Apoio",
       "fecha": "2026-12-04",
-      "firma_evidencias": "9dba61b69ec55e8c",
+      "firma_evidencias": "4eb5782fd23fb9b8",
       "resumo": "Esta sessão centrou-se na análise de um vasto conjunto de documentos de apoio técnico essenciais para o projeto e dimensionamento de instalações elétricas de baixa tensão, incluindo normas regulamentares, manuais práticos e fichas de procedimentos da CERTIEL. Foram consultados recursos focados em temas críticos como o cálculo simplificado de correntes de curto-circuito, as regras técnicas das instalações elétricas, o dimensionamento de condutores e a escolha adequada dos esquemas de ligação à terra. A documentação abordou também aspetos fundamentais como as correntes admissíveis em cabos, os códigos de proteção IP e IK, e os critérios de segurança contra contactos indiretos e sobrecorrentes. Com estes recursos, consolidaram-se competências teóricas indispensáveis para a consulta normativa, a interpretação de esquemas elétricos e a aplicação correta dos parâmetros de segurança exigidos no setor."
     },
     "Celestino Teixeira||UC01781 - Dimensionar condutores, proteções e circuitos de instalações de energia elétrica||Sessão 19-10-2026": {
@@ -2159,7 +2259,7 @@
       "sessao": "Sessão 21-09-2026",
       "fecha": "2026-09-21",
       "firma_evidencias": "16f11ef5353289ec",
-      "resumo": "Sem resumo disponível."
+      "resumo": "Durante esta sessão, procedeu-se à análise aprofundada dos materiais teóricos e práticos disponibilizados no documento de apoio para consolidar o conhecimento sobre componentes eletrónicos passivos. Os formandos examinaram os princípios fundamentais de funcionamento e aplicação destes elementos nos circuitos elétricos, focando-se na identificação correta das suas características técnicas e parâmetros de desempenho. Esta atividade permitiu reforçar a capacidade de interpretação de esquemas elétricos e a seleção adequada dos componentes para futuras montagens práticas no laboratório. O estudo destes conteúdos teóricos constitui uma base essencial para garantir a segurança e a eficácia na implementação de sistemas eletrónicos."
     },
     "João Baptista||UC01993 - Executar análise de circuitos RLC||Sessão 02-11-2026": {
       "formador": "João Baptista",
@@ -2272,6 +2372,14 @@
       "fecha": "2026-12-02",
       "firma_evidencias": "ad9ae68ba5701908",
       "resumo": "A sessão foi dedicada ao estudo e montagem prática de circuitos com semicondutores de potência, abordando conceitos teóricos sobre transistores BJT e FET, com especial destaque para os MOSFETs de canal n e canal p do tipo intensificação. Analisaram-se as características de construção, os símbolos normalizados e as curvas de dreno que relacionam a tensão e a corrente em diferentes condições de polarização. Em contexto prático, efetuou-se a montagem de um circuito de teste numa placa de ensaio (breadboard), utilizando pinças de teste, resistências e um LED para validar o comportamento de comutação do semicondutor. Com estes trabalhos, consolidaram-se competências essenciais na identificação de terminais de dispositivos de eletrónica de potência e na interpretação de fichas técnicas e esquemas elétricos aplicados."
+    },
+    "Miguel Barbosa||UC03918 - Implementar circuitos de eletrónica de potência||Sessão 04-12-2026": {
+      "formador": "Miguel Barbosa",
+      "uc": "UC03918 - Implementar circuitos de eletrónica de potência",
+      "sessao": "Sessão 04-12-2026",
+      "fecha": "2026-12-04",
+      "firma_evidencias": "214435491298c2e0",
+      "resumo": "Durante esta sessão, os formandos aprofundaram o estudo teórico e prático dos transistores, explorando a sua classificação estrutural através de esquemas explicativos e diagramas de tipologias. O trabalho prático centrou-se na montagem e teste de circuitos com transistores em configuração Darlington e transistores de efeito de campo, utilizando placas de ensaio breadboard, cabos de ligação e fontes de alimentação para acionar cargas sinalizadas por díodos LED. Esta atividade permitiu consolidar competências na implementação e validação de montagens eletrónicas de potência, correlacionando o comportamento dos semicondutores com a teoria estudada."
     },
     "Miguel Barbosa||UC03918 - Implementar circuitos de eletrónica de potência||Sessão 10-11-2026": {
       "formador": "Miguel Barbosa",
