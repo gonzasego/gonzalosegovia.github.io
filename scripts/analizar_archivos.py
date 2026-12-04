@@ -1,10 +1,14 @@
 """
-Script de análise de evidências do curso Técnico de Instalações Elétricas (IEFP Braga).
-Escaneia Formacao_IEFP/, calcula hashes SHA-256, agrupa por sessões e gera resumos com Gemini e Groq (fallback).
+Script de análise multimodal e auditoria de evidências do curso Técnico de Instalações Elétricas (IEFP Braga).
+Escaneia recursivamente Formacao_IEFP/ (todas as pastas e subpastas), calcula hashes SHA-256,
+inspeciona imagens e extrai texto de documentos quando possível, gera/limpa resumos em PT-PT
+com Gemini (gemini-3.5-flash-lite) e fallback Groq, e audita datos.json.
 """
 
+import io
 import os
 import re
+import time
 import json
 import hashlib
 from pathlib import Path
@@ -12,7 +16,6 @@ from datetime import datetime
 
 from google import genai
 from google.genai import types
-from groq import Groq
 
 # ============================================================
 # CONFIGURAÇÃO
@@ -22,18 +25,35 @@ RAIZ = Path("Formacao_IEFP")
 FICHEIRO_SAIDA = Path("datos.json")
 
 EXT_IMAGEM = {".jpg", ".jpeg", ".png", ".gif", ".webp", ".bmp", ".heic"}
-EXT_PDF    = {".pdf"}
 EXT_VIDEO  = {".mp4", ".mov", ".webm", ".avi", ".mkv"}
-EXT_VALIDAS = EXT_IMAGEM | EXT_PDF | EXT_VIDEO
+EXT_DOC    = {
+    ".pdf",
+    ".doc", ".docx", ".odt", ".rtf",
+    ".ppt", ".pptx", ".odp",
+    ".xls", ".xlsx", ".ods", ".csv",
+    ".txt",
+}
+EXT_VALIDAS = EXT_IMAGEM | EXT_VIDEO | EXT_DOC
+
+MAX_IMAGENS_POR_SESSAO = 4
+MAX_BYTES_IMAGEM = 3_500_000  # ~3.5 MB por imagem para manter rapidez e limites gratuitos
+
+RESUMOS_INVALIDOS = {
+    "",
+    "sem resumo disponível.",
+    "sem resumo disponível",
+    "sessão sem resumo disponível.",
+}
 
 SYSTEM_PROMPT = (
-    "És um redator do Diário de Aprendizagem do IEFP. "
+    "És um redator técnico do Diário de Aprendizagem do curso Técnico de Instalações Elétricas (IEFP Braga). "
+    "Analisas as evidências da sessão (incluindo o conteúdo visível nas imagens e o texto dos documentos quando fornecido). "
     "Escreves APENAS um parágrafo corrido em português de Portugal (PT-PT), "
     "de 3 a 5 frases, sem formatação markdown, sem títulos, sem listas, sem assinatura, "
     "e NUNCA repetes os metadados da sessão (nome do formador, código da UC ou data). "
     "Não uses a palavra 'Aqui tens' nem expressões do género. "
-    "Foca-te apenas no que foi feito e nas competências consolidadas. "
-    "Se for material de apoio, foca-te em descrever o tipo de documento (ex: manual, esquema, apontamentos)."
+    "Foca-te no que se vê nas evidências, no trabalho prático/teórico realizado e nas competências consolidadas. "
+    "Se for material de apoio, descreve os temas e o tipo de documentos (manuais, apresentações, fichas, esquemas)."
 )
 
 # ============================================================
@@ -51,10 +71,18 @@ def classificar_tipo(sufixo: str) -> str:
     ext = sufixo.lower()
     if ext in EXT_IMAGEM:
         return "imagem"
-    if ext in EXT_PDF:
-        return "pdf"
     if ext in EXT_VIDEO:
         return "video"
+    if ext == ".pdf":
+        return "pdf"
+    if ext in {".doc", ".docx", ".odt", ".rtf"}:
+        return "word"
+    if ext in {".ppt", ".pptx", ".odp"}:
+        return "powerpoint"
+    if ext in {".xls", ".xlsx", ".ods", ".csv"}:
+        return "folha_calculo"
+    if ext in EXT_DOC:
+        return "documento"
     return "outro"
 
 def inferir_contexto(caminho: Path) -> dict | None:
@@ -66,38 +94,33 @@ def inferir_contexto(caminho: Path) -> dict | None:
     if len(partes) < 2:
         return None
 
-    formador = partes[0].strip()
-    if not formador:
-        return None
-
+    formador = partes[0]
     uc = None
     sessao = "Material de Apoio"
     data = None
 
     for parte in partes[1:-1]:
-        if re.match(r"^UC\d+", parte, re.IGNORECASE):
-            uc = parte.strip()
-        elif "sess" in parte.lower():
-            sessao = parte.strip()
+        if not uc and re.match(r"^UC\d+", parte, re.IGNORECASE):
+            uc = parte
+        if "sess" in parte.lower():
+            sessao = parte
             m = re.search(r"(\d{2})-(\d{2})-(\d{4})", parte)
             if m:
                 d, mo, a = m.groups()
                 data = f"{a}-{mo}-{d}"
 
-    # Se não houver pasta UC específica, usa a pasta imediatamente após o formador
-    if not uc and len(partes) >= 3:
-        uc = partes[1].strip()
+    if not uc:
+        if len(partes) >= 3:
+            uc = partes[1]
+        else:
+            uc = f"Material {formador.split()[0]}"
 
-    # Se não for uma sessão formal, usa a data de modificação do ficheiro
     if sessao == "Material de Apoio":
         try:
             ts = caminho.stat().st_mtime
             data = datetime.fromtimestamp(ts).strftime("%Y-%m-%d")
         except Exception:
             data = None
-
-    if not uc:
-        return None
 
     return {"formador": formador, "uc": uc, "sessao": sessao, "fecha": data}
 
@@ -109,6 +132,8 @@ def varrer_repositorio() -> list[dict]:
 
     for caminho in sorted(RAIZ.rglob("*")):
         if not caminho.is_file():
+            continue
+        if caminho.name.startswith(".") or caminho.name.startswith("~$"):
             continue
         if caminho.suffix.lower() not in EXT_VALIDAS:
             continue
@@ -137,101 +162,244 @@ def varrer_repositorio() -> list[dict]:
     return entradas
 
 # ============================================================
-# GERAÇÃO DE RESUMOS (GEMINI + GROQ FALLBACK)
+# LEITURA DE CONTEÚDO (IMAGENS E DOCUMENTOS)
 # ============================================================
 
-def _limpar_texto(texto: str) -> str:
-    texto = (texto or "").strip()
-    if not texto:
+def preparar_imagem_parte(ruta_str: str) -> types.Part | None:
+    ruta = Path(ruta_str)
+    if not ruta.exists() or not ruta.is_file():
+        return None
+    ext = ruta.suffix.lower()
+    if ext not in EXT_IMAGEM:
+        return None
+
+    mime_map = {
+        ".jpg": "image/jpeg",
+        ".jpeg": "image/jpeg",
+        ".png": "image/png",
+        ".gif": "image/gif",
+        ".webp": "image/webp",
+        ".bmp": "image/bmp",
+        ".heic": "image/heic",
+    }
+    mime = mime_map.get(ext, "image/jpeg")
+
+    try:
+        dados = ruta.read_bytes()
+        if len(dados) > MAX_BYTES_IMAGEM:
+            try:
+                from PIL import Image
+                img = Image.open(io.BytesIO(dados))
+                img.thumbnail((1280, 1280))
+                buf = io.BytesIO()
+                formato = "PNG" if ext == ".png" else "JPEG"
+                mime = "image/png" if formato == "PNG" else "image/jpeg"
+                if formato == "JPEG" and img.mode in ("RGBA", "P"):
+                    img = img.convert("RGB")
+                img.save(buf, format=formato, quality=82)
+                dados = buf.getvalue()
+            except Exception:
+                return None
+
+        return types.Part.from_bytes(data=dados, mime_type=mime)
+    except Exception:
+        return None
+
+def extrair_texto_documento(ruta_str: str, max_chars: int = 800) -> str:
+    ruta = Path(ruta_str)
+    if not ruta.exists() or not ruta.is_file():
         return ""
-    if texto.startswith("```"):
-        texto = re.sub(r"^```[a-zA-Z]*\s*", "", texto)
-        texto = re.sub(r"\s*```$", "", texto)
-    texto = texto.replace("**", "").replace("__", "").replace("`", "")
-    for lixo in (
-        "Aqui tens o registo para o Diário de Aprendizagem, redigido em português de Portugal (PT-PT) e alinhado com as diretrizes do IEFP:",
-        "Aqui tens o texto em português de Portugal (PT-PT), redigido com um tom profissional e adequado para o Diário de Aprendizagem do IEFP:",
-        "Aqui tens a sugestão de texto para o teu Diário de Aprendizagem, em português de Portugal (PT-PT), mantendo o tom profissional adequado ao contexto do IEFP:",
-        "Aqui tens a entrada para o Diário de Aprendizagem, redigida em português de Portugal (PT-PT) e com o tom profissional adequado:",
-        "Aqui tens",
-        "Estimados formandos",
-        "Diário de Aprendizagem:",
-        "Segue-se",
-    ):
-        if texto.startswith(lixo):
-            texto = texto[len(lixo):].lstrip(" :,\n-")
-    texto = re.sub(r"^(Formador|UC|Sessão)\s*:.*$", "", texto, flags=re.MULTILINE)
-    if "\n*" in texto:
-        texto = texto.split("\n*")[0].strip()
-    if "\nCom os melhores cumprimentos" in texto:
-        texto = texto.split("\nCom os melhores cumprimentos")[0].strip()
-    texto = re.sub(r"\s+", " ", texto).strip()
+    ext = ruta.suffix.lower()
+
+    try:
+        if ext in {".txt", ".csv"}:
+            txt = ruta.read_text(encoding="utf-8", errors="ignore")
+            return re.sub(r"\s+", " ", txt).strip()[:max_chars]
+
+        if ext == ".docx":
+            try:
+                import docx
+                doc = docx.Document(str(ruta))
+                parrafos = [p.text.strip() for p in doc.paragraphs if p.text.strip()]
+                return re.sub(r"\s+", " ", " ".join(parrafos)).strip()[:max_chars]
+            except Exception:
+                return ""
+
+        if ext == ".pptx":
+            try:
+                from pptx import Presentation
+                prs = Presentation(str(ruta))
+                textos = []
+                for slide in prs.slides[:8]:
+                    for shape in slide.shapes:
+                        if getattr(shape, "has_text_frame", False) and shape.text_frame.text.strip():
+                            textos.append(shape.text_frame.text.strip())
+                return re.sub(r"\s+", " ", " ".join(textos)).strip()[:max_chars]
+            except Exception:
+                return ""
+
+        if ext == ".pdf":
+            try:
+                from pypdf import PdfReader
+                reader = PdfReader(str(ruta))
+                textos = []
+                for pagina in reader.pages[:4]:
+                    extraido = pagina.extract_text() or ""
+                    if extraido.strip():
+                        textos.append(extraido.strip())
+                    if len(" ".join(textos)) >= max_chars:
+                        break
+                return re.sub(r"\s+", " ", " ".join(textos)).strip()[:max_chars]
+            except Exception:
+                return ""
+    except Exception:
+        return ""
+
+    return ""
+
+# ============================================================
+# LIMPEZA E VALIDAÇÃO DE RESUMOS
+# ============================================================
+
+def limpar_texto(texto: str) -> str:
+    if not isinstance(texto, str):
+        return ""
+    texto = texto.strip()
+    if texto.lower() in RESUMOS_INVALIDOS:
+        return ""
+
+    linhas = [l.strip() for l in texto.splitlines() if l.strip()]
+    linhas_filtradas = []
+    for l in linhas:
+        l_sem_md = l.replace("**", "").replace("__", "").strip()
+        if re.match(r"^(aqui tens|segue-se|diário de aprendizagem|formador:|uc:|sess[ãa]o:|data:)", l_sem_md, re.IGNORECASE):
+            continue
+        if re.match(r"^(com os melhores cumprimentos|o formador[,:]|\*[^*]+\*)$", l, re.IGNORECASE):
+            continue
+        linhas_filtradas.append(l_sem_md)
+
+    texto = " ".join(linhas_filtradas)
+    texto = re.sub(
+        r"^(estimados formandos[,:\s]*|caros formandos[,:\s]*)",
+        "",
+        texto,
+        flags=re.IGNORECASE,
+    ).strip()
+
+    if texto:
+        texto = texto[0].upper() + texto[1:]
+
+    texto = re.sub(r"\s{2,}", " ", texto).strip()
     return texto
 
-def _gerar_com_gemini(prompt: str) -> str:
+def resumen_es_valido(texto: str) -> bool:
+    limpo = limpar_texto(texto)
+    if not limpo or limpo.lower() in RESUMOS_INVALIDOS:
+        return False
+    return len(limpo) >= 40
+
+# ============================================================
+# GERAÇÃO DE RESUMOS (GEMINI 3.5 FLASH LITE + GROQ FALLBACK)
+# ============================================================
+
+def _gerar_com_gemini(prompt: str, partes_imagem: list[types.Part]) -> str:
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
         raise ValueError("GEMINI_API_KEY não definida.")
 
     client = genai.Client(api_key=api_key)
+    conteudos = [prompt, *partes_imagem] if partes_imagem else prompt
+
     resp = client.models.generate_content(
-        model="gemini-2.5-flash",
-        contents=prompt,
+        model="gemini-3.5-flash-lite",
+        contents=conteudos,
         config=types.GenerateContentConfig(
             system_instruction=SYSTEM_PROMPT,
-            temperature=0.3,
-            max_output_tokens=300,
+            max_output_tokens=340,
         ),
     )
-    return _limpar_texto(resp.text or "")
+    return limpar_texto(resp.text or "")
 
 def _gerar_com_groq(prompt: str) -> str:
+    try:
+        from groq import Groq
+    except ImportError:
+        print("   ⚠️ A biblioteca 'groq' não está instalada. Ignorando Groq.")
+        return ""
+
     api_key = os.environ.get("GROQ_API_KEY")
     if not api_key:
-        raise ValueError("GROQ_API_KEY não definida.")
+        print("   ⚠️ GROQ_API_KEY não definida.")
+        return ""
 
     client = Groq(api_key=api_key)
-    resp = client.chat.completions.create(
-        messages=[
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": prompt},
-        ],
-        model="llama-3.3-70b-versatile",
-        temperature=0.3,
-        max_tokens=300,
-    )
-    return _limpar_texto(resp.choices[0].message.content or "")
+    for tentativa in range(3):
+        try:
+            resp = client.chat.completions.create(
+                messages=[
+                    {"role": "system", "content": SYSTEM_PROMPT},
+                    {"role": "user", "content": prompt},
+                ],
+                model="llama-3.3-70b-versatile",
+                temperature=0.3,
+                max_tokens=340,
+            )
+            return limpar_texto(resp.choices[0].message.content or "")
+        except Exception as e:
+            espera = 4 * (tentativa + 1)
+            print(f"   ⚠️ Groq tentativa {tentativa + 1} falhou ({e}). A aguardar {espera}s...")
+            time.sleep(espera)
+    return ""
 
 def gerar_resumo(formador: str, uc: str, sessao: str, arquivos: list[str]) -> str:
     nomes = ", ".join(Path(a).name for a in arquivos[:12])
+
+    # Seleciona até MAX_IMAGENS_POR_SESSAO distribuídas ao longo da sessão
+    rutas_imagens = [a for a in arquivos if Path(a).suffix.lower() in EXT_IMAGEM]
+    partes_imagem: list[types.Part] = []
+    if rutas_imagens:
+        paso = max(1, len(rutas_imagens) // MAX_IMAGENS_POR_SESSAO)
+        seleccionadas = rutas_imagens[::paso][:MAX_IMAGENS_POR_SESSAO]
+        for r_img in seleccionadas:
+            parte = preparar_imagem_parte(r_img)
+            if parte:
+                partes_imagem.append(parte)
+
+    # Extrae texto de documentos (hasta 3 archivos para no exceder contexto)
+    extractos_docs: list[str] = []
+    rutas_docs = [a for a in arquivos if Path(a).suffix.lower() in EXT_DOC]
+    for r_doc in rutas_docs[:3]:
+        txt_doc = extrair_texto_documento(r_doc, max_chars=700)
+        if txt_doc:
+            extractos_docs.append(f"[{Path(r_doc).name}]: {txt_doc}")
+
+    bloque_docs = ""
+    if extractos_docs:
+        bloque_docs = "\n\nExcertos de documentos encontrados:\n" + "\n".join(extractos_docs)
+
     prompt = (
-        f"Evidências recolhidas ({len(arquivos)} ficheiros: imagens, PDFs ou vídeos) "
-        f"na sessão '{sessao}' da UC '{uc}' (formador: {formador}):\n{nomes}\n\n"
-        f"Escreve o resumo da sessão."
+        f"Contexto da sessão '{sessao}' na UC '{uc}' ({len(arquivos)} ficheiros no total): {nomes}."
+        f"{bloque_docs}\n\n"
+        f"Com base nas imagens anexadas (se existirem), nos excertos de documentos e nos ficheiros recolhidos, "
+        f"escreve o resumo técnico da sessão."
     )
 
     try:
-        print("   -> Tentando com Gemini...")
-        res = _gerar_com_gemini(prompt)
-        if res:
+        print(f"   -> Tentando com Gemini (gemini-3.5-flash-lite) [{len(partes_imagem)} imagens, {len(extractos_docs)} docs lidos]...")
+        res = _gerar_com_gemini(prompt, partes_imagem)
+        if resumen_es_valido(res):
             return res
-        print("   ⚠️ Gemini devolveu resposta vazia. A tentar com Groq...")
     except Exception as e:
         print(f"   ⚠️ Gemini falhou ({e}). A tentar com Groq...")
 
-    try:
-        print("   -> Tentando com Groq...")
-        res = _gerar_com_groq(prompt)
-        if res:
-            return res
-        print("   ⚠️ Groq devolveu resposta vazia.")
-    except Exception as e:
-        print(f"   ❌ Groq também falhou ({e}).")
+    res_groq = _gerar_com_groq(prompt)
+    if resumen_es_valido(res_groq):
+        return res_groq
 
     return ""
 
 # ============================================================
-# AGREGAÇÃO
+# AGREGAÇÃO E AUDITORIA
 # ============================================================
 
 def agrupar_por_sessao(entradas: list[dict]) -> dict:
@@ -248,38 +416,54 @@ def agrupar_por_sessao(entradas: list[dict]) -> dict:
                 "hashes": [],
             }
         grupos[chave]["arquivos"].append(e["ruta"])
-        if e.get("hash"):
-            grupos[chave]["hashes"].append(e["hash"])
+        grupos[chave]["hashes"].append(e["hash"])
 
-    for grupo in grupos.values():
-        grupo["firma_evidencias"] = hashlib.sha256(
-            "|".join(sorted(grupo["hashes"])).encode("utf-8")
-        ).hexdigest()
-
+    for g in grupos.values():
+        g["firma_evidencias"] = hashlib.sha256("|".join(sorted(g["hashes"])).encode("utf-8")).hexdigest()[:16]
     return grupos
 
-def precisa_resumo(chave: str, grupo: dict, resumos_existentes: dict) -> bool:
-    r = resumos_existentes.get(chave)
-    if not r or not isinstance(r.get("resumo"), str):
+def precisa_resumo(grupo: dict, r_existente: dict | None) -> bool:
+    if not r_existente or not isinstance(r_existente, dict):
         return True
-
-    texto = r["resumo"].strip()
-    if len(texto) <= 20 or texto.lower().startswith("sem resumo"):
+    if not resumen_es_valido(r_existente.get("resumo", "")):
         return True
-
-    # Se já existia assinatura de evidências e mudou, regenera
-    firma_guardada = r.get("firma_evidencias")
-    if firma_guardada and grupo.get("firma_evidencias") != firma_guardada:
+    firma_antiga = r_existente.get("firma_evidencias")
+    if firma_antiga and firma_antiga != grupo["firma_evidencias"]:
         return True
-
     return False
+
+def auditar_dados(resultado: dict) -> list[str]:
+    avisos = []
+    entradas = resultado.get("entradas", [])
+    resumos = resultado.get("resumos_diarios", {})
+
+    if not entradas:
+        avisos.append("Lista 'entradas' está vazia.")
+
+    rutas_vistas = set()
+    for i, e in enumerate(entradas):
+        for campo in ("formador", "uc", "sessao", "archivo", "ruta", "hash", "tipo"):
+            if not e.get(campo):
+                avisos.append(f"Entrada #{i} sem campo obrigatório '{campo}'.")
+        ruta = e.get("ruta", "")
+        if ruta in rutas_vistas:
+            avisos.append(f"Rota duplicada detetada: {ruta}")
+        rutas_vistas.add(ruta)
+        if ruta and not Path(ruta).exists():
+            avisos.append(f"Ficheiro em falta no disco: {ruta}")
+
+    sem_resumo = [k for k, v in resumos.items() if not resumen_es_valido(v.get("resumo", ""))]
+    if sem_resumo:
+        avisos.append(f"{len(sem_resumo)} sessões ainda sem resumo válido.")
+
+    return avisos
 
 # ============================================================
 # MAIN
 # ============================================================
 
 def main():
-    print("🔍 A varrer Formacao_IEFP/ ...")
+    print("🔍 A varrer Formacao_IEFP/ (todas as pastas e subpastas)...")
     entradas = varrer_repositorio()
     print(f"   → {len(entradas)} evidências encontradas.")
 
@@ -293,15 +477,24 @@ def main():
             print(f"⚠️  Não foi possível ler {FICHEIRO_SAIDA}: {e}")
 
     grupos = agrupar_por_sessao(entradas)
-    print(f"   → {len(grupos)} sessões distintas.")
+    print(f"   → {len(grupos)} sessões/grupos distintos.")
 
     resumos_diarios = {}
     for chave, grupo in grupos.items():
-        if precisa_resumo(chave, grupo, resumos_existentes):
-            print(f"🤖 A gerar resumo: {chave}")
-            resumo = gerar_resumo(grupo["formador"], grupo["uc"], grupo["sessao"], grupo["arquivos"])
+        existente = resumos_existentes.get(chave)
 
-            if resumo:
+        if existente and isinstance(existente.get("resumo"), str):
+            existente["resumo"] = limpar_texto(existente["resumo"])
+
+        if precisa_resumo(grupo, existente):
+            print(f"🤖 A gerar/atualizar resumo: {chave}")
+            try:
+                resumo = gerar_resumo(grupo["formador"], grupo["uc"], grupo["sessao"], grupo["arquivos"])
+            except Exception as e:
+                print(f"⚠️ Erro crítico ao gerar resumo: {e}")
+                resumo = ""
+
+            if resumen_es_valido(resumo):
                 resumos_diarios[chave] = {
                     "formador": grupo["formador"],
                     "uc": grupo["uc"],
@@ -310,26 +503,25 @@ def main():
                     "firma_evidencias": grupo["firma_evidencias"],
                     "resumo": resumo,
                 }
+                time.sleep(2.0)
             else:
-                anterior = resumos_existentes.get(chave, {})
                 resumos_diarios[chave] = {
                     "formador": grupo["formador"],
                     "uc": grupo["uc"],
                     "sessao": grupo["sessao"],
                     "fecha": grupo["fecha"],
                     "firma_evidencias": grupo["firma_evidencias"],
-                    "resumo": _limpar_texto(anterior.get("resumo", "")) or "Sem resumo disponível.",
+                    "resumo": (existente or {}).get("resumo") or "Sem resumo disponível.",
                 }
-                print(f"⚠️  Sem resumo para {chave} — será re-tentado na próxima execução.")
+                print(f"⚠️  Sem resumo válido para {chave} — será re-tentado na próxima execução.")
         else:
-            existente = resumos_existentes[chave]
             resumos_diarios[chave] = {
                 "formador": grupo["formador"],
                 "uc": grupo["uc"],
                 "sessao": grupo["sessao"],
                 "fecha": grupo["fecha"],
                 "firma_evidencias": grupo["firma_evidencias"],
-                "resumo": _limpar_texto(existente.get("resumo", "")),
+                "resumo": existente["resumo"],
             }
 
     ucs_unicas = sorted({
@@ -345,14 +537,18 @@ def main():
         "resumos_diarios": resumos_diarios,
     }
 
+    avisos = auditar_dados(resultado)
+    if avisos:
+        print("📋 Auditoria de datos.json:")
+        for av in avisos:
+            print(f"   - {av}")
+
     with open(FICHEIRO_SAIDA, "w", encoding="utf-8") as f:
         json.dump(resultado, f, ensure_ascii=False, indent=2)
 
-    print(
-        f"✅ {FICHEIRO_SAIDA} atualizado: "
-        f"{len(entradas)} entradas, {len(ucs_unicas)} UCs, "
-        f"{len(formadores_unicos)} formadores, {len(resumos_diarios)} resumos."
-    )
+    print(f"✅ {FICHEIRO_SAIDA} atualizado: "
+          f"{len(entradas)} entradas, {len(ucs_unicas)} UCs, "
+          f"{len(formadores_unicos)} formadores, {len(resumos_diarios)} resumos.")
 
 if __name__ == "__main__":
     main()
