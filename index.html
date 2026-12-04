@@ -95,11 +95,54 @@
     .stat-valor { font-size: 1.7rem; font-weight: 700; letter-spacing: -0.02em; color: var(--accent); line-height: 1.2; }
     .stat-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; margin-top: 4px; }
 
+    .filtro-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .filtro-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 18px 20px; box-shadow: var(--shadow);
+      cursor: pointer; text-align: left; display: flex; flex-direction: column;
+      justify-content: center; transition: transform 0.2s, border-color 0.2s, background 0.2s;
+    }
+    .filtro-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .filtro-card.ativo {
+      border-color: var(--accent);
+      background: var(--surface-2);
+      box-shadow: 0 0 0 1px var(--accent), var(--shadow);
+    }
+    .filtro-valor {
+      font-size: 1.7rem; font-weight: 700; letter-spacing: -0.02em;
+      color: var(--accent); line-height: 1.2;
+    }
+    .filtro-label {
+      font-size: 0.8rem; color: var(--muted); text-transform: uppercase;
+      letter-spacing: 0.05em; font-weight: 700; margin-top: 4px;
+    }
+    .filtro-sub {
+      font-size: 0.78rem; color: var(--muted); margin-top: 4px;
+    }
+    .filtro-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent-soft); color: var(--accent);
+      font-size: 0.8rem; font-weight: 700; padding: 4px 12px; border-radius: 999px;
+    }
+    .btn-limpiar-filtro {
+      padding: 5px 12px; font-size: 0.78rem; border-radius: 999px;
+    }
+
     .seccion { margin-bottom: 36px; }
     .seccion-header {
-      display: flex; justify-content: space-between; align-items: baseline;
+      display: flex; justify-content: space-between; align-items: center;
       gap: 12px; margin-bottom: 16px; padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border); flex-wrap: wrap;
+    }
+    .seccion-titulo-wrap {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
     }
     .seccion-titulo { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
     .seccion-count { font-size: 0.82rem; color: var(--muted); font-weight: 500; }
@@ -236,7 +279,7 @@
       header.perfil { flex-direction: column; text-align: center; }
       .header-actions { justify-content: center; }
       .perfil-info h1 { font-size: 1.3rem; }
-      .stat-valor { font-size: 1.4rem; }
+      .stat-valor, .filtro-valor { font-size: 1.4rem; }
     }
   </style>
 </head>
@@ -254,20 +297,31 @@
         <p class="descricao">Diário de aprendizagem com as evidências práticas, sessões e unidades de competência do curso. Atualização automática a partir do repositório GitHub.</p>
       </div>
       <div class="header-actions">
-        <a class="btn-link" href="[https://github.com/gonzasego/gonzalosegovia.github.io](https://github.com/gonzasego/gonzalosegovia.github.io)" target="_blank" rel="noopener">Ver Repositório</a>
+        <a class="btn-link" href="https://github.com/gonzasego/gonzalosegovia.github.io" target="_blank" rel="noopener">Ver Repositório</a>
         <button id="themeToggle" type="button">Modo Claro</button>
       </div>
     </header>
 
     <section class="stats" id="stats"></section>
 
-    <section class="seccion">
+    <section class="seccion" id="diarioSecao">
       <div class="seccion-header">
-        <h2 class="seccion-titulo" id="diarioTitulo">Diário de Aprendizagem</h2>
+        <div class="seccion-titulo-wrap">
+          <h2 class="seccion-titulo" id="diarioTitulo">Diário de Aprendizagem</h2>
+          <span id="filtroActivoWrap"></span>
+        </div>
         <span class="seccion-count" id="diarioCount"></span>
       </div>
       <div class="breadcrumbs" id="breadcrumbs"></div>
       <div id="diarioContenido"></div>
+    </section>
+
+    <section class="seccion" id="categoriasSecao">
+      <div class="seccion-header">
+        <h2 class="seccion-titulo">Explorar por Tipo de Evidência</h2>
+        <span class="seccion-count">Filtrar por Formador, UC e Dia</span>
+      </div>
+      <div class="filtro-grid" id="categoriasGrid"></div>
     </section>
 
     <footer class="rodape">
@@ -277,7 +331,13 @@
 
   <script>
     let datosGlobal = { ucs: [], formadores: [], entradas: [], resumos_diarios: {} };
-    let navState = { formador: null, uc: null, sesion: null };
+    let navState = { formador: null, uc: null, sesion: null, tipo: null };
+
+    const CATEGORIAS = [
+      { id: "imagem", label: "Imagens", sub: "Fotografias e capturas de montagem" },
+      { id: "video", label: "Vídeos", sub: "Gravações de ensaios e práticas" },
+      { id: "documento", label: "Documentos", sub: "PDFs, manuais, esquemas e fichas" }
+    ];
 
     const themeBtn = document.getElementById("themeToggle");
     themeBtn.addEventListener("click", () => {
@@ -312,6 +372,33 @@
       return iso;
     }
 
+    function normalizarCategoria(item) {
+      const tipo = (item?.tipo || "").toLowerCase();
+      if (tipo === "imagem" || esImagen(item?.ruta)) return "imagem";
+      if (tipo === "video" || /\.(mp4|mov|webm|avi|mkv)$/i.test(item?.ruta || "")) return "video";
+      return "documento";
+    }
+
+    function obtenerNombreCategoria(tipoId) {
+      const cat = CATEGORIAS.find(c => c.id === tipoId);
+      return cat ? cat.label : "";
+    }
+
+    function getEntradasFiltradas() {
+      if (!navState.tipo) return datosGlobal.entradas;
+      return datosGlobal.entradas.filter(e => normalizarCategoria(e) === navState.tipo);
+    }
+
+    function seleccionarCategoria(tipoId) {
+      if (navState.tipo === tipoId) {
+        navState = { formador: null, uc: null, sesion: null, tipo: null };
+      } else {
+        navState = { formador: null, uc: null, sesion: null, tipo: tipoId };
+      }
+      renderTodo();
+      document.getElementById("diarioSecao").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
     function renderStats() {
       const totalEvid = datosGlobal.entradas.length;
       const ucsSet = new Set(
@@ -336,9 +423,56 @@
       `;
     }
 
+    function renderCategorias() {
+      const grid = document.getElementById("categoriasGrid");
+      const conteos = { imagem: 0, video: 0, documento: 0 };
+      datosGlobal.entradas.forEach(item => {
+        const cat = normalizarCategoria(item);
+        conteos[cat] = (conteos[cat] || 0) + 1;
+      });
+
+      grid.innerHTML = CATEGORIAS.map(cat => {
+        const activa = navState.tipo === cat.id;
+        return `
+          <button type="button" class="filtro-card ${activa ? "ativo" : ""}" data-tipo="${escapeHtml(cat.id)}">
+            <div class="filtro-valor">${conteos[cat.id] || 0}</div>
+            <div class="filtro-label">${escapeHtml(cat.label)}</div>
+            <div class="filtro-sub">${escapeHtml(cat.sub)}</div>
+          </button>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".filtro-card").forEach(btn => {
+        btn.addEventListener("click", () => seleccionarCategoria(btn.dataset.tipo));
+      });
+    }
+
+    function renderFiltroActivo() {
+      const wrap = document.getElementById("filtroActivoWrap");
+      if (!navState.tipo) {
+        wrap.innerHTML = "";
+        return;
+      }
+      const nombreCat = obtenerNombreCategoria(navState.tipo);
+      wrap.innerHTML = `
+        <span class="filtro-badge">Filtro: ${escapeHtml(nombreCat)}</span>
+        <button type="button" class="btn-limpiar-filtro" id="btnLimpiarFiltro">Mostrar tudo</button>
+      `;
+      document.getElementById("btnLimpiarFiltro").addEventListener("click", () => {
+        navState = { formador: null, uc: null, sesion: null, tipo: null };
+        renderTodo();
+      });
+    }
+
     function renderBreadcrumbs() {
       const cont = document.getElementById("breadcrumbs");
       const partes = [];
+
+      if (navState.tipo) {
+        partes.push(`<span class="current">${escapeHtml(obtenerNombreCategoria(navState.tipo))}</span>`);
+        partes.push(`<span class="sep">›</span>`);
+      }
+
       partes.push(`<button class="crumb" data-nivel="formadores">Formadores</button>`);
       if (navState.formador) {
         partes.push(`<span class="sep">›</span>`);
@@ -362,12 +496,11 @@
         btn.addEventListener("click", () => {
           const nivel = btn.dataset.nivel;
           if (nivel === "formadores") {
-            navState = { formador: null, uc: null, sesion: null };
+            navState = { ...navState, formador: null, uc: null, sesion: null };
           } else if (nivel === "ucs") {
-            navState.uc = null;
-            navState.sesion = null;
+            navState = { ...navState, uc: null, sesion: null };
           } else if (nivel === "sesiones") {
-            navState.sesion = null;
+            navState = { ...navState, sesion: null };
           }
           renderDiario();
         });
@@ -375,8 +508,9 @@
     }
 
     function getFormadores() {
+      const base = getEntradasFiltradas();
       const mapa = new Map();
-      datosGlobal.entradas.forEach(e => {
+      base.forEach(e => {
         if (!e.formador) return;
         if (!mapa.has(e.formador)) {
           mapa.set(e.formador, { nombre: e.formador, ucs: new Set(), evidencias: 0 });
@@ -391,8 +525,9 @@
     }
 
     function getUCsDeFormador(formador) {
+      const base = getEntradasFiltradas();
       const mapa = new Map();
-      datosGlobal.entradas.filter(e => e.formador === formador).forEach(e => {
+      base.filter(e => e.formador === formador).forEach(e => {
         if (!e.uc) return;
         const key = e.uc;
         if (!mapa.has(key)) {
@@ -411,8 +546,9 @@
     }
 
     function getSesionesDeUC(formador, ucKey) {
+      const base = getEntradasFiltradas();
       const sesiones = new Map();
-      datosGlobal.entradas
+      base
         .filter(e => e.formador === formador && e.uc === ucKey)
         .forEach(e => {
           const key = e.sessao || "sem-sessao";
@@ -448,15 +584,20 @@
     }
 
     function renderDiario() {
+      renderFiltroActivo();
       renderBreadcrumbs();
       const cont = document.getElementById("diarioContenido");
       const countEl = document.getElementById("diarioCount");
+      const nomeCat = navState.tipo ? obtenerNombreCategoria(navState.tipo).toLowerCase() : "";
 
       if (!navState.formador) {
         countEl.textContent = "";
         const formadores = getFormadores();
         if (!formadores.length) {
-          cont.innerHTML = `<div class="empty-state">Ainda não existem formadores registados. Assim que os primeiros materiais forem analisados, o diário aparecerá aqui automaticamente.</div>`;
+          const msg = navState.tipo
+            ? `Não existem ${escapeHtml(nomeCat)} registadas no diário.`
+            : "Ainda não existem formadores registados. Assim que os primeiros materiais forem analisados, o diário aparecerá aqui automaticamente.";
+          cont.innerHTML = `<div class="empty-state">${msg}</div>`;
           return;
         }
         cont.innerHTML = `<div class="formadores-grid">${
@@ -470,7 +611,7 @@
         }</div>`;
         cont.querySelectorAll(".formador-card").forEach(card => {
           card.addEventListener("click", () => {
-            navState = { formador: card.dataset.formador, uc: null, sesion: null };
+            navState = { ...navState, formador: card.dataset.formador, uc: null, sesion: null };
             renderDiario();
           });
         });
@@ -481,7 +622,7 @@
         const ucs = getUCsDeFormador(navState.formador);
         countEl.textContent = `${ucs.length} ${ucs.length === 1 ? "UC" : "UCs"}`;
         if (!ucs.length) {
-          cont.innerHTML = `<div class="empty-state">Este formador ainda não tem unidades de competência registadas.</div>`;
+          cont.innerHTML = `<div class="empty-state">Este formador não tem registos correspondentes a este filtro.</div>`;
           return;
         }
         cont.innerHTML = `<div class="uc-grid">${
@@ -499,8 +640,7 @@
         }</div>`;
         cont.querySelectorAll(".uc-card").forEach(card => {
           card.addEventListener("click", () => {
-            navState.uc = card.dataset.uc;
-            navState.sesion = null;
+            navState = { ...navState, uc: card.dataset.uc, sesion: null };
             renderDiario();
           });
         });
@@ -511,7 +651,7 @@
         const sesiones = getSesionesDeUC(navState.formador, navState.uc);
         countEl.textContent = `${sesiones.length} ${sesiones.length === 1 ? "sessão" : "sessões"}`;
         if (!sesiones.length) {
-          cont.innerHTML = `<div class="empty-state">Não há sessões registadas para esta UC.</div>`;
+          cont.innerHTML = `<div class="empty-state">Não há sessões registadas para esta UC com o filtro atual.</div>`;
           return;
         }
         cont.innerHTML = `<div class="sesiones-list">${
@@ -539,7 +679,7 @@
         }</div>`;
         cont.querySelectorAll(".sesion-card").forEach(card => {
           card.addEventListener("click", () => {
-            navState.sesion = card.dataset.sesion;
+            navState = { ...navState, sesion: card.dataset.sesion };
             renderDiario();
           });
         });
@@ -560,11 +700,12 @@
         evidencias.map(item => {
           const ruta = codificarRuta(item.ruta || "");
           const ext = (item.archivo || "").split(".").pop().toUpperCase() || "DOC";
+          const cat = normalizarCategoria(item);
 
           let mediaHtml;
-          if (esImagen(item.ruta)) {
-            mediaHtml = `<img src="${ruta}" alt="Evidência" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\\'[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)\\' width=\\'100%\\' height=\\'100%\\'><text x=\\'50%\\' y=\\'50%\\' font-size=\\'14\\' text-anchor=\\'middle\\' fill=\\'#999\\'>Imagem não encontrada</text></svg>'" />`;
-          } else if (item.tipo === "video") {
+          if (cat === "imagem") {
+            mediaHtml = `<img src="${ruta}" alt="Evidência" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'100%\\' height=\\'100%\\'><text x=\\'50%\\' y=\\'50%\\' font-size=\\'14\\' text-anchor=\\'middle\\' fill=\\'#999\\'>Imagem não encontrada</text></svg>'" />`;
+          } else if (cat === "video") {
             mediaHtml = `<video src="${ruta}" controls preload="metadata" playsinline></video>`;
           } else {
             mediaHtml = `<div class="doc-placeholder"><span class="doc-ext">${escapeHtml(ext.slice(0, 4))}</span><span class="doc-label">Documento</span></div>`;
@@ -588,6 +729,12 @@
       }</div>`;
     }
 
+    function renderTodo() {
+      renderStats();
+      renderCategorias();
+      renderDiario();
+    }
+
     async function cargarDatos() {
       try {
         const resp = await fetch("datos.json?t=" + Date.now());
@@ -603,8 +750,7 @@
         console.error(err);
         datosGlobal = { ucs: [], formadores: [], entradas: [], resumos_diarios: {} };
       }
-      renderStats();
-      renderDiario();
+      renderTodo();
     }
 
     cargarDatos();
