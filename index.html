@@ -158,12 +158,20 @@
     }
     .sesion-card:hover { transform: translateY(-2px); border-color: var(--accent); }
     .sesion-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .sesion-top-material { justify-content: center; }
     .sesion-fecha {
       display: inline-flex; align-items: center; gap: 6px;
       background: var(--accent-soft); color: var(--accent);
       font-size: 0.8rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
     }
     .sesion-num { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    .sesion-titulo-material {
+      width: 100%;
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
     .sesion-resumen { font-size: 0.93rem; color: var(--text); line-height: 1.65; border-left: 3px solid var(--accent); padding-left: 12px; margin: 8px 0; }
     .sesion-footer { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 10px; }
     .sesion-evidencias { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; color: var(--accent); }
@@ -246,7 +254,7 @@
         <p class="descricao">Diário de aprendizagem com as evidências práticas, sessões e unidades de competência do curso. Atualização automática a partir do repositório GitHub.</p>
       </div>
       <div class="header-actions">
-        <a class="btn-link" href="https://github.com/gonzasego/gonzalosegovia.github.io" target="_blank" rel="noopener">Ver Repositório</a>
+        <a class="btn-link" href="[https://github.com/gonzasego/gonzalosegovia.github.io](https://github.com/gonzasego/gonzalosegovia.github.io)" target="_blank" rel="noopener">Ver Repositório</a>
         <button id="themeToggle" type="button">Modo Claro</button>
       </div>
     </header>
@@ -263,7 +271,7 @@
     </section>
 
     <footer class="rodape">
-      <p>Gerado automaticamente a partir do repositório GitHub · Análise com Gemini</p>
+      <p>Gerado automaticamente a partir do repositório GitHub · Análise com Gemini e Groq</p>
     </footer>
   </div>
 
@@ -286,6 +294,13 @@
         .replace(/'/g, "&#39;");
     }
 
+    function codificarRuta(ruta) {
+      return String(ruta || "")
+        .split("/")
+        .map(segmento => encodeURIComponent(segmento))
+        .join("/");
+    }
+
     function esImagen(ruta) {
       return /\.(png|jpe?g|gif|webp|bmp|heic)$/i.test(ruta || "");
     }
@@ -299,14 +314,25 @@
 
     function renderStats() {
       const totalEvid = datosGlobal.entradas.length;
-      const totalUC = new Set(datosGlobal.entradas.map(e => e.uc).filter(Boolean)).size;
-      const totalSesiones = new Set(datosGlobal.entradas.map(e => e.sessao).filter(Boolean)).size;
-      const totalFormadores = new Set(datosGlobal.entradas.map(e => e.formador).filter(Boolean)).size;
+      const ucsSet = new Set(
+        datosGlobal.entradas
+          .map(e => e.uc)
+          .filter(uc => uc && !uc.toLowerCase().startsWith("material"))
+      );
+      const sesionesSet = new Set(
+        datosGlobal.entradas
+          .filter(e => e.formador && e.uc && e.sessao)
+          .map(e => `${e.formador}||${e.uc}||${e.sessao}`)
+      );
+      const formadoresSet = new Set(
+        datosGlobal.entradas.map(e => e.formador).filter(Boolean)
+      );
+
       document.getElementById("stats").innerHTML = `
         <div class="stat"><div class="stat-valor">${totalEvid}</div><div class="stat-label">Evidências</div></div>
-        <div class="stat"><div class="stat-valor">${totalUC}</div><div class="stat-label">Unidades de Competência</div></div>
-        <div class="stat"><div class="stat-valor">${totalSesiones}</div><div class="stat-label">Sessões Registadas</div></div>
-        <div class="stat"><div class="stat-valor">${totalFormadores}</div><div class="stat-label">Formadores</div></div>
+        <div class="stat"><div class="stat-valor">${ucsSet.size}</div><div class="stat-label">Unidades de Competência</div></div>
+        <div class="stat"><div class="stat-valor">${sesionesSet.size}</div><div class="stat-label">Sessões Registadas</div></div>
+        <div class="stat"><div class="stat-valor">${formadoresSet.size}</div><div class="stat-label">Formadores</div></div>
       `;
     }
 
@@ -356,7 +382,9 @@
           mapa.set(e.formador, { nombre: e.formador, ucs: new Set(), evidencias: 0 });
         }
         const item = mapa.get(e.formador);
-        if (e.uc) item.ucs.add(e.uc.split(" - ")[0]);
+        if (e.uc && !e.uc.toLowerCase().startsWith("material")) {
+          item.ucs.add(e.uc.split(" - ")[0]);
+        }
         item.evidencias++;
       });
       return Array.from(mapa.values()).sort((a, b) => a.nombre.localeCompare(b.nombre));
@@ -408,6 +436,8 @@
           }
         });
       return Array.from(sesiones.values()).sort((a, b) => {
+        if (a.sesion === "Material de Apoio" && b.sesion !== "Material de Apoio") return 1;
+        if (b.sesion === "Material de Apoio" && a.sesion !== "Material de Apoio") return -1;
         const da = a.fecha_sesion || "";
         const db = b.fecha_sesion || "";
         if (da && db) return db.localeCompare(da);
@@ -485,19 +515,27 @@
           return;
         }
         cont.innerHTML = `<div class="sesiones-list">${
-          sesiones.map(s => `
-            <div class="sesion-card" data-sesion="${escapeHtml(s.sesion || s.fecha_sesion || "")}">
-              <div class="sesion-top">
-                <span class="sesion-fecha">📅 ${escapeHtml(formatearFecha(s.fecha_sesion) || "Sem data")}</span>
-                <span class="sesion-num">${escapeHtml(s.sesion || "")}</span>
+          sesiones.map(s => {
+            const esMaterialApoyo = s.sesion === "Material de Apoio";
+            const tituloSesion = esMaterialApoyo ? "Material de Apoio" : (s.sesion || "");
+            const fechaHtml = esMaterialApoyo
+              ? ""
+              : `<span class="sesion-fecha">📅 ${escapeHtml(formatearFecha(s.fecha_sesion) || "Sem data")}</span>`;
+
+            return `
+              <div class="sesion-card" data-sesion="${escapeHtml(s.sesion || s.fecha_sesion || "")}">
+                <div class="sesion-top ${esMaterialApoyo ? "sesion-top-material" : ""}">
+                  ${fechaHtml}
+                  <span class="sesion-num ${esMaterialApoyo ? "sesion-titulo-material" : ""}">${escapeHtml(tituloSesion)}</span>
+                </div>
+                <p class="sesion-resumen">${escapeHtml(s.resumen || "Sessão sem resumo disponível.")}</p>
+                <div class="sesion-footer">
+                  <span class="sesion-evidencias">${s.evidencias.length} ${s.evidencias.length === 1 ? "evidência" : "evidências"}</span>
+                  <span>Clique para ver as evidências</span>
+                </div>
               </div>
-              <p class="sesion-resumen">${escapeHtml(s.resumen || "Sessão sem resumo disponível.")}</p>
-              <div class="sesion-footer">
-                <span class="sesion-evidencias">${s.evidencias.length} ${s.evidencias.length === 1 ? "evidência" : "evidências"}</span>
-                <span>Clique para ver as evidências</span>
-              </div>
-            </div>
-          `).join("")
+            `;
+          }).join("")
         }</div>`;
         cont.querySelectorAll(".sesion-card").forEach(card => {
           card.addEventListener("click", () => {
@@ -520,12 +558,12 @@
       }
       cont.innerHTML = `<div class="entradas-grid">${
         evidencias.map(item => {
-          const ruta = encodeURI(item.ruta || "");
+          const ruta = codificarRuta(item.ruta || "");
           const ext = (item.archivo || "").split(".").pop().toUpperCase() || "DOC";
 
           let mediaHtml;
           if (esImagen(item.ruta)) {
-            mediaHtml = `<img src="${ruta}" alt="Evidência" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'100%\\' height=\\'100%\\'><text x=\\'50%\\' y=\\'50%\\' font-size=\\'14\\' text-anchor=\\'middle\\' fill=\\'#999\\'>Imagem não encontrada</text></svg>'" />`;
+            mediaHtml = `<img src="${ruta}" alt="Evidência" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\\'[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)\\' width=\\'100%\\' height=\\'100%\\'><text x=\\'50%\\' y=\\'50%\\' font-size=\\'14\\' text-anchor=\\'middle\\' fill=\\'#999\\'>Imagem não encontrada</text></svg>'" />`;
           } else if (item.tipo === "video") {
             mediaHtml = `<video src="${ruta}" controls preload="metadata" playsinline></video>`;
           } else {
