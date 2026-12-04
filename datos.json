@@ -392,6 +392,26 @@
     },
     {
       "formador": "Celestino Teixeira",
+      "uc": "UC01781 - Dimensionar condutores, proteções e circuitos de instalações de energia elétrica",
+      "sessao": "Sessão 29-09-2026",
+      "fecha": "2026-09-29",
+      "archivo": "Apresentação Gonzalo Badaracco.pptx",
+      "ruta": "Formacao_IEFP/Celestino Teixeira/UC01781 - Dimensionar condutores, proteções e circuitos de instalações de energia elétrica/Sessão 29-09-2026/Apresentação Gonzalo Badaracco.pptx",
+      "hash": "97d528c1796525a91f6d5b1e33e5d23aee9f1b04b2c107b189b5ba8f35617798",
+      "tipo": "powerpoint"
+    },
+    {
+      "formador": "Celestino Teixeira",
+      "uc": "UC01781 - Dimensionar condutores, proteções e circuitos de instalações de energia elétrica",
+      "sessao": "Sessão 29-09-2026",
+      "fecha": "2026-09-29",
+      "archivo": "Tipos de potência.docx",
+      "ruta": "Formacao_IEFP/Celestino Teixeira/UC01781 - Dimensionar condutores, proteções e circuitos de instalações de energia elétrica/Sessão 29-09-2026/Tipos de potência.docx",
+      "hash": "71428abe1a1f8273d84ac3a441df29e4edb7668f95b894f2406b1e9a576edeea",
+      "tipo": "word"
+    },
+    {
+      "formador": "Celestino Teixeira",
       "uc": "UC01782 - Executar circuitos de terra e de proteção contra descargas atmosféricas",
       "sessao": "Sessão 18-11-2026",
       "fecha": "2026-11-18",
@@ -752,6 +772,16 @@
     },
     {
       "formador": "João Baptista",
+      "uc": "UC01992 - Implementar circuitos com componentes eletrónicos passivos",
+      "sessao": "Sessão 21-09-2026",
+      "fecha": "2026-09-21",
+      "archivo": "Doc2.docx",
+      "ruta": "Formacao_IEFP/João Baptista/UC01992 - Implementar circuitos com componentes eletrónicos passivos/Sessão 21-09-2026/Doc2.docx",
+      "hash": "b1c00708e2932557470cd1a60be06725ad8a60412299645a5ddeb06f033f343f",
+      "tipo": "word"
+    },
+    {
+      "formador": "João Baptista",
       "uc": "UC01993 - Executar análise de circuitos RLC",
       "sessao": "Sessão 02-11-2026",
       "fecha": "2026-11-02",
@@ -1043,6 +1073,36 @@
     {
       "formador": "João Baptista",
       "uc": "UC01993 - Executar análise de circuitos RLC",
+      "sessao": "Sessão 15-10-2026",
+      "fecha": "2026-10-15",
+      "archivo": "Campo magnético e linhas de força.docx",
+      "ruta": "Formacao_IEFP/João Baptista/UC01993 - Executar análise de circuitos RLC/Sessão 15-10-2026/Campo magnético e linhas de força.docx",
+      "hash": "21d5990cbfad1710babd0c8bc213065a8d88de61e29b1c448df9d4385f750353",
+      "tipo": "word"
+    },
+    {
+      "formador": "João Baptista",
+      "uc": "UC01993 - Executar análise de circuitos RLC",
+      "sessao": "Sessão 19-10-2026",
+      "fecha": "2026-10-19",
+      "archivo": "Corrente Alternada Sinusoidal.docx",
+      "ruta": "Formacao_IEFP/João Baptista/UC01993 - Executar análise de circuitos RLC/Sessão 19-10-2026/Corrente Alternada Sinusoidal.docx",
+      "hash": "ac84ca11570ddc243a8e0e71413faa167860f2d96382cf10fe3fe43bb6eca282",
+      "tipo": "word"
+    },
+    {
+      "formador": "João Baptista",
+      "uc": "UC01993 - Executar análise de circuitos RLC",
+      "sessao": "Sessão 21-10-2026",
+      "fecha": "2026-10-21",
+      "archivo": "indutor.docx",
+      "ruta": "Formacao_IEFP/João Baptista/UC01993 - Executar análise de circuitos RLC/Sessão 21-10-2026/indutor.docx",
+      "hash": "ffcac5f29d9a45b1c31c32dff53c8b015bbf19196fd94e92e9e833699d17cba5",
+      "tipo": "word"
+    },
+    {
+      "formador": "João Baptista",
+      "uc": "UC01993 - Executar análise de circuitos RLC",
       "sessao": "Sessão 29-10-2026",
       "fecha": "2026-10-29",
       "archivo": "WhatsApp Image 2026-10-29 at 13.57.03.jpeg",
@@ -1099,6 +1159,16 @@
       "ruta": "Formacao_IEFP/João Baptista/UC01993 - Executar análise de circuitos RLC/Sessão 29-10-2026/WhatsApp Image 2026-10-29 at 16.12.44.jpeg",
       "hash": "d66c752f8682856eb44d40d0296e78a70d7b9ed0d6de7f65d655fe3e30354896",
       "tipo": "imagem"
+    },
+    {
+      "formador": "João Baptista",
+      "uc": "UC01993 - Executar análise de circuitos RLC",
+      "sessao": "Sessão 29-10-2026",
+      "fecha": "2026-10-29",
+      "archivo": "inductor capacitor.docx",
+      "ruta": "Formacao_IEFP/João Baptista/UC01993 - Executar análise de circuitos RLC/Sessão 29-10-2026/inductor capacitor.docx",
+      "hash": "abf921c92dcd3d55f67832a8f4dbe1a0502f5fa1f501fbf8e9c9a9da54bbb08f",
+      "tipo": "word"
     },
     {
       "formador": "João Baptista",
@@ -1673,6 +1743,16 @@
     {
       "formador": "Ricardo Silva",
       "uc": "UC01994 - Instalar e programar automatismos e autómatos",
+      "sessao": "Sessão 09-10-2026",
+      "fecha": "2026-10-09",
+      "archivo": "quadro automação.docx",
+      "ruta": "Formacao_IEFP/Ricardo Silva/UC01994 - Instalar e programar automatismos e autómatos/Sessão 09-10-2026/quadro automação.docx",
+      "hash": "9b1fc12901711367d15cb774467e359a75aa145578136784f9964d4a64ca11a8",
+      "tipo": "word"
+    },
+    {
+      "formador": "Ricardo Silva",
+      "uc": "UC01994 - Instalar e programar automatismos e autómatos",
       "sessao": "Sessão 13-10-2026",
       "fecha": "2026-10-13",
       "archivo": "20261013_112711.jpg",
@@ -1958,280 +2038,328 @@
       "uc": "UC04672 - Executar projetos e instalações de iluminação",
       "sessao": "Sessão 04-11-2026",
       "fecha": "2026-11-04",
-      "firma_evidencias": "bd44d30ddc79f86552271b13b875eba72982704f3aa3bfce3321262937506d10",
-      "resumo": "Na sessão de 04-11-2026 da UC04672 - Executar projetos e instalações de iluminação, sob a orientação do formador António Santos, os formandos documentaram o desenvolvimento prático das suas atividades através de registos fotográficos. As evidências recolhidas ao longo do dia ilustram as várias fases de execução e montagem associadas aos projetos de iluminação previstos. Este trabalho laboratorial permitiu consolidar competências técnicas essenciais na implementação física dos sistemas luminotécnicos."
+      "firma_evidencias": "bd44d30ddc79f865",
+      "resumo": "Durante esta sessão de formação em instalações elétricas, foram abordados os conceitos fundamentais associados aos projetos de iluminação e ao comando de circuitos, com especial destaque para a interrupção simples e a respetiva implementação prática. Através da análise de esquemas funcionais e unifilares, estudou-se a integração de diferentes componentes, incluindo luminárias, balastros eletromagnéticos e arrancadores aplicados em lâmpadas fluorescentes. Esta abordagem teórica permitiu compreender detalhadamente a distribuição dos condutores de fase, neutro e proteção elétrica em ambiente residencial. Com estes conteúdos, consolidaram-se competências essenciais na leitura de esquemas técnicos e no planeamento correto de montagens de iluminação."
     },
     "António Santos||UC04672 - Executar projetos e instalações de iluminação||Sessão 18-11-2026": {
       "formador": "António Santos",
       "uc": "UC04672 - Executar projetos e instalações de iluminação",
       "sessao": "Sessão 18-11-2026",
       "fecha": "2026-11-18",
-      "firma_evidencias": "3954713c27e1ab75df8a11701abcf81d05d97e2e4039c0164c937a2c74f36f39",
-      "resumo": "Na sessão de hoje, no âmbito da UC04672, avançámos na execução prática e na validação visual de projetos de iluminação. Através do registo fotográfico das evidências recolhidas, foi possível documentar o estado atual dos trabalhos práticos em desenvolvimento nas instalações. Os formandos demonstraram empenho na aplicação direta dos conceitos teóricos associados à montagem e teste dos sistemas luminosos. Continuamos assim a consolidar as competências técnicas essenciais para a qualificação profissional nesta área."
+      "firma_evidencias": "3954713c27e1ab75",
+      "resumo": "Durante a sessão, aprofundou-se o projeto e cálculo de instalações de iluminação com base nas normas aplicáveis para a determinação dos níveis de iluminância adequados a diferentes espaços residenciais e de serviço. Foram analisados os procedimentos práticos para o cálculo de lumens, incluindo a determinação do índice do local através do pé-direito útil e a aplicação de fórmulas para iluminação direta e indireta. Estudou-se igualmente a metodologia para apurar o fator de utilização e o fator de manutenção, culminando no cálculo da quantidade exata de luminárias necessárias para um dimensionamento técnico rigoroso."
     },
     "António Santos||UC04672 - Executar projetos e instalações de iluminação||Sessão 25-11-2026": {
       "formador": "António Santos",
       "uc": "UC04672 - Executar projetos e instalações de iluminação",
       "sessao": "Sessão 25-11-2026",
       "fecha": "2026-11-25",
-      "firma_evidencias": "9cdfc1046878ffde9b05e3482a908d11f022deb46caff3c03080ed0e45f926e5",
-      "resumo": "Na sessão de 25-11-2026 da UC04672 - Executar projetos e instalações de iluminação, os formandos avançaram na componente prática através do registo fotográfico de montagens e ensaios no terreno. As evidências recolhidas (WhatsApp Image...) documentam diferentes fases da execução física e verificação de circuitos ou equipamentos de iluminação. Este trabalho prático permitiu consolidar competências essenciais na aplicação direta das normas e técnicas de instalação previstas no plano curricular."
+      "firma_evidencias": "9cdfc1046878ffde",
+      "resumo": "Durante a sessão prática de cálculo luminotécnico, procedeu-se à resolução detalhada de um exercício de dimensionamento de uma instalação de iluminação de interiores. A partir de dados dimensionais específicos do espaço, os formandos aplicaram fórmulas matemáticas para determinar o índice do local, o fator de utilização através de interpolação e o fluxo luminoso total necessário. Foram igualmente calculados o número total de luminárias a instalar, a respetiva distribuição geométrica em largura e comprimento, bem como a estimativa do custo total de energia associado."
     },
     "António Santos||UC04672 - Executar projetos e instalações de iluminação||Sessão 28-10-2026": {
       "formador": "António Santos",
       "uc": "UC04672 - Executar projetos e instalações de iluminação",
       "sessao": "Sessão 28-10-2026",
       "fecha": "2026-10-28",
-      "firma_evidencias": "6704d19503898eb4d034506ec855d0789ef39f8251550175b445139ba192c55c",
-      "resumo": "Na sessão de 28-10-2026 da UC04672 - Executar projetos e instalações de iluminação, sob a orientação do formador António Santos, os formandos consolidaram competências práticas através do registo fotográfico de trabalhos em oficina. As evidências recolhidas documentam as várias etapas da montagem e execução de sistemas de iluminação, permitindo avaliar a correta aplicação das técnicas abordadas no projeto. Este acompanhamento visual evidencia o progresso técnico na concretização das instalações elétricas propostas."
+      "firma_evidencias": "6704d19503898eb4",
+      "resumo": "Durante a sessão foram abordados conceitos fundamentais relativos à qualidade da luz, destacando-se o Índice de Restituição Cromática e a importância da eficácia luminosa nas tecnologias de lâmpadas LED e de descarga. Analisaram-se também os esquemas de ligação e comandos de iluminação clássicos, como interruptores simples, comutadores de lustre e comutadores de escada aplicados em instalações elétricas residenciais. A componente prática incluiu a interpretação de projetos de arquitetura e a leitura de plantas com circuitos elétricos unifilares e multifilares. Com estes trabalhos, consolidaram-se competências essenciais na conceção, dimensionamento e representação gráfica de projetos de iluminação eficientes."
     },
     "Celestino Teixeira||Material Celestino||Material de Apoio": {
       "formador": "Celestino Teixeira",
       "uc": "Material Celestino",
       "sessao": "Material de Apoio",
       "fecha": "2026-12-04",
-      "firma_evidencias": "9dba61b69ec55e8c7bb02389fcffb570d5780c41e4d899d0a8b3138bf6c57598",
-      "resumo": "Durante esta sessão dedicada à análise de documentação técnica, procedeu-se à consulta e estudo de diversos manuais, normas e dossiers técnicos essenciais para a área das instalações elétricas. A recolha incluiu ficheiros normativos sobre correntes admissíveis, guias de ligação de terras em baixa tensão e manuais de segurança elétrica, complementados por esquemas e fichas técnicas de referência. Esta compilação de recursos permitiu aprofundar o conhecimento prático e normativo aplicável ao setor, consolidando competências fundamentais na interpretação de regulamentação técnica e no dimensionamento de sistemas elétricos seguros."
+      "firma_evidencias": "9dba61b69ec55e8c",
+      "resumo": "Esta sessão centrou-se na análise de um vasto conjunto de documentos de apoio técnico essenciais para o projeto e dimensionamento de instalações elétricas de baixa tensão, incluindo normas regulamentares, manuais práticos e fichas de procedimentos da CERTIEL. Foram consultados recursos focados em temas críticos como o cálculo simplificado de correntes de curto-circuito, as regras técnicas das instalações elétricas, o dimensionamento de condutores e a escolha adequada dos esquemas de ligação à terra. A documentação abordou também aspetos fundamentais como as correntes admissíveis em cabos, os códigos de proteção IP e IK, e os critérios de segurança contra contactos indiretos e sobrecorrentes. Com estes recursos, consolidaram-se competências teóricas indispensáveis para a consulta normativa, a interpretação de esquemas elétricos e a aplicação correta dos parâmetros de segurança exigidos no setor."
     },
     "Celestino Teixeira||UC01781 - Dimensionar condutores, proteções e circuitos de instalações de energia elétrica||Sessão 19-10-2026": {
       "formador": "Celestino Teixeira",
       "uc": "UC01781 - Dimensionar condutores, proteções e circuitos de instalações de energia elétrica",
       "sessao": "Sessão 19-10-2026",
       "fecha": "2026-10-19",
-      "firma_evidencias": "595e2549d4f3e93e04fd8f5c0fce2bf42ad2c69166f8d843da0085f686280e9d",
-      "resumo": "na sessão de 19-10-2026 da UC01781 relativa ao dimensionamento de condutores, proteções e circuitos de instalações de energia elétrica, demos continuidade à aplicação prática dos conteúdos programáticos. Através da análise e partilha de registos visuais e fotográficos das instalações, foi possível consolidar os conhecimentos sobre a disposição física e a correta aplicação dos componentes elétricos em contexto real. Estes registos servem de evidência do trabalho desenvolvido na aplicação das normas de dimensionamento e segurança. Continuem a demonstrar este empenho nas próximas sessões."
+      "firma_evidencias": "595e2549d4f3e93e",
+      "resumo": "Nesta sessão prática de instalações elétricas, os formandos realizaram a montagem e a cablagem de componentes de proteção e comando sobre um painel de madeira. O circuito incluiu a instalação de disjuntores magnetotérmicos, diferenciais, contactores e blocos de terminais, integrando também tomadas, lâmpadas de sinalização e pontos de iluminação com respetivos interruptores. Através deste exercício prático, consolidaram-se competências essenciais na execução de ligações elétricas, organização de calhas DIN e aplicação de normas de segurança em circuitos de baixa tensão."
+    },
+    "Celestino Teixeira||UC01781 - Dimensionar condutores, proteções e circuitos de instalações de energia elétrica||Sessão 29-09-2026": {
+      "formador": "Celestino Teixeira",
+      "uc": "UC01781 - Dimensionar condutores, proteções e circuitos de instalações de energia elétrica",
+      "sessao": "Sessão 29-09-2026",
+      "fecha": "2026-09-29",
+      "firma_evidencias": "717f35ccdd5a13ed",
+      "resumo": "A sessão centrou-se no estudo aprofundado dos tipos de potência em instalações elétricas industriais, recorrendo a uma apresentação em diapositivos e a um documento de suporte detalhado. Analisámos as distinções fundamentais entre a potência ativa, associada à conversão de energia em trabalho útil, e a potência reativa, essencial para o funcionamento de componentes que armazenam e devolvem energia ao sistema. Através desta análise teórica, consolidámos competências cruciais para a otimização do desempenho dos sistemas elétricos e a gestão eficiente dos custos operacionais. Esta abordagem permitiu compreender o impacto direto destas grandezas na performance global das infraestruturas elétricas."
     },
     "Celestino Teixeira||UC01782 - Executar circuitos de terra e de proteção contra descargas atmosféricas||Sessão 18-11-2026": {
       "formador": "Celestino Teixeira",
       "uc": "UC01782 - Executar circuitos de terra e de proteção contra descargas atmosféricas",
       "sessao": "Sessão 18-11-2026",
       "fecha": "2026-11-18",
-      "firma_evidencias": "851af7956d4fe9ec3032aa922f3fdffdf5c5f9546095f2cefd3a9d09250229f1",
-      "resumo": "Na sessão de 18-11-2026 da UC01782, orientada pelo formador Celestino Teixeira, consolidámos conhecimentos práticos relacionados com a execução de circuitos de terra e de proteção contra descargas atmosféricas. Através dos registos fotográficos produzidos (WhatsApp Image 2026-11-18 at 15.34.10.jpeg e WhatsApp Image 2026-11-18 at 15.55.28.jpeg), foi possível documentar visualmente o trabalho desenvolvido em oficina ou em contexto de instalação. Estas evidências refletem a aplicação direta das normas técnicas e dos procedimentos de montagem de sistemas de segurança elétrica."
+      "firma_evidencias": "851af7956d4fe9ec",
+      "resumo": "Durante a sessão de trabalho, focou-se a análise de grandezas elétricas através do estudo detalhado de sinais sinusoidais representados no quadro, com especial destaque para a relação entre o valor eficaz e o valor de pico da tensão. Foram resolvidos cálculos práticos envolvendo a tensão de 230V, a determinação do período e o cálculo da frequência de sinais alternados. Adicionalmente, registaram-se conceitos relativos a curvas de disparo de disjuntores e características de proteção, consolidando assim a interpretação técnica de diagramas e parâmetros fundamentais em instalações elétricas."
     },
     "Celestino Teixeira||UC01795 - Verificar a qualidade da energia elétrica e implementar soluções perante perturbações na rede||Sessão 03-12-2026": {
       "formador": "Celestino Teixeira",
       "uc": "UC01795 - Verificar a qualidade da energia elétrica e implementar soluções perante perturbações na rede",
       "sessao": "Sessão 03-12-2026",
       "fecha": "2026-12-03",
-      "firma_evidencias": "ae3581b8a7f538999554fe45c5db450156d2a057699316067eb3cb777c476f90",
-      "resumo": "Na sessão de 03-12-2026 da UC01795, sob a orientação do formador Celestino Teixeira, os formandos documentaram diversas atividades práticas através de registos fotográficos. As evidências recolhidas ao longo do dia demonstram a análise e verificação prática no âmbito da qualidade da energia elétrica. Este conjunto de registos comprova a execução bem-sucedida dos procedimentos laboratoriais e a aplicação das metodologias previstas para a identificação de perturbações na rede."
+      "firma_evidencias": "ae3581b8a7f53899",
+      "resumo": "Durante a sessão abordou-se a análise da qualidade da energia elétrica, focando na identificação e compreensão de perturbações e distorções na rede, como as harmónicas provocadas por cargas não lineares. Foram estudados conceitos teóricos e práticos relativos ao funcionamento de equipamentos de proteção contra descargas atmosféricas, nomeadamente os para-raios com ionização e a sua área de cobertura. A análise incluiu a interpretação de formas de onda e de gráficos de frequência em osciloscópios para detetar componentes fundamentais e harmónicas de ordem superior. Os formandos consolidaram competências na avaliação de parâmetros elétricos e na mitigação de anomalias que afetam a estabilidade das instalações elétricas."
     },
     "Celestino Teixeira||UC01795 - Verificar a qualidade da energia elétrica e implementar soluções perante perturbações na rede||Sessão 24-11-2026": {
       "formador": "Celestino Teixeira",
       "uc": "UC01795 - Verificar a qualidade da energia elétrica e implementar soluções perante perturbações na rede",
       "sessao": "Sessão 24-11-2026",
       "fecha": "2026-11-24",
-      "firma_evidencias": "b1edeea83d1eb421c076794bbac999baf29bb483b437a8cc5b53621cdc6bb8de",
-      "resumo": "na sessão de hoje da UC01795, dedicada à verificação da qualidade da energia elétrica, analisámos registos visuais fundamentais para o diagnóstico de rede. Através das evidências descarregadas (imagens de WhatsApp datadas de 24-11-2026), documentámos o trabalho prático desenvolvido na identificação e monitorização de perturbações elétricas. Continuem a registar com este rigor as vossas análises no Diário de Aprendizagem."
+      "firma_evidencias": "b1edeea83d1eb421",
+      "resumo": "Durante a sessão, a abordagem centrou-se na análise técnica de componentes e parâmetros fundamentais das instalações elétricas, conforme registado nos esquemas do quadro. Foram estudados os diferentes tipos de tomadas, incluindo as versões monofásicas tipo Schuko e as tomadas trifásicas, detalhando as respetivas correntes nominais, o dimensionamento físico, o número de terminais e a conformidade com as normas CEE. Adicionalmente, abordou-se a representação vetorial das potências através do respetivo triângulo, distinguindo a potência ativa, reativa e aparente, e introduziu-se o estudo dos fatores de influência externa na qualidade e segurança da rede. Esta exposição teórica permitiu consolidar competências essenciais na identificação de dispositivos de utilização e na interpretação de grandezas elétricas fundamentais."
     },
     "Celestino Teixeira||UC01795 - Verificar a qualidade da energia elétrica e implementar soluções perante perturbações na rede||Sessão 27-11-2026": {
       "formador": "Celestino Teixeira",
       "uc": "UC01795 - Verificar a qualidade da energia elétrica e implementar soluções perante perturbações na rede",
       "sessao": "Sessão 27-11-2026",
       "fecha": "2026-11-27",
-      "firma_evidencias": "fc8a26a10965f3105687be39591ad6ba43a9b96c5df28e7d86ee2607b9e6a93a",
-      "resumo": "Sem resumo disponível."
+      "firma_evidencias": "fc8a26a10965f310",
+      "resumo": "Durante a sessão abordou-se a verificação da qualidade da energia elétrica com foco no cálculo e dimensionamento da resistência de terra face às correntes de atuação dos dispositivos diferenciais. Os formandos analizaram equações matemáticas no quadro relacionadas com a tensão limite de contacto e os limites normativos de resistência em instalações elétricas. A componente teórica incluiu também a projeção de diapositivos sobre dispositivos de proteção contra sobretensões e descargas atmosféricas conforme a norma IEC EN 62305. Estas atividades permitiram consolidar competências essenciais na seleção de descarregadores de energia e sinal e na avaliação da segurança contra perturbações na rede."
     },
     "João Baptista||UC01988 - Analisar o funcionamento de circuitos elétricos e eletrónicos||Sessão 23-09-2026": {
       "formador": "João Baptista",
       "uc": "UC01988 - Analisar o funcionamento de circuitos elétricos e eletrónicos",
       "sessao": "Sessão 23-09-2026",
       "fecha": "2026-09-23",
-      "firma_evidencias": "e0d2e277ef42d6f4a01f068dbd6b61ab63cc51a23f210a227a8d0ffc5437fd82",
-      "resumo": "Sem resumo disponível."
+      "firma_evidencias": "e0d2e277ef42d6f4",
+      "resumo": "Durante esta sessão de aprendizagem teórica e prática, explorou-se o conceito fundamental de condensador e a respetiva grandeza física da capacidade elétrica, medida em Farad, abordando também o uso comum de submúltiplos como microfarads, nanofarads e picofarads. O estudo aprofundou-se na análise do comportamento dos circuitos com a associação de condensadores em série, onde se verificou a distribuição da tensão e a constância da carga elétrica. Foram resolvidos exercícios práticos de cálculo da capacidade equivalente para circuitos contendo dois e três condensadores com valores distintos. Através destas atividades, consolidou-se a competência na aplicação de fórmulas matemáticas e regras de frações, como o cálculo do mínimo múltiplo comum, para a resolução de problemas em componentes eletrónicos."
     },
     "João Baptista||UC01988 - Analisar o funcionamento de circuitos elétricos e eletrónicos||Sessão 28-09-2026": {
       "formador": "João Baptista",
       "uc": "UC01988 - Analisar o funcionamento de circuitos elétricos e eletrónicos",
       "sessao": "Sessão 28-09-2026",
       "fecha": "2026-09-28",
-      "firma_evidencias": "20187848695ee723bddc11c531173a69014f8654a8a453446808b756ef32ca5d",
-      "resumo": "Sem resumo disponível."
+      "firma_evidencias": "20187848695ee723",
+      "resumo": "Durante esta sessão prática procedeu-se à montagem e teste de circuitos eletrónicos em placas de ensaio breadboard utilizando diversos componentes semicondutores e passivos. Foram aplicadas técnicas de interligação de resistências, díodos LED e condensadores para validar o comportamento de montagens com semicondutores. O trabalho prático permitiu consolidar competências na interpretação de esquemas e na manipulação de componentes eletrónicos."
     },
     "João Baptista||UC01988 - Analisar o funcionamento de circuitos elétricos e eletrónicos||Material de Apoio": {
       "formador": "João Baptista",
       "uc": "UC01988 - Analisar o funcionamento de circuitos elétricos e eletrónicos",
       "sessao": "Material de Apoio",
       "fecha": "2026-12-04",
-      "firma_evidencias": "9e6271be01996b5e450ca345fea94afdf36f75c65bf523d5b9c5bd22979f9978",
-      "resumo": "A sessão de hoje centrou-se na análise aprofundada de conceitos fundamentais da eletrotecnia através da consulta de um documento de apoio dedicado à energia, potência elétrica e rendimento. Durante o estudo, foi possível explorar a relação matemática entre estas grandezas físicas e compreender a forma como a energia se dissipa ou converte nos circuitos elétricos. Esta leitura permitiu consolidar competências essenciais para o cálculo do desempenho de sistemas eletrónicos e para a otimização da eficiência energética. Ficou assim reforçada a capacidade técnica de interpretar fichas informativas e aplicar estes princípios na resolução de problemas práticos."
+      "firma_evidencias": "9e6271be01996b5e",
+      "resumo": "A sessão de estudo incidiu sobre o documento de apoio dedicado à análise da energia, da potência elétrica e do rendimento, estruturando-se em torno dos objetivos fundamentais e das respetivas unidades do Sistema Internacional. Foram abordadas as diversas fontes de energia, distinguindo minuciosamente entre as categorias renováveis, como a hídrica, eólica e solar, e as não renováveis, a fim de contextualizar a sua aplicação prática nos circuitos. O estudo aprofundado destas grandezas elétricas permitiu consolidar competências essenciais para a resolução de exercícios técnicos relacionados com o cálculo e a eficiência energética. Com esta documentação teórica, reforçou-se a capacidade de identificar e calcular os parâmetros de funcionamento em sistemas elétricos e eletrónicos."
     },
     "João Baptista||UC01992 - Implementar circuitos com componentes eletrónicos passivos||Material de Apoio": {
       "formador": "João Baptista",
       "uc": "UC01992 - Implementar circuitos com componentes eletrónicos passivos",
       "sessao": "Material de Apoio",
       "fecha": "2026-12-04",
-      "firma_evidencias": "793b26465c2bb10dd07804e49993a3d0a9f0263487ccc2e4e12256fa9bf023c3",
-      "resumo": "A sessão foi dedicada à análise e consulta de documentação técnica essencial para o estudo da eletrónica, tendo como suporte um conjunto diversificado de ficheiros informativos. Foram explorados documentos em formato PDF que abordam desde os princípios fundamentais da eletricidade e o efeito térmico descrito na lei de Joule, até à aplicação prática em componentes específicos. A consulta incluiu também esquemas detalhados sobre a polarização do transístor BC547 e o funcionamento teórico de um circuito multivibrador astável. Com esta atividade, consolidou-se a capacidade de interpretar literatura técnica e diagramas esquemáticos fundamentais para a implementação de futuros circuitos."
+      "firma_evidencias": "793b26465c2bb10d",
+      "resumo": "O material de apoio disponibilizado abrange documentos técnicos essenciais, incluindo manuais teóricos sobre noções básicas de eletricidade, produção, distribuição e a aplicação da Lei de Joule nos condutores. Os ficheiros fornecidos contemplam também guias de projeto detalhados para circuitos eletrónicos passivos e ativos, destacando o funcionamento de diagramas de multivibradores astáveis e os princípios de polarização do transístor BC547. Esta documentação consolida o entendimento prático e teórico necessário para analisar o comportamento térmico, o cálculo de energia e a implementação de circuitos com semicondutores."
+    },
+    "João Baptista||UC01992 - Implementar circuitos com componentes eletrónicos passivos||Sessão 21-09-2026": {
+      "formador": "João Baptista",
+      "uc": "UC01992 - Implementar circuitos com componentes eletrónicos passivos",
+      "sessao": "Sessão 21-09-2026",
+      "fecha": "2026-09-21",
+      "firma_evidencias": "16f11ef5353289ec",
+      "resumo": "Sem resumo disponível."
     },
     "João Baptista||UC01993 - Executar análise de circuitos RLC||Sessão 02-11-2026": {
       "formador": "João Baptista",
       "uc": "UC01993 - Executar análise de circuitos RLC",
       "sessao": "Sessão 02-11-2026",
       "fecha": "2026-11-02",
-      "firma_evidencias": "f7715142206f719745a88f332366f0f7a62e1f69812180ad6df666ba80c2ee27",
-      "resumo": "Sem resumo disponível."
+      "firma_evidencias": "f7715142206f7197",
+      "resumo": "Durante a sessão, os formandos aprofundaram o estudo da análise de circuitos elétricos, focando-se em conceitos avançados como a frequência de ressonância em redes RLC e o comportamento de sistemas em paralelo. Através de apresentações teóricas e exemplos práticos de cálculo, foram exploradas as relações matemáticas associadas ao triângulo das potências e ao fator de potência. Os participantes treinaram a resolução de exercícios de compensação de carga e o cálculo de parâmetros fundamentais, consolidando competências essenciais para o dimensionamento e a otimização de instalações elétricas."
+    },
+    "João Baptista||UC01993 - Executar análise de circuitos RLC||Sessão 15-10-2026": {
+      "formador": "João Baptista",
+      "uc": "UC01993 - Executar análise de circuitos RLC",
+      "sessao": "Sessão 15-10-2026",
+      "fecha": "2026-10-15",
+      "firma_evidencias": "1ec6332b59af99f0",
+      "resumo": "A sessão prática e teórica incidiu sobre o estudo do campo magnético e das linhas de força, utilizando documentação técnica de apoio para explorar os princípios do eletromagnetismo. Foram analisadas as propriedades fundamentais dos ímanes, a interação entre polos magnéticos e a relação direta entre a corrente elétrica e a criação de campos magnéticos, com base na experiência histórica de Oersted. Os formandos consolidaram competências na aplicação de fórmulas matemáticas para o cálculo da intensidade do campo magnético em diferentes geometrias de condutores, nomeadamente em fios retos e espiras circulares. Compreendeu-se também a influência da permeabilidade magnética do vácuo e a variação direcional do campo em função da inversão da corrente elétrica."
+    },
+    "João Baptista||UC01993 - Executar análise de circuitos RLC||Sessão 19-10-2026": {
+      "formador": "João Baptista",
+      "uc": "UC01993 - Executar análise de circuitos RLC",
+      "sessao": "Sessão 19-10-2026",
+      "fecha": "2026-10-19",
+      "firma_evidencias": "c61230bd8e6677c1",
+      "resumo": "Durante esta sessão do curso de instalações elétricas, o trabalho centrou-se no estudo teórico da corrente alternada sinusoidal através da análise de documentação técnica de apoio. Foram abordados conceitos fundamentais relativos à forma como a eletricidade varia nas tomadas residenciais, incluindo a definição de frequência e o significado prático do valor nominal de duzentos e trinta volts. Esta análise permitiu consolidar os conhecimentos essenciais sobre o comportamento das grandezas elétricas fundamentais em regime sinusoidal. Com estes conteúdos, os formandos reforçaram a base teórica indispensável para a futura compreensão e execução da análise de circuitos do tipo RLC."
+    },
+    "João Baptista||UC01993 - Executar análise de circuitos RLC||Sessão 21-10-2026": {
+      "formador": "João Baptista",
+      "uc": "UC01993 - Executar análise de circuitos RLC",
+      "sessao": "Sessão 21-10-2026",
+      "fecha": "2026-10-21",
+      "firma_evidencias": "7fb408a713268ae0",
+      "resumo": "Durante esta sessão de trabalho, procedeu-se à análise detalhada do comportamento dos componentes indutivos em regime de corrente alternada, tendo como base o documento de apoio focado no estudo técnico do indutor. Foram abordados os conceitos fundamentais da indução eletromagnética, o desfasamento entre a tensão e a corrente, bem como o cálculo da reatância indutiva em circuitos elétricos. Através da interpretação teórica dos conteúdos disponibilizados, consolidou-se a compreensão matemática e física inerente ao funcionamento destes elementos passivos. Esta atividade permitiu avançar significativamente na capacidade de prever a resposta de circuitos elétricos complexos que integram resistências, bobinas e condensadores."
     },
     "João Baptista||UC01993 - Executar análise de circuitos RLC||Sessão 29-10-2026": {
       "formador": "João Baptista",
       "uc": "UC01993 - Executar análise de circuitos RLC",
       "sessao": "Sessão 29-10-2026",
       "fecha": "2026-10-29",
-      "firma_evidencias": "c7921ac4c2edaf03cdd61916fcc6eac7cd6acc3bed55c9a34e6869f911bab788",
-      "resumo": "Sem resumo disponível."
+      "firma_evidencias": "c61d99c2b733eab5",
+      "resumo": "Durante esta sessão de trabalho, foram abordados os princípios fundamentais para a resolução e análise de circuitos elétricos em corrente alterna, focando especificamente em associações do tipo série com componentes RL, RC e RLC completos. O estudo teórico e prático apoiou-se em apresentações e fichas de exercícios estruturadas que detalham um método passo a passo para calcular grandezas fundamentais como reatâncias, impedância total, correntes, quedas de tensão parciais e o respetivo ângulo de desfase. Com recurso a mini-exemplos práticos com valores nominais típicos da rede elétrica, consolidaram-se as competências de cálculo vetorial e a interpretação do comportamento indutivo ou capacitivo dos circuitos."
     },
     "João Baptista||UC01993 - Executar análise de circuitos RLC||Material de Apoio": {
       "formador": "João Baptista",
       "uc": "UC01993 - Executar análise de circuitos RLC",
       "sessao": "Material de Apoio",
       "fecha": "2026-12-04",
-      "firma_evidencias": "a925955086da601a4ccc646100afb6a12be3c782d90ed67f737e8b999320037a",
-      "resumo": "Durante a sessão foram consultados diversos manuais e documentos teóricos essenciais para a compreensão do comportamento dos circuitos elétricos. Através destes ficheiros de apoio, aprofundámos conceitos fundamentais desde o eletromagnetismo e as grandezas elétricas básicas até ao comportamento específico de componentes como resistores, bobinas e condensadores em corrente alternada. A análise detalhada dos módulos dedicados aos circuitos RL, RC e RLC permitiu consolidar a capacidade de interpretar fenómenos de ressonância e interações eletromagnéticas. Ficou assim assegurada uma sólida base de conhecimentos matemáticos e técnicos indispensável para a futura execução e resolução de análises em circuitos complexos."
+      "firma_evidencias": "a925955086da601a",
+      "resumo": "Durante esta fase de estudo e suporte teórico, a turma acedeu a um conjunto completo de documentos e manuais de apoio dedicados à análise aprofundada de circuitos elétricos em regime de corrente alternada e contínua. Os materiais fornecidos abrangem desde os fundamentos matemáticos e grandezas elétricas essenciais até ao estudo detalhado do eletromagnetismo, componentes passivos e comportamento de circuitos RLC série e paralelo. Os formandos puderam explorar conteúdos sobre ressonância, cálculo de potências, fator de potência e interações eletromagnéticas através de apresentações estruturadas com exemplos práticos resolvidos passo a passo. Esta documentação serve como base teórica fundamental para consolidar as competências de cálculo, medição e interpretação de esquemas elétricos aplicados à prática laboratorial."
     },
     "João Baptista||UC01997 - Efetuar soldadura simples em eletrónica||Sessão 13-11-2026": {
       "formador": "João Baptista",
       "uc": "UC01997 - Efetuar soldadura simples em eletrónica",
       "sessao": "Sessão 13-11-2026",
       "fecha": "2026-11-13",
-      "firma_evidencias": "8e70e5203b2268af44e3c7b28876c53fa1d1f84db3222beaa4dfbe5e99fa4696",
-      "resumo": "Sem resumo disponível."
+      "firma_evidencias": "8e70e5203b2268af",
+      "resumo": "Durante a sessão prática de laboratório, executou-se a união e soldadura de condutores elétricos de baixa secção utilizados em circuitos eletrónicos. Utilizando equipamento de brasagem adequado, os formandos aplicaram estanho para consolidar a ligação mecânica e elétrica entre as extremidades dos fios de cobre. Este exercício permitiu aperfeiçoar a destreza manual e o controlo térmico necessários para evitar danos no isolamento e garantir uma junção limpa e fiável. Consolidaram-se assim competências fundamentais na aplicação de ligas metálicas de adição para montagem e reparação de componentes em sistemas de eletrónica."
     },
     "João Baptista||UC01997 - Efetuar soldadura simples em eletrónica||Sessão 16-11-2026": {
       "formador": "João Baptista",
       "uc": "UC01997 - Efetuar soldadura simples em eletrónica",
       "sessao": "Sessão 16-11-2026",
       "fecha": "2026-11-16",
-      "firma_evidencias": "8736460e44fc032d158a3f6c930b622bf08d061f327c149de661a9847725d74b",
-      "resumo": "Sem resumo disponível."
+      "firma_evidencias": "8736460e44fc032d",
+      "resumo": "Durante a sessão prática de laboratório, os formandos executaram operações de soldadura blanda e estanho em placas de circuito impresso, aplicando as técnicas corretas de fixação de componentes eletrónicos. O registo fotográfico evidencia o resultado das ligações soldadas nas pistas de cobre da placa, bem como a manipulação de condutores e pontas de fio utilizados nos exercícios. Estas atividades práticas permitiram consolidar a destreza manual indispensável para garantir a qualidade, a continuidade elétrica e a fiabilidade das montagens em eletrónica."
     },
     "João Baptista||UC01997 - Efetuar soldadura simples em eletrónica||Sessão 20-11-2026": {
       "formador": "João Baptista",
       "uc": "UC01997 - Efetuar soldadura simples em eletrónica",
       "sessao": "Sessão 20-11-2026",
       "fecha": "2026-11-20",
-      "firma_evidencias": "143642531cfe4a157c69b282ef81c04b6494e8438be6a01b92e28ab2c8ad62f7",
-      "resumo": "Sem resumo disponível."
+      "firma_evidencias": "143642531cfe4a15",
+      "resumo": "Durante a sessão prática de eletrónica, os formandos realizaram intervenções diretas em placas de circuito impresso com recurso a ferramentas específicas como o ferro de soldar e aplicadores de fluxo. O trabalho concentrou-se na manipulação precisa de componentes e na aplicação correta de solda para garantir conexões elétricas fiáveis e limpas. Esta atividade permitiu consolidar competências essenciais de montagem e reparação de circuitos, com forte ênfase no controlo da temperatura e na destreza manual exigida em trabalhos de bancada."
     },
     "Miguel Barbosa||Material Miguel||Material de Apoio": {
       "formador": "Miguel Barbosa",
       "uc": "Material Miguel",
       "sessao": "Material de Apoio",
       "fecha": "2026-12-04",
-      "firma_evidencias": "b3c0b7073e302a4472d0e50e5d4273f30889d7ac90a7629c4d5b9a4083f4d461",
-      "resumo": "A sessão foi integralmente dedicada à consulta e análise de diversos manuais fundamentais de eletrónica, tendo sido recolhidos três extensos ficheiros em formato PDF com obras de referência na área dos dispositivos eletrónicos e teoria de circuitos. Através destes documentos de apoio, foi possível aprofundar o estudo detalhado sobre o comportamento de semicondutores e a análise matemática de circuitos elétricos complexos. Esta documentação técnica revelou-se essencial para consolidar o entendimento teórico e prático indispensável ao desenvolvimento das competências técnicas previstas no módulo."
+      "firma_evidencias": "b3c0b7073e302a44",
+      "resumo": "A sessão integrou a consulta de manuais de referência fundamentais sobre dispositivos eletrónicos e teoria de circuitos, servindo como material de apoio teórico essencial para o aprofundamento da matéria. Os documentos disponibilizados abordam conceitos nucleares como díodos semiconductores, transistores de união bipolar e respetivas equações de dimensionamento, fórmulas de polarização e aplicações em eletrónica analógica. A utilização destas edições técnicas permite consolidar o estudo detalhado do comportamento dos componentes ativos e apoiar a resolução de problemas práticos associados às instalações e circuitos eletrónicos."
     },
     "Miguel Barbosa||UC01995 - Implementar circuitos com semicondutores||Sessão 30-10-2026": {
       "formador": "Miguel Barbosa",
       "uc": "UC01995 - Implementar circuitos com semicondutores",
       "sessao": "Sessão 30-10-2026",
       "fecha": "2026-10-30",
-      "firma_evidencias": "e20a00bcbe39b7b3d4d5b9a114b2339d0923ac9438fd782ae1b6e4f9efd6f283",
-      "resumo": "Sem resumo disponível."
+      "firma_evidencias": "e20a00bcbe39b7b3",
+      "resumo": "Durante a sessão de trabalho, focámo-nos na compreensão da curva característica do diodo e na análise do seu comportamento em diferentes configurações de circuitos semicondutores. Através de esquemas desenhados no quadro, estudámos o funcionamento prático de díodos associados a resistências, incluindo a análise das zonas de corte, de condução e a região zener. Foram igualmente abordados circuitos lógicos e de proteção com díodos, nomeadamente a aplicação de díodos de roda-livre em cargas indutivas como motores e relés acionados por interruptores. Estas atividades permitiram consolidar competências essenciais na interpretação do comportamento de semicondutores e no dimensionamento de circuitos elétricos básicos."
     },
     "Miguel Barbosa||UC02845 - Implementar circuitos amplificadores com transístores||Sessão 03-11-2026": {
       "formador": "Miguel Barbosa",
       "uc": "UC02845 - Implementar circuitos amplificadores com transístores",
       "sessao": "Sessão 03-11-2026",
       "fecha": "2026-11-03",
-      "firma_evidencias": "47a80640c8b457dc59dc2640ea32e1cbfbf76263045d034c32bb77a2494546db",
-      "resumo": "Sem resumo disponível."
+      "firma_evidencias": "47a80640c8b457dc",
+      "resumo": "Durante a sessão, foram abordados os princípios de funcionamento dos díodos zener, analisando as respetivas características na região de ruptura através de representações gráficas detalhadas no quadro. A exploração teórica incluiu a resolução de esquemas elétricos práticos com o cálculo de correntes e tensões, aplicando a lei de Ohm para dimensionamento de componentes. Posteriormente, o estudo expandiu-se para semicondutores avançados, nomeadamente o DIAC, compreendendo a sua função como díodo para corrente alternada e a utilidade no disparo de tiristores. Os formandos consolidaram competências na interpretação de diagramas eletrónicos e na análise do comportamento de semicondutores em diversas condições de polarização."
     },
     "Miguel Barbosa||UC02845 - Implementar circuitos amplificadores com transístores||Sessão 05-11-2026": {
       "formador": "Miguel Barbosa",
       "uc": "UC02845 - Implementar circuitos amplificadores com transístores",
       "sessao": "Sessão 05-11-2026",
       "fecha": "2026-11-05",
-      "firma_evidencias": "3b8755d5bed713d547f4f4ab08d4b54e9c1b585c412fbce4de33f27a9b3987a5",
-      "resumo": "Sem resumo disponível."
+      "firma_evidencias": "3b8755d5bed713d5",
+      "resumo": "Durante a sessão abordou-se a aplicação prática de conceitos fundamentais da eletrotecnia, nomeadamente a lei de Ohm e a lei de Kirchhoff das malhas na análise de circuitos com fontes de tensão, resistências e díodos LED. Recorreu-se à projeção de esquemas elétricos virtuais para calcular quedas de tensão e validar valores teóricos através de simulação computacional. Foram estruturadas as fases metodológicas que vão desde a conceção do esquema e montagem em protótipo até à respetiva produção e ensaio prático. Estas atividades permitiram consolidar a interpretação de diagramas e a resolução analítica de circuitos elementares aplicados à futura implementação de sistemas eletrónicos."
     },
     "Miguel Barbosa||UC03918 - Implementar circuitos de eletrónica de potência||Sessão 02-12-2026": {
       "formador": "Miguel Barbosa",
       "uc": "UC03918 - Implementar circuitos de eletrónica de potência",
       "sessao": "Sessão 02-12-2026",
       "fecha": "2026-12-02",
-      "firma_evidencias": "ad9ae68ba570190893acefb2c989f5fa40dd18b753db94e7adbbe9aca8e73334",
-      "resumo": "Sem resumo disponível."
+      "firma_evidencias": "ad9ae68ba5701908",
+      "resumo": "A sessão foi dedicada ao estudo e montagem prática de circuitos com semicondutores de potência, abordando conceitos teóricos sobre transistores BJT e FET, com especial destaque para os MOSFETs de canal n e canal p do tipo intensificação. Analisaram-se as características de construção, os símbolos normalizados e as curvas de dreno que relacionam a tensão e a corrente em diferentes condições de polarização. Em contexto prático, efetuou-se a montagem de um circuito de teste numa placa de ensaio (breadboard), utilizando pinças de teste, resistências e um LED para validar o comportamento de comutação do semicondutor. Com estes trabalhos, consolidaram-se competências essenciais na identificação de terminais de dispositivos de eletrónica de potência e na interpretação de fichas técnicas e esquemas elétricos aplicados."
     },
     "Miguel Barbosa||UC03918 - Implementar circuitos de eletrónica de potência||Sessão 10-11-2026": {
       "formador": "Miguel Barbosa",
       "uc": "UC03918 - Implementar circuitos de eletrónica de potência",
       "sessao": "Sessão 10-11-2026",
       "fecha": "2026-11-10",
-      "firma_evidencias": "8df8bedb25b0f488c7f7a542edf56d35e14a17aa6ba90cf7dd7962fa9447684f",
-      "resumo": "Sem resumo disponível."
+      "firma_evidencias": "8df8bedb25b0f488",
+      "resumo": "Durante a sessão, a turma aprofundou o estudo teórico e prático sobre o comportamento de componentes passivos, nomeadamente condensadores e indutores, quando submetidos a diferentes configurações de montagem em série e em paralelo. Através de análises escritas no quadro e da simulação de circuitos elétricos com fontes de tensão e carga resistiva, os formandos examinaram as dinâmicas de funcionamento em regime de corrente contínua e alternada. Foram avaliadas as fases de transição, como os estados de carga, descarga e o regime estacionário dos componentes reativos. Estas atividades permitiram consolidar competências essenciais na interpretação do comportamento de circuitos eletrónicos e na utilização de ferramentas de simulação para validação de projetos."
     },
     "Miguel Barbosa||UC03918 - Implementar circuitos de eletrónica de potência||Sessão 12-11-2026": {
       "formador": "Miguel Barbosa",
       "uc": "UC03918 - Implementar circuitos de eletrónica de potência",
       "sessao": "Sessão 12-11-2026",
       "fecha": "2026-11-12",
-      "firma_evidencias": "b95511538257ca4882b008ac3adb501f879fadb578d9a4cbcde2e2328b95bf4c",
-      "resumo": "Sem resumo disponível."
+      "firma_evidencias": "b95511538257ca48",
+      "resumo": "Durante a sessão de trabalho, analisou-se o comportamento de circuitos elétricos através de esquemas desenhados no quadro que ilustram a aplicação de sinais sinusoidais e contínuos. Foram estudados parâmetros fundamentais como a frequência de cinquenta hertz a partir do período temporal e a divisão de tensão em componentes passivos como condensadores e resistências. Adicionalmente, procedeu-se à representação gráfica da ligação de instrumentos de medição, nomeadamente o osciloscópio, para a visualização de grandezas elétricas. Esta atividade permitiu consolidar competências essenciais na interpretação de circuitos e no cálculo de valores de tensão em regime AC e DC."
     },
     "Miguel Barbosa||UC03918 - Implementar circuitos de eletrónica de potência||Sessão 13-11-2026": {
       "formador": "Miguel Barbosa",
       "uc": "UC03918 - Implementar circuitos de eletrónica de potência",
       "sessao": "Sessão 13-11-2026",
       "fecha": "2026-11-13",
-      "firma_evidencias": "1379e70d9dbde7d26c73c0546fc92723a83c8f4bb34b22756ed62a64c03bd821",
-      "resumo": "Sem resumo disponível."
+      "firma_evidencias": "1379e70d9dbde7d2",
+      "resumo": "Durante a sessão explorou-se o funcionamento e o comportamento de transistores bipolares de junção através de simulações informáticas e análises teóricas no quadro. Estudaram-se detalhadamente os diferentes modos de operação dos semicondutores, focando a distinção entre o modo de corte, a região linear e a saturação com base nas tensões de polarização. Foram resolvidos cálculos práticos envolvendo correntes de base e coletor, bem como a aplicação de resistências de limitação para o controlo correto dos circuitos eletrónicos."
     },
     "Miguel Barbosa||UC03918 - Implementar circuitos de eletrónica de potência||Sessão 30-11-2026": {
       "formador": "Miguel Barbosa",
       "uc": "UC03918 - Implementar circuitos de eletrónica de potência",
       "sessao": "Sessão 30-11-2026",
       "fecha": "2026-11-30",
-      "firma_evidencias": "d4cbd8961f1ecfe5253eca991a60281d17da2f080083f61631ccb7acc8a3f0c2",
-      "resumo": "Na sessão de 30-11-2026 da UC03918 - Implementar circuitos de eletrónica de potência, sob a orientação do formador Miguel Barbosa, os formandos documentaram o trabalho prático desenvolvido através de registos fotográficos. As evidências entregues mostram a montagem, o teste e a verificação de componentes ou esquemas associados aos circuitos de potência em laboratório. Esta documentação visual comprova a execução com sucesso das tarefas práticas propostas para o módulo."
+      "firma_evidencias": "d4cbd8961f1ecfe5",
+      "resumo": "Durante a sessão abordou-se o funcionamento e as características dos transístores bipolares, analisando as regiões de operação e os parâmetros de entrada e saída através de representações gráficas detalhadas. Foram estudados conceitos energéticos e fórmulas fundamentais de potência e energia aplicadas a circuitos, incluindo cálculos com resistências e correntes. Os formandos exploraram também a aplicação prática de transístores no acionamento de cargas indutivas, como relés, integrando díodos de proteção de roda-livre nos esquemas elétricos. Estas atividades permitiram consolidar competências na análise teórica e no dimensionamento correto de circuitos de eletrónica de potência."
     },
     "Ricardo Silva||UC01994 - Instalar e programar automatismos e autómatos||Material de Apoio": {
       "formador": "Ricardo Silva",
       "uc": "UC01994 - Instalar e programar automatismos e autómatos",
       "sessao": "Material de Apoio",
       "fecha": "2026-12-04",
-      "firma_evidencias": "cadf39f92646132106c46aba4b7cf2f193319bf1aa54614f82f1833ac7080c28",
-      "resumo": "A sessão de hoje centrou-se na análise detalhada do documento Curso AP1 - 2017.pdf, um manual fundamental disponibilizado como material de apoio para aprofundar os conhecimentos na área. Através da consulta deste recurso, foi possível consolidar a compreensão sobre os princípios de funcionamento e as metodologias aplicadas na programação de autómatos. O estudo deste manual permitiu ainda assimilar melhor as diretrizes técnicas essenciais para a execução de projetos na área da automação industrial."
+      "firma_evidencias": "cadf39f926461321",
+      "resumo": "O material de apoio disponibilizado centrou-se na introdução aos autómatos programáveis industriais, abordando os conceitos fundamentais da automação aplicada a ambientes industriais. Os documentos detalham a arquitetura e o funcionamento dos PLC, explicando o fluxo operativo que interliga os sensores, a unidade central de processamento e os atuadores da instalação. Através da análise destes conteúdos teóricos, consolidámos as bases para a compreensão e futura programação de sistemas sequenciais em tempo real."
+    },
+    "Ricardo Silva||UC01994 - Instalar e programar automatismos e autómatos||Sessão 09-10-2026": {
+      "formador": "Ricardo Silva",
+      "uc": "UC01994 - Instalar e programar automatismos e autómatos",
+      "sessao": "Sessão 09-10-2026",
+      "fecha": "2026-10-09",
+      "firma_evidencias": "4849aeae991fb905",
+      "resumo": "Durante esta sessão dedicada à instalação e programação de automatismos, procedeu-se à análise aprofundada de componentes fundamentais para a interligação entre circuitos de controlo e de potência. Através do documento de apoio em formato digital, estudou-se o princípio de funcionamento dos relés eletromecânicos, compreendendo-se o papel essencial da bobina, dos contactos e do isolamento físico entre sistemas de baixa e alta potência. Adicionalmente, foram abordados os conceitos basilares sobre a arquitetura e o funcionamento dos Autómatos Programáveis, focando na aquisição de dados provenientes de sensores e outros dispositivos de entrada. Deste modo, consolidaram-se competências teóricas indispensáveis para a futura implementação e programação de sistemas industriais automatizados com recurso a PLC."
     },
     "Ricardo Silva||UC01994 - Instalar e programar automatismos e autómatos||Sessão 13-10-2026": {
       "formador": "Ricardo Silva",
       "uc": "UC01994 - Instalar e programar automatismos e autómatos",
       "sessao": "Sessão 13-10-2026",
       "fecha": "2026-10-13",
-      "firma_evidencias": "828696ff0b79d53c46e13634d903a8c197d689e8e542f5921051b3364722e3b3",
-      "resumo": "Sem resumo disponível."
+      "firma_evidencias": "828696ff0b79d53c",
+      "resumo": "Durante a sessão foram consolidadas competências práticas e teóricas na área dos automatismos industriais, com recurso a esquemas elétricos desenhados no quadro e à bancada de teste com cablagem de relés e autómatos programáveis. O trabalho incluiu a análise de circuitos de comando e sinalização com alimentação a 24V DC, associando saídas de PLC a bobines de relés e contactos NA/NC. Foram também consultados documentos técnicos de apoio, nomeadamente fichas de referência de programação GRAFCET e enunciados práticos com resolução de problemas de sistemas de transporte automatizados. Os formandos puderam assim exercitar a leitura de diagramas funcionais, a estruturação de etapas e transições e a interligação física de componentes num quadro elétrico."
     },
     "Ricardo Silva||UC01994 - Instalar e programar automatismos e autómatos||Sessão 24-09-2026": {
       "formador": "Ricardo Silva",
       "uc": "UC01994 - Instalar e programar automatismos e autómatos",
       "sessao": "Sessão 24-09-2026",
       "fecha": "2026-09-24",
-      "firma_evidencias": "3fac7db1b7ef45c2494e37ff20ee9279e11c976a5b8f0f9fa9b16e195e44560b",
-      "resumo": "Sem resumo disponível."
+      "firma_evidencias": "3fac7db1b7ef45c2",
+      "resumo": "Durante a sessão prática procedeu-se à montagem, cablagem e organização de componentes num quadro elétrico de automação devidamente estruturado em calhas DIN. O trabalho incluiu a instalação de um autómato programável (PLC), blocos de terminais de distribuição, relés, contactores e aparelhagem de proteção, como disjuntores e fontes de alimentação. Os alunos aplicaram técnicas de penteamento e encaminhamento de condutores de comando e potência, garantindo a organização visual e a correta identificação dos circuitos. Esta atividade permitiu consolidar competências essenciais na execução física de painéis elétricos industriais destinados ao controlo de automatismos."
     },
     "Ricardo Silva||UC01994 - Instalar e programar automatismos e autómatos||Sessão 27-10-2026": {
       "formador": "Ricardo Silva",
       "uc": "UC01994 - Instalar e programar automatismos e autómatos",
       "sessao": "Sessão 27-10-2026",
       "fecha": "2026-10-27",
-      "firma_evidencias": "aaea83bb7a55f081cae135c300fc4ac66a2f2e2334fff714b31bf122d55d2c5d",
-      "resumo": "Sem resumo disponível."
+      "firma_evidencias": "aaea83bb7a55f081",
+      "resumo": "Durante a sessão focou-se a análise e interpretação de esquemas elétricos aplicados à automação industrial, detalhando a interligação entre saídas de autómatos programáveis e circuitos de potência. Estudou-se o acionamento de relés auxiliares e contactores, com especial atenção aos contactos normalmente abertos e normalmente fechados utilizados em lógicas de interbloqueio. A análise incluiu a representação gráfica de circuitos alimentados a 24V contínuos para comando e a alimentação trifásica para a potência de motores. Esta abordagem permitiu consolidar competências na leitura de diagramas esquemáticos essenciais para a montagem e diagnóstico de sistemas eletropneumáticos e eletromecânicos."
     },
     "Ricardo Silva||UC01994 - Instalar e programar automatismos e autómatos||Sessão 29-10-2026": {
       "formador": "Ricardo Silva",
       "uc": "UC01994 - Instalar e programar automatismos e autómatos",
       "sessao": "Sessão 29-10-2026",
       "fecha": "2026-10-29",
-      "firma_evidencias": "d48edc0132db54d0b3636f5b184dcbc5e07eaf52ed206771d7dede9de279041e",
-      "resumo": "Sem resumo disponível."
+      "firma_evidencias": "d48edc0132db54d0",
+      "resumo": "Durante a sessão, focou-se o estudo e a planificação de circuitos de segurança aplicados a sistemas industriais, utilizando componentes específicos como relés de segurança de dois canais e contactores dedicados. Através de esquemas elétricos desenhados no quadro, analisou-se a integração de botões de emergência provenientes do quadro elétrico e da máquina, contemplando canais de entrada e saída, além de sinalização vermelha e rearme manual. Os diagramas detalharam a distribuição de alimentação a 24V DC, a interligação de contactos NA e NF associados aos módulos de segurança e a interface com o autómato programável. Este trabalho teórico-prático permitiu consolidar competências essenciais no projeto e na implementação de malhas de segurança fiáveis para a proteção de operadores e equipamentos."
     },
     "Ricardo Silva||UC01994 - Instalar e programar automatismos e autómatos||Sessão 30-10-2026": {
       "formador": "Ricardo Silva",
       "uc": "UC01994 - Instalar e programar automatismos e autómatos",
       "sessao": "Sessão 30-10-2026",
       "fecha": "2026-10-30",
-      "firma_evidencias": "608cc43690e8f6e9861c7f5ed9f35643b2cab2e0e98a4f1e6680c063e276412e",
-      "resumo": "Sem resumo disponível."
+      "firma_evidencias": "608cc43690e8f6e9",
+      "resumo": "Durante a sessão prática, os formandos dedicaram-se à montagem, cablagem e validação de um painel elétrico de automação associado a uma bancada de ensaios com motor trifásico. A atividade exigiu a interpretação e aplicação de esquemas elétricos desenvolvidos à mão, focando as ligações de comandos para botoneiras de marcha e paragem ligadas a entradas de autómato programável. Foram aplicados componentes industriais como disjuntores, bornes de distribuição, relés, fontes de alimentação e sinalizadores luminosos, consolidando competências na organização física de quadros elétricos. Este trabalho prático permitiu reforçar as normas de montagem de aparelhagem de comando e proteção, bem como a verificação metódica das ligações em sistemas de controlo industrial."
     }
   }
 }
