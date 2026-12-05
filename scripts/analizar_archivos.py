@@ -128,15 +128,12 @@ def classificar_tipo(sufixo: str) -> str:
 
 def eh_material_geral(uc: str | None) -> bool:
     if not uc:
-        return False
-    limpo = uc.strip()
-    if re.match(r"^UC\d+", limpo, re.IGNORECASE):
-        return False
-    return limpo.lower().startswith("material") or limpo.lower() == "material de apoio"
+        return True
+    return not bool(re.match(r"^UC\d+", uc.strip(), re.IGNORECASE))
 
 def eh_pasta_sessao(nome_pasta: str) -> bool:
     n = nome_pasta.strip().lower()
-    if eh_material_geral(nome_pasta):
+    if re.match(r"^uc\d+", n):
         return False
     if "sess" in n:
         return True
@@ -180,11 +177,10 @@ def inferir_contexto(caminho: Path) -> dict | None:
                     a, mo, d = m_iso.groups()
                     data = f"{a}-{mo}-{d}"
 
+    # Qualquer pasta que não comece por UC... é tratada como Material de Apoio do formador
     if not uc:
-        if len(partes) >= 3 and not eh_pasta_sessao(partes[1]):
-            uc = partes[1].strip()
-        else:
-            uc = f"Material {formador.split()[0]}" if formador else "Material de Apoio"
+        uc = f"Material {formador.split()[0]}" if formador else "Material de Apoio"
+        sessao = "Material de Apoio"
 
     if sessao == "Material de Apoio":
         data = None
@@ -260,8 +256,6 @@ def calcular_estado_ucs(
 
     for formador, ucs_en_repo in ucs_presentes_por_formador.items():
         orden_actual.setdefault(formador, [])
-        # Si es la primera vez que vemos a este formador y ya existían estados previos,
-        # colocamos primero las ya marcadas como 'concluida' y al final la que estaba 'em_processo'
         if not orden_actual[formador] and isinstance(estados_previos, dict):
             concluidas_ant = []
             en_proceso_ant = []
