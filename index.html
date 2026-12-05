@@ -462,12 +462,12 @@
       display: grid;
       grid-template-columns: 108px minmax(0, 1fr) 220px;
       grid-template-areas:
-        "avatar info status"
-        "avatar actions status";
+        "actions actions actions"
+        "avatar info status";
       align-items: center;
       gap: 18px 25px;
       min-height: 270px;
-      padding: 28px 34px 34px;
+      padding: 24px 34px 34px;
       margin-bottom: 20px;
       border-radius: 26px;
       border: 1px solid rgba(95, 169, 255, .24);
@@ -569,11 +569,11 @@
     }
     .status-bottom small { color: #7892ad; font-size: .65rem; }
 
-    /* Botones arriba */
+    /* Botones arriba a la derecha */
     .header-actions {
       grid-area: actions;
       display: flex; gap: 10px; flex-wrap: wrap;
-      justify-content: flex-start; align-self: start;
+      justify-content: flex-end; align-self: start;
       z-index: 1;
     }
     header.perfil .btn-link {
@@ -841,9 +841,8 @@
 
     function ehMaterialGeral(uc) {
       const limpo = String(uc || "").trim();
-      if (!limpo) return false;
-      if (/^UC\d+/i.test(limpo)) return false;
-      return limpo.toLowerCase().startsWith("material") || limpo.toLowerCase() === "material de apoio";
+      if (!limpo) return true;
+      return !/^UC\d+/i.test(limpo);
     }
 
     function esMaterialApoyoItem(item) {
@@ -1024,8 +1023,8 @@
       const totalEvid = datosGlobal.entradas.length;
       const ucsSet = new Set(
         datosGlobal.entradas
-          .map(e => e.uc)
-          .filter(uc => uc && !ehMaterialGeral(uc))
+          .map(e => extrairCodigoUC(e.uc))
+          .filter(Boolean)
       );
       const sesionesSet = new Set(
         datosGlobal.entradas
@@ -1113,15 +1112,16 @@
       if (navState.formador) {
         partes.push(`<span class="sep">›</span>`);
         if (navState.uc) {
+          const labelUC = ehMaterialGeral(navState.uc) ? "Material de Apoio" : navState.uc;
           partes.push(`<button class="crumb" data-nivel="ucs" data-formador="${escapeHtml(navState.formador)}">${escapeHtml(navState.formador)}</button>`);
           partes.push(`<span class="sep">›</span>`);
           if (navState.sesion) {
-            partes.push(`<button class="crumb" data-nivel="sesiones" data-formador="${escapeHtml(navState.formador)}" data-uc="${escapeHtml(navState.uc)}">${escapeHtml(navState.uc)}</button>`);
+            partes.push(`<button class="crumb" data-nivel="sesiones" data-formador="${escapeHtml(navState.formador)}" data-uc="${escapeHtml(navState.uc)}">${escapeHtml(labelUC)}</button>`);
             partes.push(`<span class="sep">›</span>`);
             const labelSes = navState.sesion === "Material de Apoio" ? "Material de Apoio" : navState.sesion;
             partes.push(`<span class="current">${escapeHtml(labelSes)}</span>`);
           } else {
-            partes.push(`<span class="current">${escapeHtml(navState.uc)}</span>`);
+            partes.push(`<span class="current">${escapeHtml(labelUC)}</span>`);
           }
         } else {
           partes.push(`<span class="current">${escapeHtml(navState.formador)}</span>`);
@@ -1155,7 +1155,7 @@
         const item = mapa.get(e.formador);
         if (e.uc && !ehMaterialGeral(e.uc)) {
           const cod = extrairCodigoUC(e.uc);
-          item.ucs.add(cod || e.uc.split(" - ")[0]);
+          if (cod) item.ucs.add(cod);
         }
         item.evidencias++;
       });
@@ -1168,13 +1168,14 @@
       const mapa = new Map();
       base.filter(e => e.formador === formador).forEach(e => {
         if (!e.uc) return;
-        const key = e.uc;
+        const ehMat = ehMaterialGeral(e.uc);
+        const key = ehMat ? "__MATERIAL_APOIO__" : e.uc;
         if (!mapa.has(key)) {
-          const ehMat = ehMaterialGeral(e.uc);
           const cod = extrairCodigoUC(e.uc);
           const etiquetaCorta = ehMat ? "Material de Apoio" : (cod || e.uc.split(" - ")[0]);
           mapa.set(key, {
-            uc: e.uc,
+            uc: key,
+            uc_titulo: ehMat ? "Material de Apoio" : e.uc,
             uc_curta: etiquetaCorta,
             horas: ehMat ? null : obterHorasCatalogo(e.uc),
             ehMaterial: ehMat,
@@ -1205,8 +1206,10 @@
     function getSesionesDeUC(formador, ucKey) {
       const base = getEntradasFiltradas();
       const sesiones = new Map();
+      const esGrupoMaterialGeneral = ucKey === "__MATERIAL_APOIO__" || ehMaterialGeral(ucKey);
+
       base
-        .filter(e => e.formador === formador && e.uc === ucKey)
+        .filter(e => e.formador === formador && (esGrupoMaterialGeneral ? ehMaterialGeral(e.uc) : e.uc === ucKey))
         .forEach(e => {
           const esMaterial = esMaterialApoyoItem(e);
           const key = esMaterial ? "Material de Apoio" : (e.sessao || "sem-sessao");
@@ -1338,7 +1341,7 @@
         const ucsHtml = ucs.length ? `<div class="uc-grid">${
           ucs.map(u => {
             const horasHtml = typeof u.horas === "number" ? `<span class="uc-horas">${ICONOS_SVG.relogio}${u.horas} h</span>` : "";
-            const tituloCard = u.ehMaterial ? "Material de Apoio" : u.uc;
+            const tituloCard = u.uc_titulo || u.uc;
             const mostrarCurta = !u.ehMaterial && u.uc_curta && u.uc_curta.trim().toLowerCase() !== tituloCard.trim().toLowerCase();
             const badgeHtml = mostrarCurta ? `<span class="uc-curta">${escapeHtml(u.uc_curta)}</span>` : "";
             const detalheInferior = u.ehMaterial
