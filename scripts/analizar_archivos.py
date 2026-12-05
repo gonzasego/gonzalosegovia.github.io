@@ -2,8 +2,9 @@
 Script de análise multimodal e auditoria de evidências do curso Técnico de Instalações Elétricas (IEFP Braga).
 Escaneia recursivamente Formacao_IEFP/ (todas as pastas e subpastas), calcula hashes SHA-256,
 inspeciona imagens e extrai texto de documentos quando possível, gera/limpa resumos em PT-PT
-com Gemini (gemini-3.5-flash-lite) e fallback Groq, cruza o catálogo oficial de UFCDs,
-calcula o estado das UCs por formador e audita datos.json.
+com Gemini e fallback Groq, cruza o catálogo oficial de UFCDs,
+calcula o estado das UCs por formador (preservando subidas retroativas em sessões antigas)
+e audita datos.json.
 """
 
 import io
@@ -76,7 +77,7 @@ EXT_DOC    = {
 EXT_VALIDAS = EXT_IMAGEM | EXT_VIDEO | EXT_DOC
 
 MAX_IMAGENS_POR_SESSAO = 4
-MAX_BYTES_IMAGEM = 3_500_000  # ~3.5 MB por imagem para manter rapidez e limites gratuitos
+MAX_BYTES_IMAGEM = 3_500_000
 
 RESUMOS_INVALIDOS = {
     "",
@@ -126,7 +127,22 @@ def classificar_tipo(sufixo: str) -> str:
     return "outro"
 
 def eh_material_geral(uc: str | None) -> bool:
-    return bool(uc and uc.strip().lower().startswith("material"))
+    if not uc:
+        return False
+    limpo = uc.strip()
+    if re.match(r"^UC\d+", limpo, re.IGNORECASE):
+        return False
+    return limpo.lower().startswith("material") or limpo.lower() == "material de apoio"
+
+def eh_pasta_sessao(nome_pasta: str) -> bool:
+    n = nome_pasta.strip().lower()
+    if eh_material_geral(nome_pasta):
+        return False
+    if "sess" in n:
+        return True
+    if re.search(r"\b\d{2}-\d{2}-\d{4}\b", n) or re.search(r"\b\d{4}-\d{2}-\d{2}\b", n):
+        return True
+    return False
 
 def normalizar_codigo_uc(uc: str | None) -> str:
     if not uc:
@@ -143,28 +159,33 @@ def inferir_contexto(caminho: Path) -> dict | None:
     if len(partes) < 2:
         return None
 
-    formador = partes[0]
+    formador = partes[0].strip()
     uc = None
     sessao = "Material de Apoio"
     data = None
 
     for parte in partes[1:-1]:
-        if not uc and re.match(r"^UC\d+", parte, re.IGNORECASE):
-            uc = parte
-        if "sess" in parte.lower():
-            sessao = parte
-            m = re.search(r"(\d{2})-(\d{2})-(\d{4})", parte)
+        parte_limpa = parte.strip()
+        if not uc and re.match(r"^UC\d+", parte_limpa, re.IGNORECASE):
+            uc = parte_limpa
+        if eh_pasta_sessao(parte_limpa):
+            sessao = parte_limpa
+            m = re.search(r"(\d{2})-(\d{2})-(\d{4})", parte_limpa)
             if m:
                 d, mo, a = m.groups()
                 data = f"{a}-{mo}-{d}"
+            else:
+                m_iso = re.search(r"(\d{4})-(\d{2})-(\d{2})", parte_limpa)
+                if m_iso:
+                    a, mo, d = m_iso.groups()
+                    data = f"{a}-{mo}-{d}"
 
     if not uc:
-        if len(partes) >= 3:
-            uc = partes[1]
+        if len(partes) >= 3 and not eh_pasta_sessao(partes[1]):
+            uc = partes[1].strip()
         else:
-            uc = f"Material {formador.split()[0]}"
+            uc = f"Material {formador.split()[0]}" if formador else "Material de Apoio"
 
-    # As datas aplicam-se exclusivamente às sessões, nunca ao Material de Apoio
     if sessao == "Material de Apoio":
         data = None
 
@@ -207,48 +228,71 @@ def varrer_repositorio() -> list[dict]:
 
     return entradas
 
-def calcular_estado_ucs(entradas: list[dict]) -> dict[str, str]:
+def calcular_estado_ucs(
+    entradas: list[dict],
+    orden_previo: dict[str, list[str]] | None = None,
+    estados_previos: dict[str, str] | None = None,
+) -> tuple[dict[str, str], dict[str, list[str]]]:
     """
-    Dentro de cada formador, identifica as UCs (ignorando pastas 'Material ...').
-    Apenas a UC com a data de sessão mais recente desse formador fica 'em_processo';
-    todas as restantes UCs desse formador ficam 'concluida'.
-    Chave do dicionário devolvido: 'Formador||UC' -> 'em_processo' | 'concluida'.
+    Mantém o histórico de aparição das UCs por formador:
+    - Se subires evidências novas numa sessão antiga de uma UC já conhecida,
+      não altera a UC que está 'em_processo' nem reabre UCs anteriores.
+    - Quando surge uma UC nova para um formador, ela passa a ser a mais recente ('em_processo')
+      e as UCs anteriores desse formador ficam 'concluida'.
     """
-    por_formador: dict[str, dict[str, str]] = {}
+    orden_actual: dict[str, list[str]] = {}
+    if isinstance(orden_previo, dict):
+        for formador, lista in orden_previo.items():
+            if isinstance(lista, list):
+                orden_actual[formador] = [
+                    u for u in lista if isinstance(u, str) and not eh_material_geral(u)
+                ]
 
+    ucs_presentes_por_formador: dict[str, list[str]] = {}
     for e in entradas:
         formador = e.get("formador")
         uc = e.get("uc")
         if not formador or not uc or eh_material_geral(uc):
             continue
+        ucs_presentes_por_formador.setdefault(formador, [])
+        if uc not in ucs_presentes_por_formador[formador]:
+            ucs_presentes_por_formador[formador].append(uc)
 
-        por_formador.setdefault(formador, {})
-        por_formador[formador].setdefault(uc, "")
-
-        # Considera apenas datas válidas de sessões (nunca Material de Apoio)
-        if e.get("sessao") != "Material de Apoio" and e.get("fecha"):
-            if e["fecha"] > por_formador[formador][uc]:
-                por_formador[formador][uc] = e["fecha"]
+    for formador, ucs_en_repo in ucs_presentes_por_formador.items():
+        orden_actual.setdefault(formador, [])
+        # Si es la primera vez que vemos a este formador y ya existían estados previos,
+        # colocamos primero las ya marcadas como 'concluida' y al final la que estaba 'em_processo'
+        if not orden_actual[formador] and isinstance(estados_previos, dict):
+            concluidas_ant = []
+            en_proceso_ant = []
+            for u in ucs_en_repo:
+                est = estados_previos.get(f"{formador}||{u}")
+                if est == "em_processo":
+                    en_proceso_ant.append(u)
+                else:
+                    concluidas_ant.append(u)
+            orden_actual[formador] = concluidas_ant + en_proceso_ant
+        else:
+            for u in ucs_en_repo:
+                if u not in orden_actual[formador]:
+                    orden_actual[formador].append(u)
 
     estados: dict[str, str] = {}
-    for formador, ucs_dict in por_formador.items():
-        if not ucs_dict:
+    for formador, ucs_en_repo in ucs_presentes_por_formador.items():
+        orden_f = [u for u in orden_actual.get(formador, []) if u in ucs_en_repo]
+        if not orden_f:
             continue
-        uc_mais_recente = max(
-            ucs_dict.keys(),
-            key=lambda u: (ucs_dict[u] or "", u),
-        )
-        for uc in ucs_dict:
+        uc_activa = orden_f[-1]
+        for uc in ucs_en_repo:
             chave = f"{formador}||{uc}"
-            estados[chave] = "em_processo" if uc == uc_mais_recente else "concluida"
+            estados[chave] = "em_processo" if uc == uc_activa else "concluida"
 
-    return estados
+    return estados, orden_actual
 
 def construir_catalogo_ucs(entradas: list[dict], estado_ucs: dict[str, str]) -> list[dict]:
     """
     Cruza o catálogo oficial de UFCDs com as entradas registadas no repositório.
-    Cada item tem: codigo, descricao, horas, estado ('concluida' | 'em_processo' | 'por_iniciar'),
-    uc_repo, formador.
+    Ignora pastas de material geral para que não contem como UC.
     """
     por_codigo: dict[str, dict] = {}
     for e in entradas:
@@ -290,7 +334,6 @@ def construir_catalogo_ucs(entradas: list[dict], estado_ucs: dict[str, str]) -> 
             "formador": info_repo["formador"] if info_repo else None,
         })
 
-    # Caso exista alguma UC no repositório fora da lista base
     for cod, info_repo in sorted(por_codigo.items()):
         if cod not in codigos_vistos:
             uc_str = info_repo["uc_repo"] or cod
@@ -446,7 +489,7 @@ def resumen_es_valido(texto: str) -> bool:
     return len(limpo) >= 40
 
 # ============================================================
-# GERAÇÃO DE RESUMOS (GEMINI 3.5 FLASH LITE + GROQ FALLBACK)
+# GERAÇÃO DE RESUMOS (GEMINI + GROQ FALLBACK)
 # ============================================================
 
 def _gerar_com_gemini(prompt: str, partes_imagem: list[types.Part]) -> str:
@@ -458,7 +501,7 @@ def _gerar_com_gemini(prompt: str, partes_imagem: list[types.Part]) -> str:
     conteudos = [prompt, *partes_imagem] if partes_imagem else prompt
 
     resp = client.models.generate_content(
-        model="gemini-3.5-flash-lite",
+        model="gemini-2.5-flash-lite",
         contents=conteudos,
         config=types.GenerateContentConfig(
             system_instruction=SYSTEM_PROMPT,
@@ -530,7 +573,7 @@ def gerar_resumo(formador: str, uc: str, sessao: str, arquivos: list[str]) -> st
     )
 
     try:
-        print(f"   -> Tentando com Gemini (gemini-3.5-flash-lite) [{len(partes_imagem)} imagens, {len(extractos_docs)} docs lidos]...")
+        print(f"   -> Tentando com Gemini [{len(partes_imagem)} imagens, {len(extractos_docs)} docs lidos]...")
         res = _gerar_com_gemini(prompt, partes_imagem)
         if resumen_es_valido(res):
             return res
@@ -612,7 +655,25 @@ def main():
     entradas = varrer_repositorio()
     print(f"   → {len(entradas)} evidências encontradas.")
 
-    estado_ucs = calcular_estado_ucs(entradas)
+    resumos_existentes = {}
+    orden_previo = {}
+    estados_previos = {}
+    if FICHEIRO_SAIDA.exists():
+        try:
+            with open(FICHEIRO_SAIDA, "r", encoding="utf-8") as f:
+                dados_antigos = json.load(f)
+                resumos_existentes = dados_antigos.get("resumos_diarios", {}) or {}
+                orden_previo = dados_antigos.get("orden_ucs_formador", {}) or {}
+                estados_previos = dados_antigos.get("estado_ucs", {}) or {}
+        except Exception as e:
+            print(f"⚠️  Não foi possível ler {FICHEIRO_SAIDA}: {e}")
+
+    estado_ucs, orden_ucs_formador = calcular_estado_ucs(
+        entradas,
+        orden_previo=orden_previo,
+        estados_previos=estados_previos,
+    )
+
     for e in entradas:
         if e.get("sessao") == "Material de Apoio":
             e["fecha"] = None
@@ -622,17 +683,8 @@ def main():
 
     catalogo_ucs = construir_catalogo_ucs(entradas, estado_ucs)
 
-    resumos_existentes = {}
-    if FICHEIRO_SAIDA.exists():
-        try:
-            with open(FICHEIRO_SAIDA, "r", encoding="utf-8") as f:
-                dados_antigos = json.load(f)
-                resumos_existentes = dados_antigos.get("resumos_diarios", {}) or {}
-        except Exception as e:
-            print(f"⚠️  Não foi possível ler {FICHEIRO_SAIDA}: {e}")
-
     grupos = agrupar_por_sessao(entradas)
-    print(f"   → {len(grupos)} sessões/grupos distintos.")
+    print(f"   → {len(grupos)} grupos distintos.")
 
     resumos_diarios = {}
     for chave, grupo in grupos.items():
@@ -691,6 +743,7 @@ def main():
         "ucs": ucs_unicas,
         "formadores": formadores_unicos,
         "estado_ucs": estado_ucs,
+        "orden_ucs_formador": orden_ucs_formador,
         "catalogo_ucs": catalogo_ucs,
         "resumos_diarios": resumos_diarios,
     }
