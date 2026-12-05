@@ -233,20 +233,109 @@
       background: var(--accent-soft); color: var(--accent); font-weight: 600;
     }
 
-    .uc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .uc-subtitulo {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 22px 0 12px;
+    }
+    .uc-subtitulo:first-child { margin-top: 0; }
+
+    .uc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
     .uc-card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
       cursor: pointer; transition: transform 0.2s, border-color 0.2s;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
     }
     .uc-card:hover { transform: translateY(-2px); border-color: var(--accent); }
-    .uc-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+    .uc-card.uc-pendente {
+      cursor: default;
+      opacity: 0.85;
+    }
+    .uc-card.uc-pendente:hover {
+      transform: none;
+      border-color: var(--border);
+    }
+    .uc-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .uc-nombre { font-size: 0.92rem; font-weight: 600; line-height: 1.4; flex: 1; }
     .uc-curta {
       font-size: 0.8rem; font-weight: 700; background: var(--accent-soft);
       color: var(--accent); padding: 3px 9px; border-radius: 6px; white-space: nowrap;
     }
-    .uc-meta { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted); }
+    .uc-progresso-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .uc-progresso-topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .uc-estado-concluida {
+      color: var(--accent-2);
+    }
+    .uc-estado-processo {
+      color: #facc15;
+    }
+    body.light .uc-estado-processo {
+      color: #b45309;
+    }
+    .uc-estado-pendente {
+      color: var(--muted);
+    }
+    .uc-progresso-pista {
+      position: relative;
+      width: 100%;
+      height: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .uc-progresso-barra-100 {
+      height: 100%;
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #facc15 0%, #eab308 35%, #84cc16 70%, #22c55e 100%);
+    }
+    .uc-progresso-barra-processo {
+      height: 100%;
+      width: 100%;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text);
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(79, 143, 247, 0.22),
+        rgba(79, 143, 247, 0.22) 10px,
+        rgba(79, 143, 247, 0.1) 10px,
+        rgba(79, 143, 247, 0.1) 20px
+      );
+      background-size: 28px 28px;
+      animation: moverListras 1.4s linear infinite;
+    }
+    .uc-progresso-barra-vazia {
+      height: 100%;
+      width: 0%;
+    }
+    @keyframes moverListras {
+      from { background-position: 0 0; }
+      to { background-position: 28px 0; }
+    }
+    .uc-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.78rem; color: var(--muted); }
+    .uc-horas { font-weight: 700; color: var(--text); white-space: nowrap; }
 
     .sesiones-list { display: flex; flex-direction: column; gap: 14px; }
     .sesion-card {
@@ -399,7 +488,47 @@
   </div>
 
   <script>
-    let datosGlobal = { ucs: [], formadores: [], entradas: [], resumos_diarios: {} };
+    const CATALOGO_PADRAO = [
+      { codigo: "UC00493", descricao: "Executar trabalhos em altura em estruturas e plataformas", horas: 25 },
+      { codigo: "UC00668", descricao: "Executar a instalação de motores elétricos", horas: 50 },
+      { codigo: "UC00673", descricao: "Projetar e montar sistemas mecatrónicos", horas: 50 },
+      { codigo: "UC00676", descricao: "Implementar as normas de segurança e saúde no trabalho no setor da eletricidade e eletrónica", horas: 25 },
+      { codigo: "UC01781", descricao: "Dimensionar condutores, proteções e circuitos de instalações de energia elétrica", horas: 25 },
+      { codigo: "UC01782", descricao: "Executar circuitos de terra e de proteção contra descargas atmosféricas", horas: 25 },
+      { codigo: "UC01784", descricao: "Instalar componentes de sistemas de gestão técnica", horas: 50 },
+      { codigo: "UC01788", descricao: "Instalar equipamentos de contagem inteligente e interligar redes de energia", horas: 25 },
+      { codigo: "UC01792", descricao: "Efetuar a manutenção preventiva de instalações de utilização MT e BT", horas: 50 },
+      { codigo: "UC01793", descricao: "Elaborar documentação relativa a ligações à rede de distribuição em BT e MT", horas: 25 },
+      { codigo: "UC01795", descricao: "Verificar a qualidade da energia elétrica e implementar soluções perante perturbações na rede", horas: 25 },
+      { codigo: "UC01799", descricao: "Instalar sistema fotovoltaico para autoconsumo", horas: 25 },
+      { codigo: "UC01800", descricao: "Executar a montagem de sistemas básicos de AVAC", horas: 50 },
+      { codigo: "UC01801", descricao: "Projetar soluções de armazenamento de energia", horas: 50 },
+      { codigo: "UC01988", descricao: "Analisar o funcionamento de circuitos elétricos e eletrónicos", horas: 25 },
+      { codigo: "UC01992", descricao: "Implementar circuitos com componentes eletrónicos passivos", horas: 25 },
+      { codigo: "UC01993", descricao: "Executar análise de circuitos RLC", horas: 50 },
+      { codigo: "UC01994", descricao: "Instalar e programar automatismos e autómatos", horas: 50 },
+      { codigo: "UC01995", descricao: "Implementar circuitos com semicondutores", horas: 25 },
+      { codigo: "UC01997", descricao: "Efetuar soldadura simples em eletrónica", horas: 50 },
+      { codigo: "UC02845", descricao: "Implementar circuitos amplificadores com transístores", horas: 25 },
+      { codigo: "UC03077", descricao: "Executar desenho técnico de esquemas elétricos", horas: 25 },
+      { codigo: "UC03088", descricao: "Instalar sistemas de conversão de corrente elétrica", horas: 50 },
+      { codigo: "UC03099", descricao: "Instalar sistemas de domótica", horas: 25 },
+      { codigo: "UC03895", descricao: "Aplicar transformadores", horas: 25 },
+      { codigo: "UC03918", descricao: "Implementar circuitos de eletrónica de potência", horas: 25 },
+      { codigo: "UC04672", descricao: "Executar projetos e instalações de iluminação", horas: 25 },
+      { codigo: "UC04673", descricao: "Executar projetos e instalações elétricas residenciais", horas: 50 },
+      { codigo: "UC04674", descricao: "Executar instalações coletivas e de sinalização e emergência", horas: 25 },
+      { codigo: "UC04675", descricao: "Executar projetos e instalações elétricas industriais", horas: 50 },
+      { codigo: "UC04676", descricao: "Instalar infraestruturas de carregamento de VE", horas: 25 },
+      { codigo: "UC04677", descricao: "Propor sistemas de ventilação, aquecimento e refrigeração", horas: 25 },
+      { codigo: "UC04678", descricao: "Prestar esclarecimentos sobre as características de instalações de produção, transporte, distribuição", horas: 25 },
+      { codigo: "UC04679", descricao: "Efetuar a manutenção preventiva e o diagnóstico de postos de transformação de energia elétrica", horas: 50 },
+      { codigo: "UC04680", descricao: "Implementar normas, regulamentos e ensaios em ITED", horas: 25 },
+      { codigo: "UC04681", descricao: "Efetuar uma instalação em fibra ótica numa ITED", horas: 25 },
+      { codigo: "UC04682", descricao: "Efetuar uma ITED", horas: 50 }
+    ];
+
+    let datosGlobal = { ucs: [], formadores: [], entradas: [], estado_ucs: {}, catalogo_ucs: [], resumos_diarios: {} };
     let navState = { formador: null, uc: null, sesion: null, tipo: null };
 
     const CATEGORIAS = [
@@ -452,6 +581,39 @@
       return /\.(png|jpe?g|gif|webp|bmp|heic)$/i.test(ruta || "");
     }
 
+    function ehMaterialGeral(uc) {
+      return Boolean(uc && String(uc).trim().toLowerCase().startsWith("material"));
+    }
+
+    function extrairCodigoUC(uc) {
+      const m = String(uc || "").trim().match(/^(UC\d+)/i);
+      return m ? m[1].toUpperCase() : "";
+    }
+
+    function normalizarDescricaoUC(codigo, texto) {
+      const padrao = CATALOGO_PADRAO.find(item => item.codigo === codigo);
+      if (padrao) return padrao.descricao;
+      const limpo = String(texto || "").trim();
+      if (!limpo) return "";
+      const minusculas = limpo.toLowerCase();
+      return (minusculas.charAt(0).toUpperCase() + minusculas.slice(1))
+        .replace(/\bmt\b/g, "MT")
+        .replace(/\bbt\b/g, "BT")
+        .replace(/\bavac\b/g, "AVAC")
+        .replace(/\brlc\b/g, "RLC")
+        .replace(/\bve\b/g, "VE")
+        .replace(/\bited\b/g, "ITED");
+    }
+
+    function obterHorasCatalogo(uc) {
+      const cod = extrairCodigoUC(uc);
+      if (!cod) return null;
+      const deDados = (datosGlobal.catalogo_ucs || []).find(item => item.codigo === cod);
+      if (deDados && typeof deDados.horas === "number") return deDados.horas;
+      const padrao = CATALOGO_PADRAO.find(item => item.codigo === cod);
+      return padrao ? padrao.horas : null;
+    }
+
     function formatearFecha(iso) {
       if (!iso) return "";
       const m = iso.match(/^(\d{4})-(\d{2})-(\d{2})$/);
@@ -476,6 +638,93 @@
       return datosGlobal.entradas.filter(e => normalizarCategoria(e) === navState.tipo);
     }
 
+    function calcularEstadosPorFormador(formador) {
+      const chavePrefixo = `${formador}||`;
+      const estadosGuardados = datosGlobal.estado_ucs || {};
+      const resultado = {};
+      let encontrouGuardados = false;
+
+      Object.entries(estadosGuardados).forEach(([k, v]) => {
+        if (k.startsWith(chavePrefixo)) {
+          const uc = k.slice(chavePrefixo.length);
+          resultado[uc] = v;
+          encontrouGuardados = true;
+        }
+      });
+
+      if (encontrouGuardados) return resultado;
+
+      const maxPorUC = new Map();
+      datosGlobal.entradas
+        .filter(e => e.formador === formador && e.uc && !ehMaterialGeral(e.uc))
+        .forEach(e => {
+          if (!maxPorUC.has(e.uc)) maxPorUC.set(e.uc, "");
+          if (e.sessao !== "Material de Apoio" && e.fecha) {
+            if (e.fecha > maxPorUC.get(e.uc)) {
+              maxPorUC.set(e.uc, e.fecha);
+            }
+          }
+        });
+
+      let ucMaisRecente = null;
+      let maiorData = "";
+      maxPorUC.forEach((dataMax, uc) => {
+        if (ucMaisRecente === null || dataMax > maiorData || (dataMax === maiorData && uc.localeCompare(ucMaisRecente) > 0)) {
+          ucMaisRecente = uc;
+          maiorData = dataMax;
+        }
+      });
+
+      maxPorUC.forEach((_, uc) => {
+        resultado[uc] = uc === ucMaisRecente ? "em_processo" : "concluida";
+      });
+
+      return resultado;
+    }
+
+    function getCatalogoCompleto() {
+      const baseCatalogo = (Array.isArray(datosGlobal.catalogo_ucs) && datosGlobal.catalogo_ucs.length)
+        ? datosGlobal.catalogo_ucs
+        : CATALOGO_PADRAO;
+
+      const estadosPorFormador = new Map();
+      datosGlobal.formadores.forEach(f => {
+        estadosPorFormador.set(f, calcularEstadosPorFormador(f));
+      });
+
+      const mapaRepo = new Map();
+      datosGlobal.entradas.forEach(e => {
+        if (!e.uc || ehMaterialGeral(e.uc)) return;
+        const cod = extrairCodigoUC(e.uc);
+        if (!cod) return;
+        const estForm = estadosPorFormador.get(e.formador) || {};
+        const estado = estForm[e.uc] || e.estado_uc || "concluida";
+        if (!mapaRepo.has(cod) || estado === "em_processo") {
+          mapaRepo.set(cod, {
+            uc: e.uc,
+            formador: e.formador,
+            estado
+          });
+        }
+      });
+
+      return baseCatalogo.map(item => {
+        const cod = item.codigo;
+        const repo = mapaRepo.get(cod);
+        const estado = repo ? repo.estado : (item.estado || "por_iniciar");
+        const descFormatada = normalizarDescricaoUC(cod, item.descricao);
+        const ucCompleta = repo ? repo.uc : `${cod} - ${descFormatada}`;
+        return {
+          codigo: cod,
+          descricao: descFormatada,
+          horas: typeof item.horas === "number" ? item.horas : obterHorasCatalogo(cod),
+          estado,
+          uc: ucCompleta,
+          formador: repo ? repo.formador : (item.formador || null)
+        };
+      });
+    }
+
     function seleccionarCategoria(tipoId) {
       if (navState.tipo === tipoId) {
         navState = { formador: null, uc: null, sesion: null, tipo: null };
@@ -491,7 +740,7 @@
       const ucsSet = new Set(
         datosGlobal.entradas
           .map(e => e.uc)
-          .filter(uc => uc && !uc.toLowerCase().startsWith("material"))
+          .filter(uc => uc && !ehMaterialGeral(uc))
       );
       const sesionesSet = new Set(
         datosGlobal.entradas
@@ -603,7 +852,7 @@
           mapa.set(e.formador, { nombre: e.formador, ucs: new Set(), evidencias: 0 });
         }
         const item = mapa.get(e.formador);
-        if (e.uc && !e.uc.toLowerCase().startsWith("material")) {
+        if (e.uc && !ehMaterialGeral(e.uc)) {
           item.ucs.add(e.uc.split(" - ")[0]);
         }
         item.evidencias++;
@@ -613,14 +862,19 @@
 
     function getUCsDeFormador(formador) {
       const base = getEntradasFiltradas();
+      const estadosFormador = calcularEstadosPorFormador(formador);
       const mapa = new Map();
       base.filter(e => e.formador === formador).forEach(e => {
         if (!e.uc) return;
         const key = e.uc;
         if (!mapa.has(key)) {
+          const ehMat = ehMaterialGeral(e.uc);
           mapa.set(key, {
             uc: e.uc,
             uc_curta: e.uc.split(" - ")[0],
+            horas: ehMat ? null : obterHorasCatalogo(e.uc),
+            ehMaterial: ehMat,
+            estado: ehMat ? null : (estadosFormador[e.uc] || e.estado_uc || "concluida"),
             sesiones: new Set(),
             evidencias: 0
           });
@@ -632,6 +886,12 @@
       return Array.from(mapa.values()).sort((a, b) => a.uc_curta.localeCompare(b.uc_curta));
     }
 
+    function getUCsPendentesCatalogo() {
+      return getCatalogoCompleto()
+        .filter(item => item.estado === "por_iniciar")
+        .sort((a, b) => a.codigo.localeCompare(b.codigo));
+    }
+
     function getSesionesDeUC(formador, ucKey) {
       const base = getEntradasFiltradas();
       const sesiones = new Map();
@@ -639,10 +899,11 @@
         .filter(e => e.formador === formador && e.uc === ucKey)
         .forEach(e => {
           const key = e.sessao || "sem-sessao";
+          const esMaterial = key === "Material de Apoio";
           if (!sesiones.has(key)) {
             sesiones.set(key, {
               sesion: e.sessao || "",
-              fecha_sesion: e.fecha || "",
+              fecha_sesion: esMaterial ? "" : (e.fecha || ""),
               uc: e.uc,
               uc_curta: e.uc.split(" - ")[0],
               formador: e.formador,
@@ -668,6 +929,48 @@
         if (db) return 1;
         return 0;
       });
+    }
+
+    function renderBarraEstadoUC(u) {
+      if (u.ehMaterial || !u.estado) return "";
+
+      if (u.estado === "em_processo") {
+        return `
+          <div class="uc-progresso-wrap">
+            <div class="uc-progresso-topo">
+              <span class="uc-estado-processo">Em processo</span>
+            </div>
+            <div class="uc-progresso-pista" role="progressbar" aria-label="UC em processo">
+              <div class="uc-progresso-barra-processo">Em processo</div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (u.estado === "por_iniciar") {
+        return `
+          <div class="uc-progresso-wrap">
+            <div class="uc-progresso-topo">
+              <span class="uc-estado-pendente">Por iniciar</span>
+            </div>
+            <div class="uc-progresso-pista" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="UC por iniciar">
+              <div class="uc-progresso-barra-vazia"></div>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="uc-progresso-wrap">
+          <div class="uc-progresso-topo">
+            <span class="uc-estado-concluida">Concluída</span>
+            <span class="uc-estado-concluida">100%</span>
+          </div>
+          <div class="uc-progresso-pista" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-label="UC concluída a 100%">
+            <div class="uc-progresso-barra-100"></div>
+          </div>
+        </div>
+      `;
     }
 
     function renderDiario() {
@@ -707,25 +1010,58 @@
 
       if (!navState.uc) {
         const ucs = getUCsDeFormador(navState.formador);
-        countEl.textContent = `${ucs.length} ${ucs.length === 1 ? "UC" : "UCs"}`;
-        if (!ucs.length) {
+        const pendentes = navState.tipo ? [] : getUCsPendentesCatalogo();
+        countEl.textContent = `${ucs.length} ${ucs.length === 1 ? "UC" : "UCs"} · ${pendentes.length} pendentes`;
+
+        if (!ucs.length && !pendentes.length) {
           cont.innerHTML = `<div class="empty-state">Este formador não tem registos correspondentes a este filtro.</div>`;
           return;
         }
-        cont.innerHTML = `<div class="uc-grid">${
-          ucs.map(u => `
-            <div class="uc-card" data-uc="${escapeHtml(u.uc)}">
-              <div class="uc-card-top">
-                <span class="uc-nombre">${escapeHtml(u.uc)}</span>
-                <span class="uc-curta">${escapeHtml(u.uc_curta)}</span>
+
+        const ucsHtml = ucs.length ? `<div class="uc-grid">${
+          ucs.map(u => {
+            const horasHtml = typeof u.horas === "number" ? `<span class="uc-horas">${u.horas} h</span>` : "";
+            return `
+              <div class="uc-card" data-uc="${escapeHtml(u.uc)}">
+                <div class="uc-card-top">
+                  <span class="uc-nombre">${escapeHtml(u.uc)}</span>
+                  <span class="uc-curta">${escapeHtml(u.uc_curta)}</span>
+                </div>
+                ${renderBarraEstadoUC(u)}
+                <div class="uc-meta">
+                  <span>${u.sesiones.size} ${u.sesiones.size === 1 ? "sessão" : "sessões"} · ${u.evidencias} ${u.evidencias === 1 ? "evidência" : "evidências"}</span>
+                  ${horasHtml}
+                </div>
               </div>
-              <div class="uc-meta">
-                <span>${u.sesiones.size} ${u.sesiones.size === 1 ? "sessão" : "sessões"} · ${u.evidencias} ${u.evidencias === 1 ? "evidência" : "evidências"}</span>
-              </div>
-            </div>
-          `).join("")
-        }</div>`;
-        cont.querySelectorAll(".uc-card").forEach(card => {
+            `;
+          }).join("")
+        }</div>` : `<div class="empty-state">Este formador não tem registos correspondentes a este filtro.</div>`;
+
+        const pendentesHtml = pendentes.length ? `
+          <h3 class="uc-subtitulo">UCs Pendentes do Plano (${pendentes.length})</h3>
+          <div class="uc-grid">${
+            pendentes.map(p => {
+              const horasHtml = typeof p.horas === "number" ? `<span class="uc-horas">${p.horas} h</span>` : "";
+              const tituloUC = `${p.codigo} - ${p.descricao}`;
+              return `
+                <div class="uc-card uc-pendente">
+                  <div class="uc-card-top">
+                    <span class="uc-nombre">${escapeHtml(tituloUC)}</span>
+                    <span class="uc-curta">${escapeHtml(p.codigo)}</span>
+                  </div>
+                  ${renderBarraEstadoUC({ estado: "por_iniciar", ehMaterial: false })}
+                  <div class="uc-meta">
+                    <span>Sem evidências</span>
+                    ${horasHtml}
+                  </div>
+                </div>
+              `;
+            }).join("")
+          }</div>
+        ` : "";
+
+        cont.innerHTML = `${ucsHtml}${pendentesHtml}`;
+        cont.querySelectorAll(".uc-card[data-uc]").forEach(card => {
           card.addEventListener("click", () => {
             navState = { ...navState, uc: card.dataset.uc, sesion: null };
             renderDiario();
@@ -832,6 +1168,8 @@
           ucs: Array.isArray(data.ucs) ? data.ucs : [],
           formadores: Array.isArray(data.formadores) ? data.formadores : [],
           entradas: Array.isArray(data.entradas) ? data.entradas : [],
+          estado_ucs: data.estado_ucs && typeof data.estado_ucs === "object" ? data.estado_ucs : {},
+          catalogo_ucs: Array.isArray(data.catalogo_ucs) ? data.catalogo_ucs : [],
           resumos_diarios: data.resumos_diarios && typeof data.resumos_diarios === "object" ? data.resumos_diarios : {}
         };
       } catch (err) {
