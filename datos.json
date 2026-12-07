@@ -2959,7 +2959,7 @@
       "sessao": "Sessão 07-12-2026",
       "fecha": "2026-12-07",
       "firma_evidencias": "2e81c479088d3f78",
-      "resumo": "Sem resumo disponível."
+      "resumo": "Na sessão foram estudados e implementados circuitos baseados no transistor Darlington para amplificar correntes e acionar cargas de maior potência, nomeadamente dois LEDs e um relé de contacto normalmente fechado. As imagens revelam o esquema de ligação do Darlington, a montagem física do circuito com o relé NC e a disposição dos componentes, enquanto os vídeos demonstram o processo de montagem, a verificação do funcionamento dos LEDs e a comutação do relé ao aplicar a tensão de controlo. Foi reforçada a compreensão dos princípios de saturação e ganho de corrente do Darlington, bem como a correta escolha de resistores de polarização e a integração segura de dispositivos eletromecânicos em circuitos de potência. O trabalho permitiu consolidar competências práticas de soldadura, leitura de diagramas e testes de funcionalidade em sistemas de controlo de carga."
     },
     "Miguel Barbosa||UC03918 - Implementar circuitos de eletrónica de potência||Sessão 10-11-2026": {
       "formador": "Miguel Barbosa",
