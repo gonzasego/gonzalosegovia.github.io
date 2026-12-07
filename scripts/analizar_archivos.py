@@ -177,7 +177,6 @@ def inferir_contexto(caminho: Path) -> dict | None:
                     a, mo, d = m_iso.groups()
                     data = f"{a}-{mo}-{d}"
 
-    # Qualquer pasta que não comece por UC... é tratada como Material de Apoio do formador
     if not uc:
         uc = f"Material {formador.split()[0]}" if formador else "Material de Apoio"
         sessao = "Material de Apoio"
@@ -229,13 +228,6 @@ def calcular_estado_ucs(
     orden_previo: dict[str, list[str]] | None = None,
     estados_previos: dict[str, str] | None = None,
 ) -> tuple[dict[str, str], dict[str, list[str]]]:
-    """
-    Mantém o histórico de aparição das UCs por formador:
-    - Se subires evidências novas numa sessão antiga de uma UC já conhecida,
-      não altera a UC que está 'em_processo' nem reabre UCs anteriores.
-    - Quando surge uma UC nova para um formador, ela passa a ser a mais recente ('em_processo')
-      e as UCs anteriores desse formador ficam 'concluida'.
-    """
     orden_actual: dict[str, list[str]] = {}
     if isinstance(orden_previo, dict):
         for formador, lista in orden_previo.items():
@@ -284,10 +276,6 @@ def calcular_estado_ucs(
     return estados, orden_actual
 
 def construir_catalogo_ucs(entradas: list[dict], estado_ucs: dict[str, str]) -> list[dict]:
-    """
-    Cruza o catálogo oficial de UFCDs com as entradas registadas no repositório.
-    Ignora pastas de material geral para que não contem como UC.
-    """
     por_codigo: dict[str, dict] = {}
     for e in entradas:
         uc = e.get("uc")
@@ -494,15 +482,28 @@ def _gerar_com_gemini(prompt: str, partes_imagem: list[types.Part]) -> str:
     client = genai.Client(api_key=api_key)
     conteudos = [prompt, *partes_imagem] if partes_imagem else prompt
 
-    resp = client.models.generate_content(
-        model="gemini-2.5-flash-lite",
-        contents=conteudos,
-        config=types.GenerateContentConfig(
-            system_instruction=SYSTEM_PROMPT,
-            max_output_tokens=340,
-        ),
-    )
-    return limpar_texto(resp.text or "")
+    ultimo_erro = None
+    for tentativa in range(3):
+        try:
+            resp = client.models.generate_content(
+                model="gemini-3.5-flash-lite",
+                contents=conteudos,
+                config=types.GenerateContentConfig(
+                    system_instruction=SYSTEM_PROMPT,
+                    max_output_tokens=340,
+                ),
+            )
+            texto_limpo = limpar_texto(resp.text or "")
+            if resumen_es_valido(texto_limpo):
+                return texto_limpo
+            raise ValueError("Resposta do Gemini vazia ou demasiado curta.")
+        except Exception as e:
+            ultimo_erro = e
+            espera = 4 * (tentativa + 1)
+            print(f"   ⚠️ Gemini tentativa {tentativa + 1} falhou ({e}). A aguardar {espera}s...")
+            time.sleep(espera)
+
+    raise RuntimeError(f"Gemini esgotou tentativas: {ultimo_erro}")
 
 def _gerar_com_groq(prompt: str) -> str:
     try:
@@ -758,3 +759,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+```[cite: 2]
+
+Cuando lo pruebes en GitHub Actions, revisa los logs del paso **Executar análise** para confirmar si `gemini-3.5-flash-lite` responde a la primera o si necesitas ajustar también el modelo de respaldo en Groq[cite: 1, 2].
