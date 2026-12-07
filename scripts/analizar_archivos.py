@@ -2,9 +2,8 @@
 Script de análise multimodal e auditoria de evidências do curso Técnico de Instalações Elétricas (IEFP Braga).
 Escaneia recursivamente Formacao_IEFP/ (todas as pastas e subpastas), calcula hashes SHA-256,
 inspeciona imagens e extrai texto de documentos quando possível, gera/limpa resumos em PT-PT
-com Gemini e fallback Groq, cruza o catálogo oficial de UFCDs,
-calcula o estado das UCs por formador (preservando subidas retroativas em sessões antigas)
-e audita datos.json.
+com Gemini (3.x Flash-Lite) e fallback Groq (gpt-oss-120b), cruza o catálogo oficial de UFCDs,
+calcula o estado das UCs por formador e audita datos.json.
 """
 
 import io
@@ -24,6 +23,17 @@ from google.genai import types
 
 RAIZ = Path("Formacao_IEFP")
 FICHEIRO_SAIDA = Path("datos.json")
+
+# --- Modelos (verificados em dezembro de 2026) ----------------
+# Gemini 2.0 Flash-Lite foi APAGADO em 01/06/2026.
+# Ordem de preferência para o Gemini:
+MODELOS_GEMINI = [
+    "gemini-3.5-flash-lite",   # recomendado pela Google para novos projetos
+    "gemini-3.1-flash-lite",   # alternativa da mesma família
+    "gemini-2.5-flash-lite",   # legado (só funciona se a conta já o usou)
+]
+# Groq: llama-3.3-70b-versatile foi deprecado (shutdown 16/08/2026).
+MODELO_GROQ = "openai/gpt-oss-120b"
 
 CATALOGO_UFCD = [
     {"codigo": "UC00493", "descricao": "Executar trabalhos em altura em estruturas e plataformas", "horas": 25},
@@ -78,6 +88,12 @@ EXT_VALIDAS = EXT_IMAGEM | EXT_VIDEO | EXT_DOC
 
 MAX_IMAGENS_POR_SESSAO = 4
 MAX_BYTES_IMAGEM = 3_500_000
+
+# --- Limites de leitura de documentos (melhorados) -----------
+MAX_DOCS_POR_SESSAO = 8       # antes: 3
+MAX_CHARS_POR_DOC   = 1500    # antes: 700/800
+MAX_PAGINAS_PDF     = 8       # antes: 4
+MAX_SLIDES_PPTX     = 15      # antes: 8
 
 RESUMOS_INVALIDOS = {
     "",
@@ -228,6 +244,11 @@ def calcular_estado_ucs(
     orden_previo: dict[str, list[str]] | None = None,
     estados_previos: dict[str, str] | None = None,
 ) -> tuple[dict[str, str], dict[str, list[str]]]:
+    """
+    Mantém o histórico de aparição das UCs por formador:
+    - Subir evidências novas numa sessão antiga NÃO reabre UCs anteriores.
+    - Quando surge uma UC nova, ela passa a 'em_processo' e as anteriores ficam 'concluida'.
+    """
     orden_actual: dict[str, list[str]] = {}
     if isinstance(orden_previo, dict):
         for formador, lista in orden_previo.items():
@@ -276,6 +297,10 @@ def calcular_estado_ucs(
     return estados, orden_actual
 
 def construir_catalogo_ucs(entradas: list[dict], estado_ucs: dict[str, str]) -> list[dict]:
+    """
+    Cruza o catálogo oficial de UFCDs com as entradas registadas no repositório.
+    Ignora pastas de material geral para que não contem como UC.
+    """
     por_codigo: dict[str, dict] = {}
     for e in entradas:
         uc = e.get("uc")
@@ -377,17 +402,20 @@ def preparar_imagem_parte(ruta_str: str) -> types.Part | None:
     except Exception:
         return None
 
-def extrair_texto_documento(ruta_str: str, max_chars: int = 800) -> str:
+def extrair_texto_documento(ruta_str: str, max_chars: int = MAX_CHARS_POR_DOC) -> str:
+    """Extrai texto de PDF, DOCX, PPTX, XLSX, TXT/CSV. Devolve '' se não for possível."""
     ruta = Path(ruta_str)
     if not ruta.exists() or not ruta.is_file():
         return ""
     ext = ruta.suffix.lower()
 
     try:
+        # --- Texto simples ---
         if ext in {".txt", ".csv"}:
             txt = ruta.read_text(encoding="utf-8", errors="ignore")
             return re.sub(r"\s+", " ", txt).strip()[:max_chars]
 
+        # --- Word ---
         if ext == ".docx":
             try:
                 import docx
@@ -397,12 +425,14 @@ def extrair_texto_documento(ruta_str: str, max_chars: int = 800) -> str:
             except Exception:
                 return ""
 
+        # --- PowerPoint ---
         if ext == ".pptx":
             try:
                 from pptx import Presentation
                 prs = Presentation(str(ruta))
                 textos = []
-                for slide in prs.slides[:8]:
+                # list() evita TypeError em algumas versões de python-pptx
+                for slide in list(prs.slides)[:MAX_SLIDES_PPTX]:
                     for shape in slide.shapes:
                         if getattr(shape, "has_text_frame", False) and shape.text_frame.text.strip():
                             textos.append(shape.text_frame.text.strip())
@@ -410,12 +440,29 @@ def extrair_texto_documento(ruta_str: str, max_chars: int = 800) -> str:
             except Exception:
                 return ""
 
+        # --- Excel (novo) ---
+        if ext in {".xlsx", ".xls"}:
+            try:
+                import openpyxl
+                wb = openpyxl.load_workbook(str(ruta), read_only=True, data_only=True)
+                partes = []
+                for ws in wb.worksheets[:3]:
+                    for row in ws.iter_rows(max_row=20, values_only=True):
+                        linha = " | ".join(str(c) for c in row if c is not None)
+                        if linha.strip():
+                            partes.append(linha)
+                wb.close()
+                return re.sub(r"\s+", " ", " ".join(partes)).strip()[:max_chars]
+            except Exception:
+                return ""
+
+        # --- PDF ---
         if ext == ".pdf":
             try:
                 from pypdf import PdfReader
                 reader = PdfReader(str(ruta))
                 textos = []
-                for pagina in reader.pages[:4]:
+                for pagina in reader.pages[:MAX_PAGINAS_PDF]:
                     extraido = pagina.extract_text() or ""
                     if extraido.strip():
                         textos.append(extraido.strip())
@@ -424,6 +471,7 @@ def extrair_texto_documento(ruta_str: str, max_chars: int = 800) -> str:
                 return re.sub(r"\s+", " ", " ".join(textos)).strip()[:max_chars]
             except Exception:
                 return ""
+
     except Exception:
         return ""
 
@@ -474,50 +522,51 @@ def resumen_es_valido(texto: str) -> bool:
 # GERAÇÃO DE RESUMOS (GEMINI + GROQ FALLBACK)
 # ============================================================
 
-def _gerar_com_gemini(prompt: str, partes_imagem: list[types.Part]) -> str:
+def _gerar_com_gemini(prompt: str, partes_imagem: list[types.Part]) -> tuple[str, str]:
+    """
+    Tenta gerar com Gemini, pela ordem de MODELOS_GEMINI.
+    Devolve (resumo, erro). Se resumo != '', erro é ''.
+    """
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
-        raise ValueError("GEMINI_API_KEY não definida.")
+        return "", "GEMINI_API_KEY não definida."
 
     client = genai.Client(api_key=api_key)
     conteudos = [prompt, *partes_imagem] if partes_imagem else prompt
 
-    ultimo_erro = None
-    for tentativa in range(3):
+    erros = []
+    for modelo in MODELOS_GEMINI:
         try:
             resp = client.models.generate_content(
-                model="gemini-3.5-flash-lite",
+                model=modelo,
                 contents=conteudos,
                 config=types.GenerateContentConfig(
                     system_instruction=SYSTEM_PROMPT,
                     max_output_tokens=340,
                 ),
             )
-            texto_limpo = limpar_texto(resp.text or "")
-            if resumen_es_valido(texto_limpo):
-                return texto_limpo
-            raise ValueError("Resposta do Gemini vazia ou demasiado curta.")
+            res = limpar_texto(resp.text or "")
+            if resumen_es_valido(res):
+                return res, ""
+            erros.append(f"{modelo}: resposta inválida ({len(res)} chars)")
         except Exception as e:
-            ultimo_erro = e
-            espera = 4 * (tentativa + 1)
-            print(f"   ⚠️ Gemini tentativa {tentativa + 1} falhou ({e}). A aguardar {espera}s...")
-            time.sleep(espera)
+            erros.append(f"{modelo}: {type(e).__name__}: {e}")
 
-    raise RuntimeError(f"Gemini esgotou tentativas: {ultimo_erro}")
+    return "", " | ".join(erros) or "gemini sem resposta"
 
-def _gerar_com_groq(prompt: str) -> str:
+def _gerar_com_groq(prompt: str) -> tuple[str, str]:
+    """Devolve (resumo, erro)."""
     try:
         from groq import Groq
     except ImportError:
-        print("   ⚠️ A biblioteca 'groq' não está instalada. Ignorando Groq.")
-        return ""
+        return "", "biblioteca 'groq' não instalada"
 
     api_key = os.environ.get("GROQ_API_KEY")
     if not api_key:
-        print("   ⚠️ GROQ_API_KEY não definida.")
-        return ""
+        return "", "GROQ_API_KEY não definida"
 
     client = Groq(api_key=api_key)
+    ultimo_erro = ""
     for tentativa in range(3):
         try:
             resp = client.chat.completions.create(
@@ -525,20 +574,30 @@ def _gerar_com_groq(prompt: str) -> str:
                     {"role": "system", "content": SYSTEM_PROMPT},
                     {"role": "user", "content": prompt},
                 ],
-                model="llama-3.3-70b-versatile",
+                model=MODELO_GROQ,
                 temperature=0.3,
                 max_tokens=340,
             )
-            return limpar_texto(resp.choices[0].message.content or "")
+            res = limpar_texto(resp.choices[0].message.content or "")
+            if resumen_es_valido(res):
+                return res, ""
+            ultimo_erro = f"groq devolveu texto inválido ({len(res)} chars)"
         except Exception as e:
+            ultimo_erro = f"groq: {type(e).__name__}: {e}"
             espera = 4 * (tentativa + 1)
             print(f"   ⚠️ Groq tentativa {tentativa + 1} falhou ({e}). A aguardar {espera}s...")
             time.sleep(espera)
-    return ""
 
-def gerar_resumo(formador: str, uc: str, sessao: str, arquivos: list[str]) -> str:
+    return "", ultimo_erro or "groq sem resposta"
+
+def gerar_resumo(formador: str, uc: str, sessao: str, arquivos: list[str]) -> tuple[str, str]:
+    """
+    Gera o resumo de uma sessão.
+    Devolve (resumo, erro). Se resumo != '', erro é ''.
+    """
     nomes = ", ".join(Path(a).name for a in arquivos[:12])
 
+    # --- Imagens (máx. MAX_IMAGENS_POR_SESSAO) ---
     rutas_imagens = [a for a in arquivos if Path(a).suffix.lower() in EXT_IMAGEM]
     partes_imagem: list[types.Part] = []
     if rutas_imagens:
@@ -549,10 +608,11 @@ def gerar_resumo(formador: str, uc: str, sessao: str, arquivos: list[str]) -> st
             if parte:
                 partes_imagem.append(parte)
 
+    # --- Documentos (máx. MAX_DOCS_POR_SESSAO) ---
     extractos_docs: list[str] = []
     rutas_docs = [a for a in arquivos if Path(a).suffix.lower() in EXT_DOC]
-    for r_doc in rutas_docs[:3]:
-        txt_doc = extrair_texto_documento(r_doc, max_chars=700)
+    for r_doc in rutas_docs[:MAX_DOCS_POR_SESSAO]:
+        txt_doc = extrair_texto_documento(r_doc, max_chars=MAX_CHARS_POR_DOC)
         if txt_doc:
             extractos_docs.append(f"[{Path(r_doc).name}]: {txt_doc}")
 
@@ -567,19 +627,21 @@ def gerar_resumo(formador: str, uc: str, sessao: str, arquivos: list[str]) -> st
         f"escreve o resumo técnico da sessão."
     )
 
-    try:
-        print(f"   -> Tentando com Gemini [{len(partes_imagem)} imagens, {len(extractos_docs)} docs lidos]...")
-        res = _gerar_com_gemini(prompt, partes_imagem)
-        if resumen_es_valido(res):
-            return res
-    except Exception as e:
-        print(f"   ⚠️ Gemini falhou ({e}). A tentar com Groq...")
+    # --- Tentar Gemini ---
+    print(f"   -> Tentando com Gemini [{len(partes_imagem)} imagens, {len(extractos_docs)} docs lidos]...")
+    res_gemini, erro_gemini = _gerar_com_gemini(prompt, partes_imagem)
+    if resumen_es_valido(res_gemini):
+        return res_gemini, ""
 
-    res_groq = _gerar_com_groq(prompt)
+    print(f"   ⚠️ Gemini falhou ({erro_gemini}). A tentar com Groq...")
+
+    # --- Fallback Groq ---
+    res_groq, erro_groq = _gerar_com_groq(prompt)
     if resumen_es_valido(res_groq):
-        return res_groq
+        return res_groq, ""
 
-    return ""
+    erro_final = f"Gemini: {erro_gemini} || Groq: {erro_groq}"
+    return "", erro_final
 
 # ============================================================
 # AGREGAÇÃO E AUDITORIA
@@ -692,10 +754,10 @@ def main():
         if precisa_resumo(grupo, existente):
             print(f"🤖 A gerar/atualizar resumo: {chave}")
             try:
-                resumo = gerar_resumo(grupo["formador"], grupo["uc"], grupo["sessao"], grupo["arquivos"])
+                resumo, erro = gerar_resumo(grupo["formador"], grupo["uc"], grupo["sessao"], grupo["arquivos"])
             except Exception as e:
+                resumo, erro = "", f"exception em gerar_resumo: {type(e).__name__}: {e}"
                 print(f"⚠️ Erro crítico ao gerar resumo: {e}")
-                resumo = ""
 
             if resumen_es_valido(resumo):
                 resumos_diarios[chave] = {
@@ -715,8 +777,10 @@ def main():
                     "fecha": data_sessao,
                     "firma_evidencias": grupo["firma_evidencias"],
                     "resumo": (existente or {}).get("resumo") or "Sem resumo disponível.",
+                    "last_error": erro or "desconhecido",
                 }
                 print(f"⚠️  Sem resumo válido para {chave} — será re-tentado na próxima execução.")
+                print(f"   [diagnóstico] {erro}")
         else:
             resumos_diarios[chave] = {
                 "formador": grupo["formador"],
@@ -759,6 +823,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-```[cite: 2]
-
-Cuando lo pruebes en GitHub Actions, revisa los logs del paso **Executar análise** para confirmar si `gemini-3.5-flash-lite` responde a la primera o si necesitas ajustar también el modelo de respaldo en Groq[cite: 1, 2].
