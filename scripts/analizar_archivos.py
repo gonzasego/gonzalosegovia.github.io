@@ -2,7 +2,9 @@
 Script de análise multimodal e auditoria de evidências do curso Técnico de Instalações Elétricas (IEFP Braga).
 Escaneia recursivamente Formacao_IEFP/ (todas as pastas e subpastas), calcula hashes SHA-256,
 inspeciona imagens e extrai texto de documentos quando possível, gera/limpa resumos em PT-PT
-com Gemini (gemini-3.5-flash-lite) e fallback Groq, e audita datos.json.
+com Gemini e fallback Groq, cruza o catálogo oficial de UFCDs,
+calcula o estado das UCs por formador (preservando subidas retroativas em sessões antigas)
+e audita datos.json.
 """
 
 import io
@@ -12,7 +14,6 @@ import time
 import json
 import hashlib
 from pathlib import Path
-from datetime import datetime
 
 from google import genai
 from google.genai import types
@@ -23,6 +24,46 @@ from google.genai import types
 
 RAIZ = Path("Formacao_IEFP")
 FICHEIRO_SAIDA = Path("datos.json")
+
+CATALOGO_UFCD = [
+    {"codigo": "UC00493", "descricao": "Executar trabalhos em altura em estruturas e plataformas", "horas": 25},
+    {"codigo": "UC00668", "descricao": "Executar a instalação de motores elétricos", "horas": 50},
+    {"codigo": "UC00673", "descricao": "Projetar e montar sistemas mecatrónicos", "horas": 50},
+    {"codigo": "UC00676", "descricao": "Implementar as normas de segurança e saúde no trabalho no setor da eletricidade e eletrónica", "horas": 25},
+    {"codigo": "UC01781", "descricao": "Dimensionar condutores, proteções e circuitos de instalações de energia elétrica", "horas": 25},
+    {"codigo": "UC01782", "descricao": "Executar circuitos de terra e de proteção contra descargas atmosféricas", "horas": 25},
+    {"codigo": "UC01784", "descricao": "Instalar componentes de sistemas de gestão técnica", "horas": 50},
+    {"codigo": "UC01788", "descricao": "Instalar equipamentos de contagem inteligente e interligar redes de energia", "horas": 25},
+    {"codigo": "UC01792", "descricao": "Efetuar a manutenção preventiva de instalações de utilização MT e BT", "horas": 50},
+    {"codigo": "UC01793", "descricao": "Elaborar documentação relativa a ligações à rede de distribuição em BT e MT", "horas": 25},
+    {"codigo": "UC01795", "descricao": "Verificar a qualidade da energia elétrica e implementar soluções perante perturbações na rede", "horas": 25},
+    {"codigo": "UC01799", "descricao": "Instalar sistema fotovoltaico para autoconsumo", "horas": 25},
+    {"codigo": "UC01800", "descricao": "Executar a montagem de sistemas básicos de AVAC", "horas": 50},
+    {"codigo": "UC01801", "descricao": "Projetar soluções de armazenamento de energia", "horas": 50},
+    {"codigo": "UC01988", "descricao": "Analisar o funcionamento de circuitos elétricos e eletrónicos", "horas": 25},
+    {"codigo": "UC01992", "descricao": "Implementar circuitos com componentes eletrónicos passivos", "horas": 25},
+    {"codigo": "UC01993", "descricao": "Executar análise de circuitos RLC", "horas": 50},
+    {"codigo": "UC01994", "descricao": "Instalar e programar automatismos e autómatos", "horas": 50},
+    {"codigo": "UC01995", "descricao": "Implementar circuitos com semicondutores", "horas": 25},
+    {"codigo": "UC01997", "descricao": "Efetuar soldadura simples em eletrónica", "horas": 50},
+    {"codigo": "UC02845", "descricao": "Implementar circuitos amplificadores com transístores", "horas": 25},
+    {"codigo": "UC03077", "descricao": "Executar desenho técnico de esquemas elétricos", "horas": 25},
+    {"codigo": "UC03088", "descricao": "Instalar sistemas de conversão de corrente elétrica", "horas": 50},
+    {"codigo": "UC03099", "descricao": "Instalar sistemas de domótica", "horas": 25},
+    {"codigo": "UC03895", "descricao": "Aplicar transformadores", "horas": 25},
+    {"codigo": "UC03918", "descricao": "Implementar circuitos de eletrónica de potência", "horas": 25},
+    {"codigo": "UC04672", "descricao": "Executar projetos e instalações de iluminação", "horas": 25},
+    {"codigo": "UC04673", "descricao": "Executar projetos e instalações elétricas residenciais", "horas": 50},
+    {"codigo": "UC04674", "descricao": "Executar instalações coletivas e de sinalização e emergência", "horas": 25},
+    {"codigo": "UC04675", "descricao": "Executar projetos e instalações elétricas industriais", "horas": 50},
+    {"codigo": "UC04676", "descricao": "Instalar infraestruturas de carregamento de VE", "horas": 25},
+    {"codigo": "UC04677", "descricao": "Propor sistemas de ventilação, aquecimento e refrigeração", "horas": 25},
+    {"codigo": "UC04678", "descricao": "Prestar esclarecimentos sobre as características de instalações de produção, transporte, distribuição", "horas": 25},
+    {"codigo": "UC04679", "descricao": "Efetuar a manutenção preventiva e o diagnóstico de postos de transformação de energia elétrica", "horas": 50},
+    {"codigo": "UC04680", "descricao": "Implementar normas, regulamentos e ensaios em ITED", "horas": 25},
+    {"codigo": "UC04681", "descricao": "Efetuar uma instalação em fibra ótica numa ITED", "horas": 25},
+    {"codigo": "UC04682", "descricao": "Efetuar uma ITED", "horas": 50},
+]
 
 EXT_IMAGEM = {".jpg", ".jpeg", ".png", ".gif", ".webp", ".bmp", ".heic"}
 EXT_VIDEO  = {".mp4", ".mov", ".webm", ".avi", ".mkv"}
@@ -36,7 +77,7 @@ EXT_DOC    = {
 EXT_VALIDAS = EXT_IMAGEM | EXT_VIDEO | EXT_DOC
 
 MAX_IMAGENS_POR_SESSAO = 4
-MAX_BYTES_IMAGEM = 3_500_000  # ~3.5 MB por imagem para manter rapidez e limites gratuitos
+MAX_BYTES_IMAGEM = 3_500_000
 
 RESUMOS_INVALIDOS = {
     "",
@@ -85,6 +126,27 @@ def classificar_tipo(sufixo: str) -> str:
         return "documento"
     return "outro"
 
+def eh_material_geral(uc: str | None) -> bool:
+    if not uc:
+        return True
+    return not bool(re.match(r"^UC\d+", uc.strip(), re.IGNORECASE))
+
+def eh_pasta_sessao(nome_pasta: str) -> bool:
+    n = nome_pasta.strip().lower()
+    if re.match(r"^uc\d+", n):
+        return False
+    if "sess" in n:
+        return True
+    if re.search(r"\b\d{2}-\d{2}-\d{4}\b", n) or re.search(r"\b\d{4}-\d{2}-\d{2}\b", n):
+        return True
+    return False
+
+def normalizar_codigo_uc(uc: str | None) -> str:
+    if not uc:
+        return ""
+    m = re.match(r"^(UC\d+)", uc.strip(), re.IGNORECASE)
+    return m.group(1).upper() if m else ""
+
 def inferir_contexto(caminho: Path) -> dict | None:
     try:
         partes = caminho.relative_to(RAIZ).parts
@@ -94,33 +156,34 @@ def inferir_contexto(caminho: Path) -> dict | None:
     if len(partes) < 2:
         return None
 
-    formador = partes[0]
+    formador = partes[0].strip()
     uc = None
     sessao = "Material de Apoio"
     data = None
 
     for parte in partes[1:-1]:
-        if not uc and re.match(r"^UC\d+", parte, re.IGNORECASE):
-            uc = parte
-        if "sess" in parte.lower():
-            sessao = parte
-            m = re.search(r"(\d{2})-(\d{2})-(\d{4})", parte)
+        parte_limpa = parte.strip()
+        if not uc and re.match(r"^UC\d+", parte_limpa, re.IGNORECASE):
+            uc = parte_limpa
+        if eh_pasta_sessao(parte_limpa):
+            sessao = parte_limpa
+            m = re.search(r"(\d{2})-(\d{2})-(\d{4})", parte_limpa)
             if m:
                 d, mo, a = m.groups()
                 data = f"{a}-{mo}-{d}"
+            else:
+                m_iso = re.search(r"(\d{4})-(\d{2})-(\d{2})", parte_limpa)
+                if m_iso:
+                    a, mo, d = m_iso.groups()
+                    data = f"{a}-{mo}-{d}"
 
+    # Qualquer pasta que não comece por UC... é tratada como Material de Apoio do formador
     if not uc:
-        if len(partes) >= 3:
-            uc = partes[1]
-        else:
-            uc = f"Material {formador.split()[0]}"
+        uc = f"Material {formador.split()[0]}" if formador else "Material de Apoio"
+        sessao = "Material de Apoio"
 
     if sessao == "Material de Apoio":
-        try:
-            ts = caminho.stat().st_mtime
-            data = datetime.fromtimestamp(ts).strftime("%Y-%m-%d")
-        except Exception:
-            data = None
+        data = None
 
     return {"formador": formador, "uc": uc, "sessao": sessao, "fecha": data}
 
@@ -160,6 +223,127 @@ def varrer_repositorio() -> list[dict]:
         })
 
     return entradas
+
+def calcular_estado_ucs(
+    entradas: list[dict],
+    orden_previo: dict[str, list[str]] | None = None,
+    estados_previos: dict[str, str] | None = None,
+) -> tuple[dict[str, str], dict[str, list[str]]]:
+    """
+    Mantém o histórico de aparição das UCs por formador:
+    - Se subires evidências novas numa sessão antiga de uma UC já conhecida,
+      não altera a UC que está 'em_processo' nem reabre UCs anteriores.
+    - Quando surge uma UC nova para um formador, ela passa a ser a mais recente ('em_processo')
+      e as UCs anteriores desse formador ficam 'concluida'.
+    """
+    orden_actual: dict[str, list[str]] = {}
+    if isinstance(orden_previo, dict):
+        for formador, lista in orden_previo.items():
+            if isinstance(lista, list):
+                orden_actual[formador] = [
+                    u for u in lista if isinstance(u, str) and not eh_material_geral(u)
+                ]
+
+    ucs_presentes_por_formador: dict[str, list[str]] = {}
+    for e in entradas:
+        formador = e.get("formador")
+        uc = e.get("uc")
+        if not formador or not uc or eh_material_geral(uc):
+            continue
+        ucs_presentes_por_formador.setdefault(formador, [])
+        if uc not in ucs_presentes_por_formador[formador]:
+            ucs_presentes_por_formador[formador].append(uc)
+
+    for formador, ucs_en_repo in ucs_presentes_por_formador.items():
+        orden_actual.setdefault(formador, [])
+        if not orden_actual[formador] and isinstance(estados_previos, dict):
+            concluidas_ant = []
+            en_proceso_ant = []
+            for u in ucs_en_repo:
+                est = estados_previos.get(f"{formador}||{u}")
+                if est == "em_processo":
+                    en_proceso_ant.append(u)
+                else:
+                    concluidas_ant.append(u)
+            orden_actual[formador] = concluidas_ant + en_proceso_ant
+        else:
+            for u in ucs_en_repo:
+                if u not in orden_actual[formador]:
+                    orden_actual[formador].append(u)
+
+    estados: dict[str, str] = {}
+    for formador, ucs_en_repo in ucs_presentes_por_formador.items():
+        orden_f = [u for u in orden_actual.get(formador, []) if u in ucs_en_repo]
+        if not orden_f:
+            continue
+        uc_activa = orden_f[-1]
+        for uc in ucs_en_repo:
+            chave = f"{formador}||{uc}"
+            estados[chave] = "em_processo" if uc == uc_activa else "concluida"
+
+    return estados, orden_actual
+
+def construir_catalogo_ucs(entradas: list[dict], estado_ucs: dict[str, str]) -> list[dict]:
+    """
+    Cruza o catálogo oficial de UFCDs com as entradas registadas no repositório.
+    Ignora pastas de material geral para que não contem como UC.
+    """
+    por_codigo: dict[str, dict] = {}
+    for e in entradas:
+        uc = e.get("uc")
+        if not uc or eh_material_geral(uc):
+            continue
+        cod = normalizar_codigo_uc(uc)
+        if not cod:
+            continue
+        chave_estado = f"{e.get('formador', '')}||{uc}"
+        estado_e = estado_ucs.get(chave_estado, "concluida")
+
+        if cod not in por_codigo:
+            por_codigo[cod] = {
+                "uc_repo": uc,
+                "formador": e.get("formador", ""),
+                "estado": estado_e,
+            }
+        else:
+            if estado_e == "em_processo":
+                por_codigo[cod]["estado"] = "em_processo"
+                por_codigo[cod]["uc_repo"] = uc
+                por_codigo[cod]["formador"] = e.get("formador", "")
+
+    catalogo_enriquecido = []
+    codigos_vistos = set()
+
+    for item in CATALOGO_UFCD:
+        cod = item["codigo"]
+        codigos_vistos.add(cod)
+        info_repo = por_codigo.get(cod)
+        estado_final = info_repo["estado"] if info_repo else "por_iniciar"
+        catalogo_enriquecido.append({
+            "codigo": cod,
+            "descricao": item["descricao"],
+            "horas": item["horas"],
+            "estado": estado_final,
+            "uc_repo": info_repo["uc_repo"] if info_repo else None,
+            "formador": info_repo["formador"] if info_repo else None,
+        })
+
+    for cod, info_repo in sorted(por_codigo.items()):
+        if cod not in codigos_vistos:
+            uc_str = info_repo["uc_repo"] or cod
+            desc = uc_str.split(" - ", 1)[1].strip() if " - " in uc_str else uc_str
+            if desc:
+                desc = desc[0].upper() + desc[1:]
+            catalogo_enriquecido.append({
+                "codigo": cod,
+                "descricao": desc,
+                "horas": None,
+                "estado": info_repo["estado"],
+                "uc_repo": uc_str,
+                "formador": info_repo["formador"],
+            })
+
+    return catalogo_enriquecido
 
 # ============================================================
 # LEITURA DE CONTEÚDO (IMAGENS E DOCUMENTOS)
@@ -299,7 +483,7 @@ def resumen_es_valido(texto: str) -> bool:
     return len(limpo) >= 40
 
 # ============================================================
-# GERAÇÃO DE RESUMOS (GEMINI 3.5 FLASH LITE + GROQ FALLBACK)
+# GERAÇÃO DE RESUMOS (GEMINI + GROQ FALLBACK)
 # ============================================================
 
 def _gerar_com_gemini(prompt: str, partes_imagem: list[types.Part]) -> str:
@@ -311,7 +495,7 @@ def _gerar_com_gemini(prompt: str, partes_imagem: list[types.Part]) -> str:
     conteudos = [prompt, *partes_imagem] if partes_imagem else prompt
 
     resp = client.models.generate_content(
-        model="gemini-3.5-flash-lite",
+        model="gemini-2.5-flash-lite",
         contents=conteudos,
         config=types.GenerateContentConfig(
             system_instruction=SYSTEM_PROMPT,
@@ -354,7 +538,6 @@ def _gerar_com_groq(prompt: str) -> str:
 def gerar_resumo(formador: str, uc: str, sessao: str, arquivos: list[str]) -> str:
     nomes = ", ".join(Path(a).name for a in arquivos[:12])
 
-    # Seleciona até MAX_IMAGENS_POR_SESSAO distribuídas ao longo da sessão
     rutas_imagens = [a for a in arquivos if Path(a).suffix.lower() in EXT_IMAGEM]
     partes_imagem: list[types.Part] = []
     if rutas_imagens:
@@ -365,7 +548,6 @@ def gerar_resumo(formador: str, uc: str, sessao: str, arquivos: list[str]) -> st
             if parte:
                 partes_imagem.append(parte)
 
-    # Extrae texto de documentos (hasta 3 archivos para no exceder contexto)
     extractos_docs: list[str] = []
     rutas_docs = [a for a in arquivos if Path(a).suffix.lower() in EXT_DOC]
     for r_doc in rutas_docs[:3]:
@@ -385,7 +567,7 @@ def gerar_resumo(formador: str, uc: str, sessao: str, arquivos: list[str]) -> st
     )
 
     try:
-        print(f"   -> Tentando com Gemini (gemini-3.5-flash-lite) [{len(partes_imagem)} imagens, {len(extractos_docs)} docs lidos]...")
+        print(f"   -> Tentando com Gemini [{len(partes_imagem)} imagens, {len(extractos_docs)} docs lidos]...")
         res = _gerar_com_gemini(prompt, partes_imagem)
         if resumen_es_valido(res):
             return res
@@ -411,7 +593,7 @@ def agrupar_por_sessao(entradas: list[dict]) -> dict:
                 "formador": e["formador"],
                 "uc": e["uc"],
                 "sessao": e["sessao"],
-                "fecha": e["fecha"],
+                "fecha": None if e["sessao"] == "Material de Apoio" else e["fecha"],
                 "arquivos": [],
                 "hashes": [],
             }
@@ -468,20 +650,40 @@ def main():
     print(f"   → {len(entradas)} evidências encontradas.")
 
     resumos_existentes = {}
+    orden_previo = {}
+    estados_previos = {}
     if FICHEIRO_SAIDA.exists():
         try:
             with open(FICHEIRO_SAIDA, "r", encoding="utf-8") as f:
                 dados_antigos = json.load(f)
                 resumos_existentes = dados_antigos.get("resumos_diarios", {}) or {}
+                orden_previo = dados_antigos.get("orden_ucs_formador", {}) or {}
+                estados_previos = dados_antigos.get("estado_ucs", {}) or {}
         except Exception as e:
             print(f"⚠️  Não foi possível ler {FICHEIRO_SAIDA}: {e}")
 
+    estado_ucs, orden_ucs_formador = calcular_estado_ucs(
+        entradas,
+        orden_previo=orden_previo,
+        estados_previos=estados_previos,
+    )
+
+    for e in entradas:
+        if e.get("sessao") == "Material de Apoio":
+            e["fecha"] = None
+        chave_uc = f"{e['formador']}||{e['uc']}"
+        if chave_uc in estado_ucs:
+            e["estado_uc"] = estado_ucs[chave_uc]
+
+    catalogo_ucs = construir_catalogo_ucs(entradas, estado_ucs)
+
     grupos = agrupar_por_sessao(entradas)
-    print(f"   → {len(grupos)} sessões/grupos distintos.")
+    print(f"   → {len(grupos)} grupos distintos.")
 
     resumos_diarios = {}
     for chave, grupo in grupos.items():
         existente = resumos_existentes.get(chave)
+        data_sessao = None if grupo["sessao"] == "Material de Apoio" else grupo["fecha"]
 
         if existente and isinstance(existente.get("resumo"), str):
             existente["resumo"] = limpar_texto(existente["resumo"])
@@ -499,7 +701,7 @@ def main():
                     "formador": grupo["formador"],
                     "uc": grupo["uc"],
                     "sessao": grupo["sessao"],
-                    "fecha": grupo["fecha"],
+                    "fecha": data_sessao,
                     "firma_evidencias": grupo["firma_evidencias"],
                     "resumo": resumo,
                 }
@@ -509,7 +711,7 @@ def main():
                     "formador": grupo["formador"],
                     "uc": grupo["uc"],
                     "sessao": grupo["sessao"],
-                    "fecha": grupo["fecha"],
+                    "fecha": data_sessao,
                     "firma_evidencias": grupo["firma_evidencias"],
                     "resumo": (existente or {}).get("resumo") or "Sem resumo disponível.",
                 }
@@ -519,14 +721,14 @@ def main():
                 "formador": grupo["formador"],
                 "uc": grupo["uc"],
                 "sessao": grupo["sessao"],
-                "fecha": grupo["fecha"],
+                "fecha": data_sessao,
                 "firma_evidencias": grupo["firma_evidencias"],
                 "resumo": existente["resumo"],
             }
 
     ucs_unicas = sorted({
         e["uc"] for e in entradas
-        if e.get("uc") and not e["uc"].lower().startswith("material")
+        if e.get("uc") and not eh_material_geral(e["uc"])
     })
     formadores_unicos = sorted({e["formador"] for e in entradas if e.get("formador")})
 
@@ -534,6 +736,9 @@ def main():
         "entradas": entradas,
         "ucs": ucs_unicas,
         "formadores": formadores_unicos,
+        "estado_ucs": estado_ucs,
+        "orden_ucs_formador": orden_ucs_formador,
+        "catalogo_ucs": catalogo_ucs,
         "resumos_diarios": resumos_diarios,
     }
 
@@ -547,8 +752,9 @@ def main():
         json.dump(resultado, f, ensure_ascii=False, indent=2)
 
     print(f"✅ {FICHEIRO_SAIDA} atualizado: "
-          f"{len(entradas)} entradas, {len(ucs_unicas)} UCs, "
-          f"{len(formadores_unicos)} formadores, {len(resumos_diarios)} resumos.")
+          f"{len(entradas)} entradas, {len(ucs_unicas)} UCs ativas/registadas, "
+          f"{len(catalogo_ucs)} UCs no catálogo, {len(formadores_unicos)} formadores, "
+          f"{len(resumos_diarios)} resumos.")
 
 if __name__ == "__main__":
     main()

@@ -45,41 +45,25 @@
     }
     .container { max-width: 1180px; margin: 0 auto; }
 
-    header.perfil {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 20px;
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 24px; margin-bottom: 20px;
-      box-shadow: var(--shadow);
+    .ico {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
     }
-    .avatar {
-      position: relative; width: 80px; height: 80px; flex-shrink: 0;
-      border-radius: 50%; overflow: hidden;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 4px 20px rgba(79, 143, 247, 0.3);
+    .ico-lg {
+      width: 20px;
+      height: 20px;
     }
-    .avatar-fallback { font-size: 1.7rem; font-weight: 700; color: #fff; letter-spacing: 0.02em; }
-    .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
 
-    .perfil-info { flex: 1 1 300px; }
-    .perfil-info .badge {
-      display: inline-block; font-size: 0.72rem; font-weight: 600;
-      color: var(--accent); background: var(--accent-soft);
-      padding: 4px 10px; border-radius: 999px;
-      letter-spacing: 0.03em; text-transform: uppercase; margin-bottom: 8px;
-    }
-    .perfil-info h1 { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 2px; }
-    .perfil-info .cargo { color: var(--muted); font-size: 0.92rem; margin-bottom: 6px; }
-    .perfil-info .descricao { color: var(--muted); font-size: 0.88rem; max-width: 600px; }
-
-    .header-actions { display: flex; gap: 10px; flex-wrap: wrap; }
     button, .btn-link {
-      background: var(--surface-2); color: var(--text);
+      background: var(--surface); color: var(--text);
       border: 1px solid var(--border); border-radius: var(--radius-sm);
       padding: 9px 16px; font-size: 0.86rem; font-weight: 600;
       font-family: inherit; cursor: pointer; text-decoration: none;
-      display: inline-flex; align-items: center; gap: 6px;
-      transition: border-color 0.15s, transform 0.15s, color 0.15s;
+      display: inline-flex; align-items: center; gap: 7px;
+      transition: border-color 0.15s, transform 0.15s, color 0.15s, background 0.15s;
       white-space: nowrap;
     }
     button:hover, .btn-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
@@ -96,10 +80,13 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       gap: 12px;
     }
     .progresso-titulo {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
       font-size: 0.82rem;
       font-weight: 700;
       color: var(--muted);
@@ -107,9 +94,19 @@
       letter-spacing: 0.05em;
     }
     .progresso-atual {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 700;
       color: var(--text);
+      background: var(--surface-2);
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .progresso-detalhe {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-bottom: 11px;
+      font-weight: 600;
     }
     .progresso-linha {
       display: flex;
@@ -140,15 +137,21 @@
     }
 
     .stats {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 12px; margin-bottom: 28px;
     }
     .stat {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius-sm); padding: 16px 18px; box-shadow: var(--shadow);
+      display: flex; align-items: center; gap: 14px;
     }
-    .stat-valor { font-size: 1.7rem; font-weight: 700; letter-spacing: -0.02em; color: var(--accent); line-height: 1.2; }
-    .stat-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; margin-top: 4px; }
+    .stat-ico {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: var(--accent-soft); color: var(--accent);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .stat-valor { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text); line-height: 1.15; }
+    .stat-label { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; margin-top: 3px; }
 
     .filtro-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -158,7 +161,7 @@
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius-sm); padding: 18px 20px; box-shadow: var(--shadow);
       cursor: pointer; text-align: left; display: flex; flex-direction: column;
-      justify-content: center; transition: transform 0.2s, border-color 0.2s, background 0.2s;
+      justify-content: center; gap: 6px; transition: transform 0.2s, border-color 0.2s, background 0.2s;
     }
     .filtro-card:hover {
       transform: translateY(-2px);
@@ -170,16 +173,24 @@
       background: var(--surface-2);
       box-shadow: 0 0 0 1px var(--accent), var(--shadow);
     }
+    .filtro-topo {
+      display: flex; align-items: center; justify-content: space-between; width: 100%;
+    }
+    .filtro-ico {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: var(--accent-soft); color: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+    }
     .filtro-valor {
-      font-size: 1.7rem; font-weight: 700; letter-spacing: -0.02em;
+      font-size: 1.65rem; font-weight: 700; letter-spacing: -0.02em;
       color: var(--accent); line-height: 1.2;
     }
     .filtro-label {
-      font-size: 0.8rem; color: var(--muted); text-transform: uppercase;
-      letter-spacing: 0.05em; font-weight: 700; margin-top: 4px;
+      font-size: 0.82rem; color: var(--text); text-transform: uppercase;
+      letter-spacing: 0.05em; font-weight: 700;
     }
     .filtro-sub {
-      font-size: 0.78rem; color: var(--muted); margin-top: 4px;
+      font-size: 0.78rem; color: var(--muted);
     }
     .filtro-badge {
       display: inline-flex; align-items: center; gap: 8px;
@@ -199,7 +210,10 @@
     .seccion-titulo-wrap {
       display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
     }
-    .seccion-titulo { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .seccion-titulo {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em;
+    }
     .seccion-count { font-size: 0.82rem; color: var(--muted); font-weight: 500; }
 
     .breadcrumbs {
@@ -216,37 +230,143 @@
     .breadcrumbs .current { color: var(--text); font-weight: 600; }
 
     .formadores-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px;
     }
     .formador-card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 20px; cursor: pointer;
-      display: flex; flex-direction: column; gap: 8px;
+      display: flex; flex-direction: column; gap: 10px;
       box-shadow: var(--shadow); transition: transform 0.2s, border-color 0.2s;
     }
     .formador-card:hover { transform: translateY(-2px); border-color: var(--accent); }
-    .formador-card .fc-nombre { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; }
+    .fc-cabecera { display: flex; align-items: center; gap: 12px; }
+    .fc-avatar {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff; font-weight: 700; font-size: 0.92rem;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .formador-card .fc-nombre { font-size: 1.03rem; font-weight: 700; letter-spacing: -0.01em; }
     .formador-card .fc-meta { font-size: 0.8rem; color: var(--muted); }
-    .formador-card .fc-ucs { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+    .formador-card .fc-ucs { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
     .formador-card .fc-tag {
       font-size: 0.7rem; padding: 2px 8px; border-radius: 999px;
       background: var(--accent-soft); color: var(--accent); font-weight: 600;
     }
 
-    .uc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .uc-subtitulo {
+      display: flex; align-items: center; gap: 7px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 24px 0 12px;
+    }
+    .uc-subtitulo:first-child { margin-top: 0; }
+
+    .uc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
     .uc-card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
       cursor: pointer; transition: transform 0.2s, border-color 0.2s;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
     }
     .uc-card:hover { transform: translateY(-2px); border-color: var(--accent); }
-    .uc-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+    .uc-card.uc-pendente {
+      cursor: default;
+      opacity: 0.86;
+    }
+    .uc-card.uc-pendente:hover {
+      transform: none;
+      border-color: var(--border);
+    }
+    .uc-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .uc-nombre { font-size: 0.92rem; font-weight: 600; line-height: 1.4; flex: 1; }
     .uc-curta {
-      font-size: 0.8rem; font-weight: 700; background: var(--accent-soft);
+      font-size: 0.78rem; font-weight: 700; background: var(--accent-soft);
       color: var(--accent); padding: 3px 9px; border-radius: 6px; white-space: nowrap;
     }
-    .uc-meta { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted); }
+    .uc-progresso-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .uc-progresso-topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .uc-estado-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .uc-estado-concluida {
+      color: var(--accent-2);
+    }
+    .uc-estado-processo {
+      color: #facc15;
+    }
+    body.light .uc-estado-processo {
+      color: #b45309;
+    }
+    .uc-estado-pendente {
+      color: var(--muted);
+    }
+    .uc-progresso-pista {
+      position: relative;
+      width: 100%;
+      height: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .uc-progresso-barra-100 {
+      height: 100%;
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #facc15 0%, #eab308 35%, #84cc16 70%, #22c55e 100%);
+    }
+    .uc-progresso-barra-processo {
+      height: 100%;
+      width: 100%;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text);
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(79, 143, 247, 0.22),
+        rgba(79, 143, 247, 0.22) 10px,
+        rgba(79, 143, 247, 0.1) 10px,
+        rgba(79, 143, 247, 0.1) 20px
+      );
+      background-size: 28px 28px;
+      animation: moverListras 1.4s linear infinite;
+    }
+    .uc-progresso-barra-vazia {
+      height: 100%;
+      width: 0%;
+    }
+    @keyframes moverListras {
+      from { background-position: 0 0; }
+      to { background-position: 28px 0; }
+    }
+    .uc-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.78rem; color: var(--muted); }
+    .uc-horas {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-weight: 700; color: var(--text); white-space: nowrap;
+      background: var(--surface-2); padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border);
+    }
 
     .sesiones-list { display: flex; flex-direction: column; gap: 14px; }
     .sesion-card {
@@ -264,6 +384,7 @@
     }
     .sesion-num { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
     .sesion-titulo-material {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
       width: 100%;
       text-align: center;
       font-size: 1rem;
@@ -291,9 +412,13 @@
     .entrada-media video { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
     .entrada-card:hover .entrada-media img,
     .entrada-card:hover .entrada-media video { transform: scale(1.04); }
-    .doc-placeholder { text-align: center; color: var(--muted); padding: 20px; }
-    .doc-ext { display: block; font-size: 2rem; font-weight: 800; color: var(--accent); letter-spacing: -0.02em; margin-bottom: 6px; }
-    .doc-label { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+    .doc-placeholder {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      text-align: center; color: var(--muted); padding: 20px; width: 100%; height: 100%;
+      background: radial-gradient(circle at top, var(--accent-soft), transparent 70%);
+    }
+    .doc-ext { font-size: 1.5rem; font-weight: 800; color: var(--accent); letter-spacing: 0.02em; }
+    .doc-label { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; color: var(--muted); }
 
     .entrada-body { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
     .entrada-meta {
@@ -313,7 +438,8 @@
       background: transparent; color: var(--accent);
       border: 1px solid var(--accent); border-radius: 8px;
       padding: 5px 12px; font-size: 0.78rem; font-weight: 600;
-      text-decoration: none; transition: all 0.15s;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+      transition: all 0.15s;
     }
     .btn-abrir:hover { background: var(--accent); color: #fff; }
 
@@ -330,10 +456,160 @@
       text-align: center; font-size: 0.8rem; color: var(--muted);
     }
 
-    @media (max-width: 640px) {
-      header.perfil { flex-direction: column; text-align: center; }
-      .header-actions { justify-content: center; }
-      .perfil-info h1 { font-size: 1.3rem; }
+    /* Perfil pessoal: cartão profissional de destaque */
+    header.perfil {
+      position: relative;
+      display: grid;
+      grid-template-columns: 108px minmax(0, 1fr) 220px;
+      grid-template-areas:
+        "avatar info status"
+        "avatar actions status";
+      align-items: center;
+      gap: 18px 25px;
+      min-height: 270px;
+      padding: 28px 34px 34px;
+      margin-bottom: 20px;
+      border-radius: 26px;
+      border: 1px solid rgba(95, 169, 255, .24);
+      background:
+        linear-gradient(115deg, rgba(10, 20, 38, .98) 0%, rgba(17, 31, 54, .97) 62%, rgba(12, 38, 53, .96) 100%);
+      box-shadow: 0 24px 65px rgba(0,0,0,.26), inset 0 1px rgba(255,255,255,.04);
+      overflow: hidden;
+      isolation: isolate;
+    }
+    header.perfil::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: .20;
+      background-image: linear-gradient(rgba(120,180,255,.08) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(120,180,255,.08) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: linear-gradient(90deg, black, transparent 82%);
+      pointer-events: none;
+    }
+    header.perfil::after {
+      content: "";
+      position: absolute;
+      width: 390px; height: 390px;
+      right: 12%; top: -210px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(14,165,233,.22), transparent 68%);
+      pointer-events: none;
+    }
+    .avatar {
+      grid-area: avatar;
+      position: relative;
+      width: 108px; height: 108px; border-radius: 28px;
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      border: 3px solid rgba(125,211,252,.38);
+      background: linear-gradient(135deg, #0284c7, #10b981);
+      box-shadow: 0 0 0 8px rgba(56,189,248,.07), 0 18px 35px rgba(0,0,0,.3);
+      z-index: 1;
+    }
+    .avatar-fallback { font-size: 2rem; font-weight: 700; color: #fff; letter-spacing: 0.02em; }
+    .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+
+    .perfil-info { grid-area: info; min-width: 0; z-index: 1; }
+    .perfil-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .perfil-info .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 11px; border-radius: 999px;
+      font-weight: 600; text-transform: uppercase;
+      background: rgba(56,189,248,.12); border: 1px solid rgba(56,189,248,.2);
+      color: #9bdfff; font-size: .65rem; letter-spacing: .07em;
+    }
+    .perfil-info h1 {
+      font-size: clamp(2rem, 3.8vw, 2.8rem); line-height: 1.05;
+      font-weight: 800; letter-spacing: -.065em; margin-bottom: 12px;
+      color: #f8fbff;
+    }
+    .perfil-info .cargo {
+      display: flex; align-items: center; gap: 9px;
+      color: #c3d3e6; font-size: .98rem; font-weight: 600; margin-bottom: 10px;
+    }
+    .cargo-dot {
+      width: 8px; height: 8px; border-radius: 50%; flex: 0 0 8px;
+      background: #34d399; box-shadow: 0 0 0 4px rgba(52,211,153,.12);
+    }
+    .perfil-info .descricao {
+      color: #8fa4bf; font-size: .86rem; line-height: 1.75; max-width: 660px;
+    }
+    .perfil-status {
+      grid-area: status;
+      z-index: 1; align-self: stretch; display: flex; flex-direction: column;
+      justify-content: center; padding: 21px; border-radius: 19px;
+      background: linear-gradient(145deg, rgba(30,53,78,.82), rgba(11,26,42,.75));
+      border: 1px solid rgba(125,211,252,.18);
+      box-shadow: inset 0 1px rgba(255,255,255,.04);
+    }
+    .status-top {
+      display: flex; align-items: center; gap: 8px;
+      color: #86efac; font-size: .64rem; font-weight: 800; letter-spacing: .14em;
+    }
+    .status-indicator {
+      width: 7px; height: 7px; border-radius: 50%; background: #34d399;
+      box-shadow: 0 0 10px rgba(52,211,153,.7);
+    }
+    .status-label { color: #7892ad; font-size: .72rem; margin-top: 20px; }
+    .status-value {
+      color: #f1f7ff; font-size: 1.3rem; line-height: 1.15;
+      font-weight: 800; letter-spacing: -.045em; margin-top: 5px;
+    }
+    .status-bottom {
+      display: flex; align-items: center; gap: 10px;
+      border-top: 1px solid rgba(148,163,184,.15); margin-top: 18px; padding-top: 15px;
+      color: #b6c8dc; font-size: .72rem; line-height: 1.45;
+    }
+    .status-icon {
+      display: grid; place-items: center; width: 30px; height: 30px; flex: 0 0 30px;
+      border-radius: 10px; background: rgba(56,189,248,.12); color: #7dd3fc;
+    }
+    .status-bottom small { color: #7892ad; font-size: .65rem; }
+
+    /* Botones arriba */
+    .header-actions {
+      grid-area: actions;
+      display: flex; gap: 10px; flex-wrap: wrap;
+      justify-content: flex-start; align-self: start;
+      z-index: 1;
+    }
+    header.perfil .btn-link {
+      background: rgba(56,189,248,.1); border-color: rgba(56,189,248,.25);
+      color: #bfeaff; border-radius: 11px;
+    }
+    header.perfil button { background: rgba(255,255,255,.04); border-color: rgba(148,163,184,.2); color: #d7e4f2; }
+    body.light header.perfil {
+      background: linear-gradient(115deg, #10243b 0%, #17324e 62%, #124052 100%);
+    }
+
+    @media (max-width: 900px) {
+      header.perfil {
+        grid-template-columns: 90px minmax(0,1fr);
+        grid-template-areas:
+          "actions actions"
+          "avatar info"
+          "status status";
+        gap: 18px 20px;
+        padding: 24px 27px;
+      }
+      .avatar { width: 90px; height: 90px; border-radius: 24px; }
+      .perfil-status { min-height: auto; }
+      .status-value br { display: none; }
+      .status-value { font-size: 1.15rem; }
+      .header-actions { justify-content: flex-end; }
+    }
+    @media (max-width: 560px) {
+      header.perfil { display: flex; flex-direction: column; align-items: stretch; padding: 20px; gap: 16px; }
+      .header-actions { order: -1; justify-content: center; }
+      .avatar { width: 82px; height: 82px; align-self: center; }
+      .perfil-info { text-align: center; }
+      .perfil-badges, .perfil-info .cargo { justify-content: center; }
+      .perfil-info h1 { font-size: 2rem; }
+      .perfil-info .descricao { margin: 0 auto; }
+      .perfil-status { padding: 17px; }
       .stat-valor, .filtro-valor { font-size: 1.4rem; }
     }
   </style>
@@ -341,27 +617,72 @@
 <body>
   <div class="container">
     <header class="perfil">
+      <div class="header-actions">
+        <a class="btn-link" href="https://github.com/gonzasego/gonzalosegovia.github.io" target="_blank" rel="noopener">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+          </svg>
+          Ver Repositório
+        </a>
+        <button id="themeToggle" type="button">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <span>Modo Claro</span>
+        </button>
+      </div>
+
       <div class="avatar" aria-label="Foto de perfil">
         <span class="avatar-fallback">GS</span>
         <img src="perfil.jpg" alt="Foto de perfil" onerror="this.style.display='none'" />
       </div>
+
       <div class="perfil-info">
-        <span class="badge">IEFP Braga · Técnico de Instalações Elétricas</span>
+        <div class="perfil-badges">
+          <span class="badge">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+            IEFP Braga · Técnico de Instalações Elétricas
+          </span>
+        </div>
         <h1>Gonzalo Segovia</h1>
-        <p class="cargo">Formando · Curso de Técnico de Instalações Elétricas</p>
+        <p class="cargo"><span class="cargo-dot"></span> Formando · Técnico de Instalações Elétricas</p>
         <p class="descricao">Diário de aprendizagem com as evidências práticas, sessões e unidades de competência do curso. Atualização automática a partir do repositório GitHub.</p>
       </div>
-      <div class="header-actions">
-        <a class="btn-link" href="https://github.com/gonzasego/gonzalosegovia.github.io" target="_blank" rel="noopener">Ver Repositório</a>
-        <button id="themeToggle" type="button">Modo Claro</button>
-      </div>
+
+      <aside class="perfil-status" aria-label="Estado atual da formação">
+        <div class="status-top"><span class="status-indicator"></span> EM FORMAÇÃO</div>
+        <div class="status-label">Percurso profissional</div>
+        <div class="status-value">Instalações<br>Elétricas</div>
+        <div class="status-bottom">
+          <span class="status-icon">✦</span>
+          <span>Aprendizagem prática<br><small>IEFP · Braga, Portugal</small></span>
+        </div>
+      </aside>
     </header>
 
     <section class="progresso-geral" aria-label="Progresso geral da formação">
       <div class="progresso-topo">
-        <span class="progresso-titulo">Progresso da Formação</span>
+        <span class="progresso-titulo">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          Progresso da Formação
+        </span>
         <span class="progresso-atual" id="progressoAtual">0%</span>
       </div>
+      <div class="progresso-detalhe" id="progressoDetalhe">0 de 0 UCs concluídas</div>
       <div class="progresso-linha">
         <span class="progresso-extremo">0%</span>
         <div class="progresso-pista" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressoAria">
@@ -376,7 +697,13 @@
     <section class="seccion" id="diarioSecao">
       <div class="seccion-header">
         <div class="seccion-titulo-wrap">
-          <h2 class="seccion-titulo" id="diarioTitulo">Diário de Aprendizagem</h2>
+          <h2 class="seccion-titulo" id="diarioTitulo">
+            <svg class="ico ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+            Diário de Aprendizagem
+          </h2>
           <span id="filtroActivoWrap"></span>
         </div>
         <span class="seccion-count" id="diarioCount"></span>
@@ -387,7 +714,12 @@
 
     <section class="seccion" id="categoriasSecao">
       <div class="seccion-header">
-        <h2 class="seccion-titulo">Explorar por Tipo de Evidência</h2>
+        <h2 class="seccion-titulo">
+          <svg class="ico ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+          </svg>
+          Explorar por Tipo de Evidência
+        </h2>
         <span class="seccion-count">Filtrar por Formador, UC e Dia</span>
       </div>
       <div class="filtro-grid" id="categoriasGrid"></div>
@@ -399,7 +731,55 @@
   </div>
 
   <script>
-    let datosGlobal = { ucs: [], formadores: [], entradas: [], resumos_diarios: {} };
+    const CATALOGO_PADRAO = [
+      { codigo: "UC00493", descricao: "Executar trabalhos em altura em estruturas e plataformas", horas: 25 },
+      { codigo: "UC00668", descricao: "Executar a instalação de motores elétricos", horas: 50 },
+      { codigo: "UC00673", descricao: "Projetar e montar sistemas mecatrónicos", horas: 50 },
+      { codigo: "UC00676", descricao: "Implementar as normas de segurança e saúde no trabalho no setor da eletricidade e eletrónica", horas: 25 },
+      { codigo: "UC01781", descricao: "Dimensionar condutores, proteções e circuitos de instalações de energia elétrica", horas: 25 },
+      { codigo: "UC01782", descricao: "Executar circuitos de terra e de proteção contra descargas atmosféricas", horas: 25 },
+      { codigo: "UC01784", descricao: "Instalar componentes de sistemas de gestão técnica", horas: 50 },
+      { codigo: "UC01788", descricao: "Instalar equipamentos de contagem inteligente e interligar redes de energia", horas: 25 },
+      { codigo: "UC01792", descricao: "Efetuar a manutenção preventiva de instalações de utilização MT e BT", horas: 50 },
+      { codigo: "UC01793", descricao: "Elaborar documentação relativa a ligações à rede de distribuição em BT e MT", horas: 25 },
+      { codigo: "UC01795", descricao: "Verificar a qualidade da energia elétrica e implementar soluções perante perturbações na rede", horas: 25 },
+      { codigo: "UC01799", descricao: "Instalar sistema fotovoltaico para autoconsumo", horas: 25 },
+      { codigo: "UC01800", descricao: "Executar a montagem de sistemas básicos de AVAC", horas: 50 },
+      { codigo: "UC01801", descricao: "Projetar soluções de armazenamento de energia", horas: 50 },
+      { codigo: "UC01988", descricao: "Analisar o funcionamento de circuitos elétricos e eletrónicos", horas: 25 },
+      { codigo: "UC01992", descricao: "Implementar circuitos com componentes eletrónicos passivos", horas: 25 },
+      { codigo: "UC01993", descricao: "Executar análise de circuitos RLC", horas: 50 },
+      { codigo: "UC01994", descricao: "Instalar e programar automatismos e autómatos", horas: 50 },
+      { codigo: "UC01995", descricao: "Implementar circuitos com semicondutores", horas: 25 },
+      { codigo: "UC01997", descricao: "Efetuar soldadura simples em eletrónica", horas: 50 },
+      { codigo: "UC02845", descricao: "Implementar circuitos amplificadores com transístores", horas: 25 },
+      { codigo: "UC03077", descricao: "Executar desenho técnico de esquemas elétricos", horas: 25 },
+      { codigo: "UC03088", descricao: "Instalar sistemas de conversão de corrente elétrica", horas: 50 },
+      { codigo: "UC03099", descricao: "Instalar sistemas de domótica", horas: 25 },
+      { codigo: "UC03895", descricao: "Aplicar transformadores", horas: 25 },
+      { codigo: "UC03918", descricao: "Implementar circuitos de eletrónica de potência", horas: 25 },
+      { codigo: "UC04672", descricao: "Executar projetos e instalações de iluminação", horas: 25 },
+      { codigo: "UC04673", descricao: "Executar projetos e instalações elétricas residenciais", horas: 50 },
+      { codigo: "UC04674", descricao: "Executar instalações coletivas e de sinalização e emergência", horas: 25 },
+      { codigo: "UC04675", descricao: "Executar projetos e instalações elétricas industriais", horas: 50 },
+      { codigo: "UC04676", descricao: "Instalar infraestruturas de carregamento de VE", horas: 25 },
+      { codigo: "UC04677", descricao: "Propor sistemas de ventilação, aquecimento e refrigeração", horas: 25 },
+      { codigo: "UC04678", descricao: "Prestar esclarecimentos sobre as características de instalações de produção, transporte, distribuição", horas: 25 },
+      { codigo: "UC04679", descricao: "Efetuar a manutenção preventiva e o diagnóstico de postos de transformação de energia elétrica", horas: 50 },
+      { codigo: "UC04680", descricao: "Implementar normas, regulamentos e ensaios em ITED", horas: 25 },
+      { codigo: "UC04681", descricao: "Efetuar uma instalação em fibra ótica numa ITED", horas: 25 },
+      { codigo: "UC04682", descricao: "Efetuar uma ITED", horas: 50 }
+    ];
+
+    let datosGlobal = {
+      ucs: [],
+      formadores: [],
+      entradas: [],
+      estado_ucs: {},
+      orden_ucs_formador: {},
+      catalogo_ucs: [],
+      resumos_diarios: {}
+    };
     let navState = { formador: null, uc: null, sesion: null, tipo: null };
 
     const CATEGORIAS = [
@@ -408,29 +788,29 @@
       { id: "documento", label: "Documentos", sub: "PDFs, manuais, esquemas e fichas" }
     ];
 
+    const ICONOS_SVG = {
+      evidencias: `<svg class="ico ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>`,
+      ucs: `<svg class="ico ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>`,
+      sesiones: `<svg class="ico ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>`,
+      formadores: `<svg class="ico ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>`,
+      imagem: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>`,
+      video: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>`,
+      documento: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>`,
+      check: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>`,
+      processo: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>`,
+      pendente: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>`,
+      relogio: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>`,
+      pasta: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>`,
+      abrir: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>`
+    };
+
     const themeBtn = document.getElementById("themeToggle");
     themeBtn.addEventListener("click", () => {
       document.body.classList.toggle("light");
-      themeBtn.textContent = document.body.classList.contains("light") ? "Modo Escuro" : "Modo Claro";
+      const isLight = document.body.classList.contains("light");
+      const labelEl = themeBtn.querySelector("span");
+      if (labelEl) labelEl.textContent = isLight ? "Modo Escuro" : "Modo Claro";
     });
-
-    function atualizarBarraProgresso() {
-      const inicio = new Date(2026, 8, 15, 0, 0, 0);
-      const fim = new Date(2027, 8, 15, 23, 59, 59);
-      const agora = new Date();
-
-      const total = fim - inicio;
-      const decorrido = Math.min(Math.max(agora - inicio, 0), total);
-      const pct = total > 0 ? (decorrido / total) * 100 : 0;
-
-      const barra = document.getElementById("progressoBarra");
-      const atual = document.getElementById("progressoAtual");
-      const aria = document.getElementById("progressoAria");
-
-      if (barra) barra.style.width = `${pct.toFixed(2)}%`;
-      if (atual) atual.textContent = `${pct.toFixed(1).replace(".", ",")}%`;
-      if (aria) aria.setAttribute("aria-valuenow", Math.round(pct));
-    }
 
     function escapeHtml(str) {
       return String(str ?? "")
@@ -439,6 +819,13 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
+    }
+
+    function iniciaisNome(nome) {
+      const partes = String(nome || "").trim().split(/\s+/).filter(Boolean);
+      if (!partes.length) return "FR";
+      if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
+      return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
     }
 
     function codificarRuta(ruta) {
@@ -450,6 +837,46 @@
 
     function esImagen(ruta) {
       return /\.(png|jpe?g|gif|webp|bmp|heic)$/i.test(ruta || "");
+    }
+
+    function ehMaterialGeral(uc) {
+      const limpo = String(uc || "").trim();
+      if (!limpo) return false;
+      if (/^UC\d+/i.test(limpo)) return false;
+      return limpo.toLowerCase().startsWith("material") || limpo.toLowerCase() === "material de apoio";
+    }
+
+    function esMaterialApoyoItem(item) {
+      return item?.sessao === "Material de Apoio" || ehMaterialGeral(item?.uc);
+    }
+
+    function extrairCodigoUC(uc) {
+      const m = String(uc || "").trim().match(/^(UC\d+)/i);
+      return m ? m[1].toUpperCase() : "";
+    }
+
+    function normalizarDescricaoUC(codigo, texto) {
+      const padrao = CATALOGO_PADRAO.find(item => item.codigo === codigo);
+      if (padrao) return padrao.descricao;
+      const limpo = String(texto || "").trim();
+      if (!limpo) return "";
+      const minusculas = limpo.toLowerCase();
+      return (minusculas.charAt(0).toUpperCase() + minusculas.slice(1))
+        .replace(/\bmt\b/g, "MT")
+        .replace(/\bbt\b/g, "BT")
+        .replace(/\bavac\b/g, "AVAC")
+        .replace(/\brlc\b/g, "RLC")
+        .replace(/\bve\b/g, "VE")
+        .replace(/\bited\b/g, "ITED");
+    }
+
+    function obterHorasCatalogo(uc) {
+      const cod = extrairCodigoUC(uc);
+      if (!cod) return null;
+      const deDados = (datosGlobal.catalogo_ucs || []).find(item => item.codigo === cod);
+      if (deDados && typeof deDados.horas === "number") return deDados.horas;
+      const padrao = CATALOGO_PADRAO.find(item => item.codigo === cod);
+      return padrao ? padrao.horas : null;
     }
 
     function formatearFecha(iso) {
@@ -476,6 +903,113 @@
       return datosGlobal.entradas.filter(e => normalizarCategoria(e) === navState.tipo);
     }
 
+    function calcularEstadosPorFormador(formador) {
+      const chavePrefixo = `${formador}||`;
+      const estadosGuardados = datosGlobal.estado_ucs || {};
+      const resultado = {};
+      let encontrouGuardados = false;
+
+      Object.entries(estadosGuardados).forEach(([k, v]) => {
+        if (k.startsWith(chavePrefixo)) {
+          const uc = k.slice(chavePrefixo.length);
+          if (!ehMaterialGeral(uc)) {
+            resultado[uc] = v;
+            encontrouGuardados = true;
+          }
+        }
+      });
+
+      if (encontrouGuardados) return resultado;
+
+      const ucsEnOrden = [];
+      const ordenGuardado = Array.isArray(datosGlobal.orden_ucs_formador?.[formador])
+        ? datosGlobal.orden_ucs_formador[formador]
+        : [];
+
+      ordenGuardado.forEach(u => {
+        if (u && !ehMaterialGeral(u) && !ucsEnOrden.includes(u)) {
+          ucsEnOrden.push(u);
+        }
+      });
+
+      datosGlobal.entradas
+        .filter(e => e.formador === formador && e.uc && !ehMaterialGeral(e.uc))
+        .forEach(e => {
+          if (!ucsEnOrden.includes(e.uc)) {
+            ucsEnOrden.push(e.uc);
+          }
+        });
+
+      const ucActiva = ucsEnOrden.length ? ucsEnOrden[ucsEnOrden.length - 1] : null;
+      ucsEnOrden.forEach(uc => {
+        resultado[uc] = uc === ucActiva ? "em_processo" : "concluida";
+      });
+
+      return resultado;
+    }
+
+    function getCatalogoCompleto() {
+      const baseCatalogo = (Array.isArray(datosGlobal.catalogo_ucs) && datosGlobal.catalogo_ucs.length)
+        ? datosGlobal.catalogo_ucs
+        : CATALOGO_PADRAO;
+
+      const estadosPorFormador = new Map();
+      datosGlobal.formadores.forEach(f => {
+        estadosPorFormador.set(f, calcularEstadosPorFormador(f));
+      });
+
+      const mapaRepo = new Map();
+      datosGlobal.entradas.forEach(e => {
+        if (!e.uc || ehMaterialGeral(e.uc)) return;
+        const cod = extrairCodigoUC(e.uc);
+        if (!cod) return;
+        const estForm = estadosPorFormador.get(e.formador) || {};
+        const estado = estForm[e.uc] || e.estado_uc || "concluida";
+        if (!mapaRepo.has(cod) || estado === "em_processo") {
+          mapaRepo.set(cod, {
+            uc: e.uc,
+            formador: e.formador,
+            estado
+          });
+        }
+      });
+
+      return baseCatalogo.map(item => {
+        const cod = item.codigo;
+        const repo = mapaRepo.get(cod);
+        const estado = repo ? repo.estado : (item.estado || "por_iniciar");
+        const descFormatada = normalizarDescricaoUC(cod, item.descricao);
+        const ucCompleta = repo ? repo.uc : `${cod} - ${descFormatada}`;
+        return {
+          codigo: cod,
+          descricao: descFormatada,
+          horas: typeof item.horas === "number" ? item.horas : obterHorasCatalogo(cod),
+          estado,
+          uc: ucCompleta,
+          formador: repo ? repo.formador : (item.formador || null)
+        };
+      });
+    }
+
+    function atualizarBarraProgresso() {
+      const catalogo = getCatalogoCompleto();
+      const totalUCs = catalogo.length;
+      const concluidasUCs = catalogo.filter(item => item.estado === "concluida").length;
+      const pct = totalUCs > 0 ? (concluidasUCs / totalUCs) * 100 : 0;
+
+      const barra = document.getElementById("progressoBarra");
+      const atual = document.getElementById("progressoAtual");
+      const detalhe = document.getElementById("progressoDetalhe");
+      const aria = document.getElementById("progressoAria");
+
+      if (barra) barra.style.width = `${pct.toFixed(2)}%`;
+      if (atual) atual.textContent = `${pct.toFixed(1).replace(".", ",")}%`;
+      if (detalhe) {
+        detalhe.textContent = `${concluidasUCs} de ${totalUCs} ${totalUCs === 1 ? "UC concluída" : "UCs concluídas"}`;
+      }
+      if (aria) aria.setAttribute("aria-valuenow", Math.round(pct));
+    }
+
     function seleccionarCategoria(tipoId) {
       if (navState.tipo === tipoId) {
         navState = { formador: null, uc: null, sesion: null, tipo: null };
@@ -491,11 +1025,11 @@
       const ucsSet = new Set(
         datosGlobal.entradas
           .map(e => e.uc)
-          .filter(uc => uc && !uc.toLowerCase().startsWith("material"))
+          .filter(uc => uc && !ehMaterialGeral(uc))
       );
       const sesionesSet = new Set(
         datosGlobal.entradas
-          .filter(e => e.formador && e.uc && e.sessao)
+          .filter(e => e.formador && e.uc && e.sessao && !esMaterialApoyoItem(e))
           .map(e => `${e.formador}||${e.uc}||${e.sessao}`)
       );
       const formadoresSet = new Set(
@@ -503,10 +1037,22 @@
       );
 
       document.getElementById("stats").innerHTML = `
-        <div class="stat"><div class="stat-valor">${totalEvid}</div><div class="stat-label">Evidências</div></div>
-        <div class="stat"><div class="stat-valor">${ucsSet.size}</div><div class="stat-label">Unidades de Competência</div></div>
-        <div class="stat"><div class="stat-valor">${sesionesSet.size}</div><div class="stat-label">Sessões Registadas</div></div>
-        <div class="stat"><div class="stat-valor">${formadoresSet.size}</div><div class="stat-label">Formadores</div></div>
+        <div class="stat">
+          <div class="stat-ico">${ICONOS_SVG.evidencias}</div>
+          <div><div class="stat-valor">${totalEvid}</div><div class="stat-label">Evidências</div></div>
+        </div>
+        <div class="stat">
+          <div class="stat-ico">${ICONOS_SVG.ucs}</div>
+          <div><div class="stat-valor">${ucsSet.size}</div><div class="stat-label">Unidades de Competência</div></div>
+        </div>
+        <div class="stat">
+          <div class="stat-ico">${ICONOS_SVG.sesiones}</div>
+          <div><div class="stat-valor">${sesionesSet.size}</div><div class="stat-label">Sessões Registadas</div></div>
+        </div>
+        <div class="stat">
+          <div class="stat-ico">${ICONOS_SVG.formadores}</div>
+          <div><div class="stat-valor">${formadoresSet.size}</div><div class="stat-label">Formadores</div></div>
+        </div>
       `;
     }
 
@@ -522,7 +1068,10 @@
         const activa = navState.tipo === cat.id;
         return `
           <button type="button" class="filtro-card ${activa ? "ativo" : ""}" data-tipo="${escapeHtml(cat.id)}">
-            <div class="filtro-valor">${conteos[cat.id] || 0}</div>
+            <div class="filtro-topo">
+              <div class="filtro-valor">${conteos[cat.id] || 0}</div>
+              <div class="filtro-ico">${ICONOS_SVG[cat.id] || ""}</div>
+            </div>
             <div class="filtro-label">${escapeHtml(cat.label)}</div>
             <div class="filtro-sub">${escapeHtml(cat.sub)}</div>
           </button>
@@ -569,7 +1118,8 @@
           if (navState.sesion) {
             partes.push(`<button class="crumb" data-nivel="sesiones" data-formador="${escapeHtml(navState.formador)}" data-uc="${escapeHtml(navState.uc)}">${escapeHtml(navState.uc)}</button>`);
             partes.push(`<span class="sep">›</span>`);
-            partes.push(`<span class="current">${escapeHtml(navState.sesion)}</span>`);
+            const labelSes = navState.sesion === "Material de Apoio" ? "Material de Apoio" : navState.sesion;
+            partes.push(`<span class="current">${escapeHtml(labelSes)}</span>`);
           } else {
             partes.push(`<span class="current">${escapeHtml(navState.uc)}</span>`);
           }
@@ -603,8 +1153,9 @@
           mapa.set(e.formador, { nombre: e.formador, ucs: new Set(), evidencias: 0 });
         }
         const item = mapa.get(e.formador);
-        if (e.uc && !e.uc.toLowerCase().startsWith("material")) {
-          item.ucs.add(e.uc.split(" - ")[0]);
+        if (e.uc && !ehMaterialGeral(e.uc)) {
+          const cod = extrairCodigoUC(e.uc);
+          item.ucs.add(cod || e.uc.split(" - ")[0]);
         }
         item.evidencias++;
       });
@@ -613,23 +1164,42 @@
 
     function getUCsDeFormador(formador) {
       const base = getEntradasFiltradas();
+      const estadosFormador = calcularEstadosPorFormador(formador);
       const mapa = new Map();
       base.filter(e => e.formador === formador).forEach(e => {
         if (!e.uc) return;
         const key = e.uc;
         if (!mapa.has(key)) {
+          const ehMat = ehMaterialGeral(e.uc);
+          const cod = extrairCodigoUC(e.uc);
+          const etiquetaCorta = ehMat ? "Material de Apoio" : (cod || e.uc.split(" - ")[0]);
           mapa.set(key, {
             uc: e.uc,
-            uc_curta: e.uc.split(" - ")[0],
+            uc_curta: etiquetaCorta,
+            horas: ehMat ? null : obterHorasCatalogo(e.uc),
+            ehMaterial: ehMat,
+            estado: ehMat ? null : (estadosFormador[e.uc] || e.estado_uc || "concluida"),
             sesiones: new Set(),
             evidencias: 0
           });
         }
         const item = mapa.get(key);
-        if (e.sessao) item.sesiones.add(e.sessao);
+        if (e.sessao && !esMaterialApoyoItem(e)) {
+          item.sesiones.add(e.sessao);
+        }
         item.evidencias++;
       });
-      return Array.from(mapa.values()).sort((a, b) => a.uc_curta.localeCompare(b.uc_curta));
+      return Array.from(mapa.values()).sort((a, b) => {
+        if (a.ehMaterial && !b.ehMaterial) return 1;
+        if (!a.ehMaterial && b.ehMaterial) return -1;
+        return a.uc_curta.localeCompare(b.uc_curta);
+      });
+    }
+
+    function getUCsPendentesCatalogo() {
+      return getCatalogoCompleto()
+        .filter(item => item.estado === "por_iniciar")
+        .sort((a, b) => a.codigo.localeCompare(b.codigo));
     }
 
     function getSesionesDeUC(formador, ucKey) {
@@ -638,13 +1208,15 @@
       base
         .filter(e => e.formador === formador && e.uc === ucKey)
         .forEach(e => {
-          const key = e.sessao || "sem-sessao";
+          const esMaterial = esMaterialApoyoItem(e);
+          const key = esMaterial ? "Material de Apoio" : (e.sessao || "sem-sessao");
           if (!sesiones.has(key)) {
             sesiones.set(key, {
-              sesion: e.sessao || "",
-              fecha_sesion: e.fecha || "",
+              sesion: key,
+              esMaterial,
+              fecha_sesion: esMaterial ? "" : (e.fecha || ""),
               uc: e.uc,
-              uc_curta: e.uc.split(" - ")[0],
+              uc_curta: ehMaterialGeral(e.uc) ? "Material de Apoio" : (extrairCodigoUC(e.uc) || e.uc.split(" - ")[0]),
               formador: e.formador,
               evidencias: [],
               resumen: ""
@@ -659,8 +1231,8 @@
           }
         });
       return Array.from(sesiones.values()).sort((a, b) => {
-        if (a.sesion === "Material de Apoio" && b.sesion !== "Material de Apoio") return 1;
-        if (b.sesion === "Material de Apoio" && a.sesion !== "Material de Apoio") return -1;
+        if (a.esMaterial && !b.esMaterial) return 1;
+        if (!a.esMaterial && b.esMaterial) return -1;
         const da = a.fecha_sesion || "";
         const db = b.fecha_sesion || "";
         if (da && db) return db.localeCompare(da);
@@ -668,6 +1240,48 @@
         if (db) return 1;
         return 0;
       });
+    }
+
+    function renderBarraEstadoUC(u) {
+      if (u.ehMaterial || !u.estado) return "";
+
+      if (u.estado === "em_processo") {
+        return `
+          <div class="uc-progresso-wrap">
+            <div class="uc-progresso-topo">
+              <span class="uc-estado-label uc-estado-processo">${ICONOS_SVG.processo}Em processo</span>
+            </div>
+            <div class="uc-progresso-pista" role="progressbar" aria-label="UC em processo">
+              <div class="uc-progresso-barra-processo">Em processo</div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (u.estado === "por_iniciar") {
+        return `
+          <div class="uc-progresso-wrap">
+            <div class="uc-progresso-topo">
+              <span class="uc-estado-label uc-estado-pendente">${ICONOS_SVG.pendente}Por iniciar</span>
+            </div>
+            <div class="uc-progresso-pista" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="UC por iniciar">
+              <div class="uc-progresso-barra-vazia"></div>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="uc-progresso-wrap">
+          <div class="uc-progresso-topo">
+            <span class="uc-estado-label uc-estado-concluida">${ICONOS_SVG.check}Concluída</span>
+            <span class="uc-estado-concluida">100%</span>
+          </div>
+          <div class="uc-progresso-pista" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-label="UC concluída a 100%">
+            <div class="uc-progresso-barra-100"></div>
+          </div>
+        </div>
+      `;
     }
 
     function renderDiario() {
@@ -690,8 +1304,13 @@
         cont.innerHTML = `<div class="formadores-grid">${
           formadores.map(f => `
             <div class="formador-card" data-formador="${escapeHtml(f.nombre)}">
-              <div class="fc-nombre">${escapeHtml(f.nombre)}</div>
-              <div class="fc-meta">${f.ucs.size} ${f.ucs.size === 1 ? "UC" : "UCs"} · ${f.evidencias} ${f.evidencias === 1 ? "evidência" : "evidências"}</div>
+              <div class="fc-cabecera">
+                <div class="fc-avatar">${escapeHtml(iniciaisNome(f.nombre))}</div>
+                <div>
+                  <div class="fc-nombre">${escapeHtml(f.nombre)}</div>
+                  <div class="fc-meta">${f.ucs.size} ${f.ucs.size === 1 ? "UC" : "UCs"} · ${f.evidencias} ${f.evidencias === 1 ? "evidência" : "evidências"}</div>
+                </div>
+              </div>
               <div class="fc-ucs">${Array.from(f.ucs).map(u => `<span class="fc-tag">${escapeHtml(u)}</span>`).join("")}</div>
             </div>
           `).join("")
@@ -707,25 +1326,66 @@
 
       if (!navState.uc) {
         const ucs = getUCsDeFormador(navState.formador);
-        countEl.textContent = `${ucs.length} ${ucs.length === 1 ? "UC" : "UCs"}`;
-        if (!ucs.length) {
+        const ucsReaisCount = ucs.filter(u => !u.ehMaterial).length;
+        const pendentes = navState.tipo ? [] : getUCsPendentesCatalogo();
+        countEl.textContent = `${ucsReaisCount} ${ucsReaisCount === 1 ? "UC" : "UCs"} · ${pendentes.length} pendentes`;
+
+        if (!ucs.length && !pendentes.length) {
           cont.innerHTML = `<div class="empty-state">Este formador não tem registos correspondentes a este filtro.</div>`;
           return;
         }
-        cont.innerHTML = `<div class="uc-grid">${
-          ucs.map(u => `
-            <div class="uc-card" data-uc="${escapeHtml(u.uc)}">
-              <div class="uc-card-top">
-                <span class="uc-nombre">${escapeHtml(u.uc)}</span>
-                <span class="uc-curta">${escapeHtml(u.uc_curta)}</span>
+
+        const ucsHtml = ucs.length ? `<div class="uc-grid">${
+          ucs.map(u => {
+            const horasHtml = typeof u.horas === "number" ? `<span class="uc-horas">${ICONOS_SVG.relogio}${u.horas} h</span>` : "";
+            const tituloCard = u.ehMaterial ? "Material de Apoio" : u.uc;
+            const mostrarCurta = !u.ehMaterial && u.uc_curta && u.uc_curta.trim().toLowerCase() !== tituloCard.trim().toLowerCase();
+            const badgeHtml = mostrarCurta ? `<span class="uc-curta">${escapeHtml(u.uc_curta)}</span>` : "";
+            const detalheInferior = u.ehMaterial
+              ? `${u.evidencias} ${u.evidencias === 1 ? "ficheiro" : "ficheiros"}`
+              : `${u.sesiones.size} ${u.sesiones.size === 1 ? "sessão" : "sessões"} · ${u.evidencias} ${u.evidencias === 1 ? "evidência" : "evidências"}`;
+
+            return `
+              <div class="uc-card" data-uc="${escapeHtml(u.uc)}">
+                <div class="uc-card-top">
+                  <span class="uc-nombre">${escapeHtml(tituloCard)}</span>
+                  ${badgeHtml}
+                </div>
+                ${renderBarraEstadoUC(u)}
+                <div class="uc-meta">
+                  <span>${detalheInferior}</span>
+                  ${horasHtml}
+                </div>
               </div>
-              <div class="uc-meta">
-                <span>${u.sesiones.size} ${u.sesiones.size === 1 ? "sessão" : "sessões"} · ${u.evidencias} ${u.evidencias === 1 ? "evidência" : "evidências"}</span>
-              </div>
-            </div>
-          `).join("")
-        }</div>`;
-        cont.querySelectorAll(".uc-card").forEach(card => {
+            `;
+          }).join("")
+        }</div>` : `<div class="empty-state">Este formador não tem registos correspondentes a este filtro.</div>`;
+
+        const pendentesHtml = pendentes.length ? `
+          <h3 class="uc-subtitulo">${ICONOS_SVG.ucs}UCs Pendentes do Plano (${pendentes.length})</h3>
+          <div class="uc-grid">${
+            pendentes.map(p => {
+              const horasHtml = typeof p.horas === "number" ? `<span class="uc-horas">${ICONOS_SVG.relogio}${p.horas} h</span>` : "";
+              const tituloUC = `${p.codigo} - ${p.descricao}`;
+              return `
+                <div class="uc-card uc-pendente">
+                  <div class="uc-card-top">
+                    <span class="uc-nombre">${escapeHtml(tituloUC)}</span>
+                    <span class="uc-curta">${escapeHtml(p.codigo)}</span>
+                  </div>
+                  ${renderBarraEstadoUC({ estado: "por_iniciar", ehMaterial: false })}
+                  <div class="uc-meta">
+                    <span>Sem evidências</span>
+                    ${horasHtml}
+                  </div>
+                </div>
+              `;
+            }).join("")
+          }</div>
+        ` : "";
+
+        cont.innerHTML = `${ucsHtml}${pendentesHtml}`;
+        cont.querySelectorAll(".uc-card[data-uc]").forEach(card => {
           card.addEventListener("click", () => {
             navState = { ...navState, uc: card.dataset.uc, sesion: null };
             renderDiario();
@@ -736,29 +1396,34 @@
 
       if (!navState.sesion) {
         const sesiones = getSesionesDeUC(navState.formador, navState.uc);
-        countEl.textContent = `${sesiones.length} ${sesiones.length === 1 ? "sessão" : "sessões"}`;
+        const sesionesReaisCount = sesiones.filter(s => !s.esMaterial).length;
+        countEl.textContent = sesionesReaisCount > 0
+          ? `${sesionesReaisCount} ${sesionesReaisCount === 1 ? "sessão" : "sessões"}`
+          : `${sesiones.length} ${sesiones.length === 1 ? "bloco" : "blocos"}`;
+
         if (!sesiones.length) {
-          cont.innerHTML = `<div class="empty-state">Não há sessões registadas para esta UC com o filtro atual.</div>`;
+          cont.innerHTML = `<div class="empty-state">Não há registos para esta UC com o filtro atual.</div>`;
           return;
         }
         cont.innerHTML = `<div class="sesiones-list">${
           sesiones.map(s => {
-            const esMaterialApoyo = s.sesion === "Material de Apoio";
+            const esMaterialApoyo = Boolean(s.esMaterial);
             const tituloSesion = esMaterialApoyo ? "Material de Apoio" : (s.sesion || "");
             const fechaHtml = esMaterialApoyo
               ? ""
-              : `<span class="sesion-fecha">📅 ${escapeHtml(formatearFecha(s.fecha_sesion) || "Sem data")}</span>`;
+              : `<span class="sesion-fecha">${ICONOS_SVG.sesiones}${escapeHtml(formatearFecha(s.fecha_sesion) || "Sem data")}</span>`;
+            const accionRodape = esMaterialApoyo ? "Clique para ver o material" : "Clique para ver as evidências";
 
             return `
               <div class="sesion-card" data-sesion="${escapeHtml(s.sesion || s.fecha_sesion || "")}">
                 <div class="sesion-top ${esMaterialApoyo ? "sesion-top-material" : ""}">
                   ${fechaHtml}
-                  <span class="sesion-num ${esMaterialApoyo ? "sesion-titulo-material" : ""}">${escapeHtml(tituloSesion)}</span>
+                  <span class="sesion-num ${esMaterialApoyo ? "sesion-titulo-material" : ""}">${esMaterialApoyo ? ICONOS_SVG.pasta : ""}${escapeHtml(tituloSesion)}</span>
                 </div>
-                <p class="sesion-resumen">${escapeHtml(s.resumen || "Sessão sem resumo disponível.")}</p>
+                <p class="sesion-resumen">${escapeHtml(s.resumen || (esMaterialApoyo ? "Material de apoio sem resumo disponível." : "Sessão sem resumo disponível."))}</p>
                 <div class="sesion-footer">
-                  <span class="sesion-evidencias">${s.evidencias.length} ${s.evidencias.length === 1 ? "evidência" : "evidências"}</span>
-                  <span>Clique para ver as evidências</span>
+                  <span class="sesion-evidencias">${ICONOS_SVG.evidencias}${s.evidencias.length} ${s.evidencias.length === 1 ? "evidência" : "evidências"}</span>
+                  <span>${accionRodape}</span>
                 </div>
               </div>
             `;
@@ -780,7 +1445,7 @@
       const evidencias = sesion ? sesion.evidencias.slice() : [];
       countEl.textContent = `${evidencias.length} ${evidencias.length === 1 ? "evidência" : "evidências"}`;
       if (!evidencias.length) {
-        cont.innerHTML = `<div class="empty-state">Não há evidências para esta sessão.</div>`;
+        cont.innerHTML = `<div class="empty-state">Não há evidências disponíveis.</div>`;
         return;
       }
       cont.innerHTML = `<div class="entradas-grid">${
@@ -788,6 +1453,11 @@
           const ruta = codificarRuta(item.ruta || "");
           const ext = (item.archivo || "").split(".").pop().toUpperCase() || "DOC";
           const cat = normalizarCategoria(item);
+          const esMat = esMaterialApoyoItem(item);
+          const tagPrincipal = ehMaterialGeral(item.uc)
+            ? "Material de Apoio"
+            : (extrairCodigoUC(item.uc) || (item.uc || "").split(" - ")[0]);
+          const tagSecundario = esMat ? "Material de Apoio" : (item.sessao || "");
 
           let mediaHtml;
           if (cat === "imagem") {
@@ -795,7 +1465,7 @@
           } else if (cat === "video") {
             mediaHtml = `<video src="${ruta}" controls preload="metadata" playsinline></video>`;
           } else {
-            mediaHtml = `<div class="doc-placeholder"><span class="doc-ext">${escapeHtml(ext.slice(0, 4))}</span><span class="doc-label">Documento</span></div>`;
+            mediaHtml = `<div class="doc-placeholder">${ICONOS_SVG.documento}<span class="doc-ext">${escapeHtml(ext.slice(0, 5))}</span><span class="doc-label">Documento</span></div>`;
           }
 
           return `
@@ -803,11 +1473,11 @@
               <div class="entrada-media">${mediaHtml}</div>
               <div class="entrada-body">
                 <div class="entrada-meta">
-                  <span class="uc-tag">${escapeHtml((item.uc || "").split(" - ")[0])}</span>
-                  <span class="sesion-tag">${escapeHtml(item.sessao || "")}</span>
+                  <span class="uc-tag">${escapeHtml(tagPrincipal)}</span>
+                  <span class="sesion-tag">${escapeHtml(tagSecundario)}</span>
                 </div>
                 <div class="entrada-footer">
-                  <a class="btn-abrir" href="${ruta}" target="_blank" rel="noopener">Abrir</a>
+                  <a class="btn-abrir" href="${ruta}" target="_blank" rel="noopener">${ICONOS_SVG.abrir}Abrir</a>
                 </div>
               </div>
             </article>
@@ -832,6 +1502,9 @@
           ucs: Array.isArray(data.ucs) ? data.ucs : [],
           formadores: Array.isArray(data.formadores) ? data.formadores : [],
           entradas: Array.isArray(data.entradas) ? data.entradas : [],
+          estado_ucs: data.estado_ucs && typeof data.estado_ucs === "object" ? data.estado_ucs : {},
+          orden_ucs_formador: data.orden_ucs_formador && typeof data.orden_ucs_formador === "object" ? data.orden_ucs_formador : {},
+          catalogo_ucs: Array.isArray(data.catalogo_ucs) ? data.catalogo_ucs : [],
           resumos_diarios: data.resumos_diarios && typeof data.resumos_diarios === "object" ? data.resumos_diarios : {}
         };
       } catch (err) {
