@@ -1799,6 +1799,50 @@
     {
       "formador": "Miguel Barbosa",
       "uc": "UC03918 - Implementar circuitos de eletrónica de potência",
+      "sessao": "Sessão 07-12-2026",
+      "fecha": "2026-12-07",
+      "archivo": "Darlington inicio.jpeg",
+      "ruta": "Formacao_IEFP/Miguel Barbosa/UC03918 - Implementar circuitos de eletrónica de potência/Sessão 07-12-2026/Darlington inicio.jpeg",
+      "hash": "bbee0f4c18301d22122fead3837e1725fc630571207f07b29f35bcd7d64c8c00",
+      "tipo": "imagem",
+      "estado_uc": "em_processo"
+    },
+    {
+      "formador": "Miguel Barbosa",
+      "uc": "UC03918 - Implementar circuitos de eletrónica de potência",
+      "sessao": "Sessão 07-12-2026",
+      "fecha": "2026-12-07",
+      "archivo": "darlington 2.mp4",
+      "ruta": "Formacao_IEFP/Miguel Barbosa/UC03918 - Implementar circuitos de eletrónica de potência/Sessão 07-12-2026/darlington 2.mp4",
+      "hash": "a3bdf6a1666cdba1baabfee082f88329e340b6719a234803bc646611db2419d1",
+      "tipo": "video",
+      "estado_uc": "em_processo"
+    },
+    {
+      "formador": "Miguel Barbosa",
+      "uc": "UC03918 - Implementar circuitos de eletrónica de potência",
+      "sessao": "Sessão 07-12-2026",
+      "fecha": "2026-12-07",
+      "archivo": "darlington com 2 led e um rele.mp4",
+      "ruta": "Formacao_IEFP/Miguel Barbosa/UC03918 - Implementar circuitos de eletrónica de potência/Sessão 07-12-2026/darlington com 2 led e um rele.mp4",
+      "hash": "dade532458eaa6ecaa0ca0fdcaa491ad0f9fefbbd0e5c3c6925c2837df330bf2",
+      "tipo": "video",
+      "estado_uc": "em_processo"
+    },
+    {
+      "formador": "Miguel Barbosa",
+      "uc": "UC03918 - Implementar circuitos de eletrónica de potência",
+      "sessao": "Sessão 07-12-2026",
+      "fecha": "2026-12-07",
+      "archivo": "darlington rele NC.jpeg",
+      "ruta": "Formacao_IEFP/Miguel Barbosa/UC03918 - Implementar circuitos de eletrónica de potência/Sessão 07-12-2026/darlington rele NC.jpeg",
+      "hash": "fe47407c72dc77bb577beb68b1ba92a6901f8e4d226498976470e4d3d152e39c",
+      "tipo": "imagem",
+      "estado_uc": "em_processo"
+    },
+    {
+      "formador": "Miguel Barbosa",
+      "uc": "UC03918 - Implementar circuitos de eletrónica de potência",
       "sessao": "Sessão 10-11-2026",
       "fecha": "2026-11-10",
       "archivo": "WhatsApp Image 2026-11-10 at 12.09.32.jpeg",
@@ -2908,6 +2952,14 @@
       "fecha": "2026-12-04",
       "firma_evidencias": "214435491298c2e0",
       "resumo": "Durante esta sessão, os formandos aprofundaram o estudo teórico e prático dos transistores, explorando a sua classificação estrutural através de esquemas explicativos e diagramas de tipologias. O trabalho prático centrou-se na montagem e teste de circuitos com transistores em configuração Darlington e transistores de efeito de campo, utilizando placas de ensaio breadboard, cabos de ligação e fontes de alimentação para acionar cargas sinalizadas por díodos LED. Esta atividade permitiu consolidar competências na implementação e validação de montagens eletrónicas de potência, correlacionando o comportamento dos semicondutores com a teoria estudada."
+    },
+    "Miguel Barbosa||UC03918 - Implementar circuitos de eletrónica de potência||Sessão 07-12-2026": {
+      "formador": "Miguel Barbosa",
+      "uc": "UC03918 - Implementar circuitos de eletrónica de potência",
+      "sessao": "Sessão 07-12-2026",
+      "fecha": "2026-12-07",
+      "firma_evidencias": "2e81c479088d3f78",
+      "resumo": "Sem resumo disponível."
     },
     "Miguel Barbosa||UC03918 - Implementar circuitos de eletrónica de potência||Sessão 10-11-2026": {
       "formador": "Miguel Barbosa",
