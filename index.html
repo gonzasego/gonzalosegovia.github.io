@@ -460,7 +460,8 @@
     header.perfil {
       position: relative;
       display: grid;
-      grid-template-columns: 108px minmax(0, 1fr) 220px;
+      /* 👈 CAMBIO: 220px en la primera columna para igualar el ancho de perfil-status */
+      grid-template-columns: 220px minmax(0, 1fr) 220px;
       grid-template-areas:
         "avatar info status"
         "avatar actions status";
@@ -498,10 +499,15 @@
       background: radial-gradient(circle, rgba(14,165,233,.22), transparent 68%);
       pointer-events: none;
     }
+    /* Avatar: mismo ancho que perfil-status y estirado a toda la altura */
     .avatar {
       grid-area: avatar;
       position: relative;
-      width: 108px; height: 108px; border-radius: 28px;
+      width: 100%;
+      height: 100%;
+      min-height: 180px;
+      align-self: stretch;
+      border-radius: 24px;
       overflow: hidden;
       display: flex; align-items: center; justify-content: center;
       border: 3px solid rgba(125,211,252,.38);
@@ -509,7 +515,7 @@
       box-shadow: 0 0 0 8px rgba(56,189,248,.07), 0 18px 35px rgba(0,0,0,.3);
       z-index: 1;
     }
-    .avatar-fallback { font-size: 2rem; font-weight: 700; color: #fff; letter-spacing: 0.02em; }
+    .avatar-fallback { font-size: 2.8rem; font-weight: 700; color: #fff; letter-spacing: 0.02em; }
     .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
 
     .perfil-info { grid-area: info; min-width: 0; z-index: 1; }
@@ -587,7 +593,8 @@
 
     @media (max-width: 900px) {
       header.perfil {
-        grid-template-columns: 90px minmax(0,1fr);
+        /* 👈 CAMBIO: 160px para mantener proporción en tablet */
+        grid-template-columns: 160px minmax(0,1fr);
         grid-template-areas:
           "actions actions"
           "avatar info"
@@ -595,7 +602,12 @@
         gap: 18px 20px;
         padding: 24px 27px;
       }
-      .avatar { width: 90px; height: 90px; border-radius: 24px; }
+      .avatar {
+        width: 100%;
+        height: 100%;
+        min-height: 150px; /* 👈 CAMBIO */
+        border-radius: 22px;
+      }
       .perfil-status { min-height: auto; }
       .status-value br { display: none; }
       .status-value { font-size: 1.15rem; }
@@ -604,7 +616,15 @@
     @media (max-width: 560px) {
       header.perfil { display: flex; flex-direction: column; align-items: stretch; padding: 20px; gap: 16px; }
       .header-actions { order: -1; justify-content: center; }
-      .avatar { width: 82px; height: 82px; align-self: center; }
+      .avatar {
+        /* 👈 CAMBIO: 140x140 más grande y llamativo en móvil */
+        width: 140px;
+        height: 140px;
+        min-height: 0;
+        align-self: center;
+        border-radius: 26px;
+      }
+      .avatar-fallback { font-size: 2.2rem; }
       .perfil-info { text-align: center; }
       .perfil-badges, .perfil-info .cargo { justify-content: center; }
       .perfil-info h1 { font-size: 2rem; }
