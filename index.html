@@ -586,6 +586,18 @@
       background: rgba(56,189,248,.1); border-color: rgba(56,189,248,.25);
       color: #bfeaff; border-radius: 11px;
     }
+    /* Acesso destacado ao perfil profissional */
+    header.perfil .btn-profissional {
+      background: linear-gradient(135deg, rgba(14,165,233,.28), rgba(34,197,94,.12));
+      border-color: rgba(56,189,248,.55);
+      color: #e0f2fe;
+      font-weight: 700;
+    }
+    header.perfil .btn-profissional:hover {
+      background: rgba(14,165,233,.32);
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
     header.perfil button { background: rgba(255,255,255,.04); border-color: rgba(148,163,184,.2); color: #d7e4f2; }
     body.light header.perfil {
       background: linear-gradient(115deg, #10243b 0%, #17324e 62%, #124052 100%);
@@ -643,6 +655,19 @@
             <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
           </svg>
           Ver Repositório
+        </a>
+        <a
+          class="btn-link btn-profissional"
+          href="https://gonzasego.github.io/perfilprofesional.github.io/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Ver perfil profissional de Gonzalo Segovia"
+        >
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M5 21a7 7 0 0 1 14 0"></path>
+          </svg>
+          Ver Perfil Profissional
         </a>
         <button id="themeToggle" type="button">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
