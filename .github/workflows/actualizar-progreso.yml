@@ -1,60 +1,54 @@
-name: Actualizar Evidencias Formacao IEFP
+name: Atualizar Progresso com Gemini e Groq
 
 on:
   push:
-    branches:
-      - main
+    branches: [ main ]
     paths:
-      - "Formacao_IEFP/**"
-      - "analizar_archivos.py"
-      - ".github/workflows/**"
+      - 'Formacao_IEFP/**'
+      - 'scripts/analizar_archivos.py'
+      - '.github/workflows/**'
   workflow_dispatch:
-
-concurrency:
-  group: actualizar-formacion-iefp
-  cancel-in-progress: false
 
 permissions:
   contents: write
 
 jobs:
-  analizar-evidencias:
+  analizar-archivos:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Descargar repositorio
+      - name: Checkout do repositório
         uses: actions/checkout@v4
         with:
-          fetch-depth: 1
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Configurar Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
-          cache: "pip"
+          python-version: '3.11'
 
-      - name: Instalar dependencias
+      - name: Instalar dependências
         run: |
           python -m pip install --upgrade pip
-          pip install google-genai groq pillow pypdf python-docx python-pptx openpyxl
+          pip install google-genai groq pypdf python-docx python-pptx Pillow
 
-      - name: Ejecutar análisis de evidencias
+      - name: Executar análise
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           PYTHONUNBUFFERED: "1"
-        run: |
-          python analizar_archivos.py
+        run: python scripts/analizar_archivos.py
 
-      - name: Verificar y publicar cambios en datos.json
+      - name: Commit e push do datos.json atualizado
         run: |
           if git diff --quiet datos.json; then
-            echo "Sin cambios en datos.json; no se realiza commit."
-            exit 0
+            echo "Sem alterações em datos.json."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add datos.json
+            git commit -m "chore: atualizar registo de progresso por UC [skip ci]"
+            git pull --rebase origin main
+            git push origin main
           fi
-
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add datos.json
-          git commit -m "chore: actualizar datos.json [skip ci]"
-          git push
