@@ -1,6 +1,0 @@
-google-genai
-groq
-pypdf
-python-docx
-python-pptx
-Pillow
