@@ -1,0 +1,8 @@
+google-genai
+groq
+pypdf
+python-docx
+python-pptx
+openpyxl
+Pillow
+pillow-heif>=0.18
