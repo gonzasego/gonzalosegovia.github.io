@@ -1,51 +1,77 @@
-name: Atualizar Progresso com Gemini e Groq
+name: Atualizar Diário de Aprendizagem
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
     paths:
-      - 'Formacao_IEFP/**'
+      - "Formacao_IEFP/**"
+      - "scripts/**"
+      - "requirements.txt"
+      - ".github/workflows/actualizar-progreso.yml"
   workflow_dispatch:
 
 permissions:
   contents: write
 
-jobs:
-  analizar-archivos:
-    runs-on: ubuntu-latest
+concurrency:
+  group: diario-progresso-${{ github.ref }}
+  cancel-in-progress: false
 
+jobs:
+  analisar:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      - name: Checkout do repositório
-        uses: actions/checkout@v7
+      - name: Obter repositório
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Configurar Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
 
       - name: Instalar dependências
         run: |
           python -m pip install --upgrade pip
-          pip install google-genai groq pypdf python-docx python-pptx Pillow openpyxl
+          pip install -r requirements.txt
 
-      - name: Executar análise
+      - name: Gerar miniaturas WebP
+        run: python scripts/gerar_miniaturas.py
+
+      - name: Analisar evidências e atualizar dados
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          PYTHONUNBUFFERED: "1"
         run: python scripts/analizar_archivos.py
 
-      - name: Commit e push do datos.json atualizado
+      - name: Atualizar versão de cache
         run: |
-          if git diff --quiet datos.json; then
-            echo "Sem alterações em datos.json."
-          else
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add datos.json
-            git commit -m "chore: atualizar registo de progresso por UC [skip ci]"
-            git pull --rebase origin main
-            git push origin main
+          python - <<'PY'
+          import hashlib
+          from pathlib import Path
+          dados = Path("datos.json").read_bytes()
+          versao = hashlib.sha256(dados).hexdigest()[:16]
+          Path("version.txt").write_text(versao + "\n", encoding="utf-8")
+          PY
+
+      - name: Publicar alterações geradas
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add datos.json version.txt
+          if [ -d assets/miniaturas ] && find assets/miniaturas -type f -print -quit | grep -q .; then
+            git add -A assets/miniaturas
           fi
+          if git diff --cached --quiet; then
+            echo "Sem alterações para publicar."
+            exit 0
+          fi
+          git commit -m "chore: atualizar diário e miniaturas [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main
