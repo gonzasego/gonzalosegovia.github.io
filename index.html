@@ -747,6 +747,16 @@
 
       h1, h2, h3 { font-family: "Manrope", "DM Sans", sans-serif; letter-spacing: -0.5px; }
     @media (prefers-reduced-motion: no-preference){ body{animation:diaryRise .5s ease both} @keyframes diaryRise{from{opacity:0}to{opacity:1}} }
+  
+    /* Maqueta aprobada: acento ambar, chips y tarjetas */
+    .progresso-barra{background:linear-gradient(90deg,#087eb5,#f5b301)!important}
+    .progresso-atual{color:#f5b301}
+    .badge{border-color:rgba(245,179,1,.5)!important;color:#ffd34d!important}
+    body.light .badge{color:#8a5f00!important}
+    .uc-progresso-barra-processo{background:linear-gradient(90deg,#087eb5,#f5b301)!important}
+    .uc-progresso-barra-100{background:#29b77a!important}
+    button.chip,.filtro-btn,.filter-btn{border-radius:99px!important}
+    #langToggle{font-weight:800}
   </style>
 </head>
 <body>
@@ -772,6 +782,7 @@
           </svg>
           Ver Perfil Profissional
         </a>
+        <button id="langToggle" type="button" aria-label="Cambiar idioma / Mudar idioma"><span>ES</span></button>
         <button id="themeToggle" type="button">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="5"></circle>
@@ -1794,5 +1805,39 @@
       cargarDatos();
     });
   </script>
+
+<script>
+(function(){
+  var dict={
+    "Ver Repositório":"Ver Repositorio","Ver Perfil Profissional":"Ver Perfil Profesional",
+    "Modo Claro":"Modo Claro","Modo Escuro":"Modo Oscuro",
+    "IEFP · Técnico de Instalações Elétricas":"IEFP · Técnico de Instalaciones Eléctricas",
+    "Técnico de Instalações Elétricas · Percurso de aprendizagem":"Técnico de Instalaciones Eléctricas · Trayectoria de aprendizaje",
+    "Um registo organizado da evolução técnica, das sessões de aprendizagem e das evidências práticas desenvolvidas ao longo do percurso no IEFP.":"Un registro organizado de la evolución técnica, las sesiones de aprendizaje y las evidencias prácticas desarrolladas durante la formación en el IEFP.",
+    "PERCURSO EM CURSO":"FORMACIÓN EN CURSO","Percurso técnico":"Trayectoria técnica",
+    "Aprendizagem aplicada":"Aprendizaje aplicado","Registo de evolução técnica":"Registro de evolución técnica",
+    "Evolução das Competências":"Evolución de las Competencias",
+    "Diário de Aprendizagem":"Diario de Aprendizaje","Explorar por Tipo de Evidência":"Explorar por Tipo de Evidencia",
+    "Filtrar por Formador, UC e Dia":"Filtrar por Formador, UC y Día"
+  };
+  var inv={}; Object.keys(dict).forEach(function(k){inv[dict[k]]=k});
+  var lang=localStorage.getItem('diario-lang')||'pt';
+  function apply(){
+    var map=lang==='es'?dict:inv;
+    document.querySelectorAll('body *').forEach(function(el){
+      el.childNodes.forEach(function(n){
+        if(n.nodeType===3){var t=n.textContent.trim(); if(map[t]) n.textContent=n.textContent.replace(t,map[t]);}
+      });
+    });
+    document.documentElement.lang=lang==='es'?'es':'pt-PT';
+    var b=document.getElementById('langToggle'); if(b) b.querySelector('span').textContent=lang==='es'?'PT':'ES';
+  }
+  document.addEventListener('DOMContentLoaded',function(){
+    apply();
+    var b=document.getElementById('langToggle');
+    if(b) b.addEventListener('click',function(){lang=lang==='es'?'pt':'es';localStorage.setItem('diario-lang',lang);apply();});
+  });
+})();
+</script>
 </body>
 </html>
