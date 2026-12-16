@@ -1880,7 +1880,7 @@
       var d=(document.getElementById('progressoDetalhe')||{}).textContent||'';
       document.getElementById('ringSub').textContent=d;
     }
-    upd(); new MutationObserver(upd).observe(sec,{childList:true,subtree:true,characterData:true});
+    upd(); var last=''; setInterval(function(){var t=(document.getElementById('progressoAtual')||{}).textContent||''; if(t!==last){last=t;upd();}},800);
   }
   // evidencias recientes desde datos.json
   function recientes(){
