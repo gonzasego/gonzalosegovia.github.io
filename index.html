@@ -757,9 +757,31 @@
     .uc-progresso-barra-100{background:#29b77a!important}
     button.chip,.filtro-btn,.filter-btn{border-radius:99px!important}
     #langToggle{font-weight:800}
+  
+    /* Maqueta: selector arriba, anillo, evidencias recientes, filtros chip */
+    #langBar{position:fixed;top:0;left:0;right:0;z-index:999;display:flex;justify-content:flex-end;gap:6px;padding:8px 14px;background:rgba(10,20,36,.92);backdrop-filter:blur(10px)}
+    #langBar button{font-weight:800;font-size:12px;padding:6px 14px;border-radius:99px;border:1px solid rgba(174,205,231,.35);background:transparent;color:#c6d2e0;cursor:pointer}
+    #langBar button.on{background:#f5b301;color:#231a00;border-color:#f5b301}
+    body{padding-top:46px}
+    #langToggle{display:none}
+    .ring-wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+    .ring{width:128px;height:128px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:0 0 auto;background:conic-gradient(#f5b301 0%,#24334d 0%)}
+    .ring-in{width:100px;height:100px;border-radius:50%;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center}
+    .ring-in b{font-size:24px}.ring-in span{font-size:10px;color:var(--muted)}
+    .filtro-card{border-radius:99px!important;padding:10px 16px!important}
+    .filtro-card.activa,.filtro-card.active{background:#f5b301!important;color:#231a00!important;border-color:#f5b301!important}
+    .recientes{margin:26px 0}
+    .rec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+    .rec-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+    .rec-card img{width:100%;height:150px;object-fit:cover;display:block;background:#142640}
+    .rec-body{padding:14px}.rec-body h3{font-size:14px;line-height:1.4}
+    .rec-body p{font-size:12px;color:var(--muted);margin-top:5px}
+    .rec-tag{font-size:11px;font-weight:700;background:rgba(245,179,1,.16);color:#ffd34d;border:1px solid rgba(245,179,1,.45);padding:2px 8px;border-radius:99px;display:inline-block;margin-top:9px}
+    body.light .rec-tag{color:#8a5f00}
   </style>
 </head>
 <body>
+  <div id="langBar"><button type="button" data-lang="pt">PT</button><button type="button" data-lang="es">ES</button></div>
   <div class="container">
     <header class="perfil">
       <div class="header-actions">
@@ -858,6 +880,7 @@
       <div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div>
       <div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div>
     </section>
+    <section class="recientes" id="evidenciasRecientes"><h2>⚡ Evidências recentes</h2><div class="rec-grid" id="recGrid"></div></section>
     <section class="metricas-uc" id="metricasUC" aria-label="Estado das unidades de competência"></section>
 
     <section class="seccion" id="diarioSecao">
@@ -1837,6 +1860,54 @@
     var b=document.getElementById('langToggle');
     if(b) b.addEventListener('click',function(){lang=lang==='es'?'pt':'es';localStorage.setItem('diario-lang',lang);apply();});
   });
+})();
+</script>
+
+<script>
+(function(){
+  // anillo de progreso junto a la barra existente
+  function ring(){
+    var sec=document.querySelector('.progresso-geral'); if(!sec||document.getElementById('ringPct'))return;
+    var wrap=document.createElement('div'); wrap.className='ring-wrap';
+    wrap.innerHTML='<div class="ring" id="ringEl"><div class="ring-in"><b id="ringPct">–</b><span id="ringSub">UCs</span></div></div>';
+    sec.appendChild(wrap);
+    function upd(){
+      var t=(document.getElementById('progressoAtual')||{}).textContent||'';
+      var m=t.replace(',','.').match(/[\d.]+/); if(!m)return;
+      var p=parseFloat(m[0]);
+      document.getElementById('ringEl').style.background='conic-gradient(#f5b301 '+p+'%,#24334d 0%)';
+      document.getElementById('ringPct').textContent=t.trim();
+      var d=(document.getElementById('progressoDetalhe')||{}).textContent||'';
+      document.getElementById('ringSub').textContent=d;
+    }
+    upd(); new MutationObserver(upd).observe(sec,{childList:true,subtree:true,characterData:true});
+  }
+  // evidencias recientes desde datos.json
+  function recientes(){
+    fetch('datos.json').then(function(r){return r.json()}).then(function(d){
+      var ent=(d.entradas||[]).slice().sort(function(a,b){return (b.fecha||'').localeCompare(a.fecha||'')}).slice(0,6);
+      var g=document.getElementById('recGrid'); if(!g)return;
+      g.innerHTML=ent.map(function(e){
+        var img=e.miniatura?'<img loading="lazy" src="'+encodeURI(e.miniatura)+'" alt="">':'';
+        return '<article class="rec-card">'+img+'<div class="rec-body"><h3>'+e.uc+'</h3><p>'+e.sessao+' · '+e.formador+'</p><span class="rec-tag">'+(e.estado_uc==='concluida'?'Concluída':e.estado_uc==='em_processo'?'Em processo':'Evidência')+'</span></div></article>';
+      }).join('');
+    }).catch(function(){});
+  }
+  // selector de idioma arriba
+  function langBar(){
+    var cur=localStorage.getItem('diario-lang')||'pt';
+    document.querySelectorAll('#langBar button').forEach(function(b){
+      b.classList.toggle('on',b.dataset.lang===cur);
+      b.addEventListener('click',function(){
+        if(b.dataset.lang===cur)return;
+        localStorage.setItem('diario-lang',b.dataset.lang);
+        var old=document.getElementById('langToggle'); if(old)old.click(); else location.reload();
+        document.querySelectorAll('#langBar button').forEach(function(x){x.classList.toggle('on',x===b)});
+        cur=b.dataset.lang;
+      });
+    });
+  }
+  document.addEventListener('DOMContentLoaded',function(){ring();recientes();langBar();});
 })();
 </script>
 </body>
