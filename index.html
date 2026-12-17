@@ -741,6 +741,135 @@
       *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
     }
 
+    /* =========================================
+       NUEVA CABECERA, NAVEGACIÓN, RUEDA Y GALERÍA
+       ========================================= */
+    .diario-intro { margin: 24px 0 12px; }
+    .diario-intro h2 {
+      color: #eab308; font-size: 1.05rem; font-weight: 800; letter-spacing: 0.13em;
+    }
+    .diario-nav {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-bottom: 24px;
+    }
+    .diario-nav button {
+      border: 1px solid var(--border); border-radius: 999px; padding: 9px 16px;
+      background: transparent; color: var(--text); font-size: 0.83rem;
+      transition: background .25s ease, border-color .25s ease, color .25s ease;
+    }
+    .diario-nav button:hover, .diario-nav button.ativo {
+      background: #eab308; border-color: #eab308; color: #111827;
+    }
+    .diario-nav-separador { width: 1px; height: 28px; background: var(--border); margin: 0 5px; }
+
+    .resumo-percurso {
+      display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(220px, .65fr);
+      gap: 18px; margin: 20px 0 32px; align-items: stretch;
+    }
+    .resumo-coluna { min-width: 0; display: flex; flex-direction: column; }
+    .resumo-coluna .stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px;
+    }
+    .resumo-coluna .stat { padding: 12px 14px; min-height: 76px; }
+    .resumo-coluna .metricas-uc {
+      display: grid; grid-template-columns: 1fr; gap: 8px; margin: 0; flex: 1; align-content: stretch;
+    }
+    .resumo-coluna .metrica-uc {
+      display: grid; grid-template-columns: 12px minmax(0, 1fr) auto auto;
+      align-items: center; gap: 10px; padding: 10px 13px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; box-shadow: none;
+    }
+    .metrica-ponto { width: 11px; height: 11px; border-radius: 50%; }
+    .metrica-ponto.concluida { background: #22c55e; }
+    .metrica-ponto.processo { background: #eab308; }
+    .metrica-ponto.pendente { background: #94a3b8; }
+    .metrica-nome { font-size: .84rem; color: var(--text); }
+    .resumo-coluna .metrica-uc-num { font-size: 1rem; margin: 0; display: inline; }
+    .metrica-percentagem { font-size: .78rem; color: var(--muted); min-width: 44px; text-align: right; }
+
+    .resumo-percurso .progresso-geral {
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      gap: 20px; padding: 22px; margin-bottom: 0;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+    }
+    .progresso-geral h2 { font-size: 1.05rem; font-weight: 750; }
+    .progresso-circular {
+      --progresso: 0%;
+      width: 190px; max-width: 100%; aspect-ratio: 1; border-radius: 50%;
+      display: grid; place-items: center; position: relative;
+      background: conic-gradient(#eab308 0 var(--progresso), var(--surface-2) var(--progresso) 100%);
+    }
+    .progresso-circular::before {
+      content: ""; position: absolute; inset: 13px; border-radius: 50%; background: var(--surface);
+    }
+    .progresso-centro {
+      position: relative; z-index: 1; display: flex; flex-direction: column;
+      align-items: center; text-align: center; padding: 0 18px;
+    }
+    .progresso-centro strong { font-size: 2rem; line-height: 1.2; font-weight: 850; }
+    .progresso-centro span { font-size: .8rem; color: var(--muted); }
+
+    .galeria-recentes {
+      margin: 28px 0; padding: 16px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+    }
+    .galeria-recentes[hidden] { display: none; }
+    .galeria-cabecalho {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 13px;
+    }
+    .galeria-cabecalho h2 { font-size: 1rem; font-weight: 750; }
+    .galeria-controles { display: flex; gap: 6px; }
+    .galeria-controles button {
+      width: 32px; height: 32px; padding: 0; justify-content: center;
+      border-radius: 50%; font-size: 1.2rem; line-height: 1;
+    }
+    .galeria-viewport {
+      overflow-x: auto; overflow-y: hidden; scroll-behavior: smooth;
+      scroll-snap-type: x mandatory; scrollbar-width: thin;
+      scrollbar-color: var(--accent) transparent; padding-bottom: 6px;
+    }
+    .galeria-lista { display: flex; width: max-content; gap: 10px; padding: 3px; }
+    .galeria-thumb {
+      position: relative; flex: 0 0 132px; width: 132px; height: 92px; padding: 0;
+      overflow: hidden; border-radius: 10px; border: 1px solid var(--border);
+      scroll-snap-align: start; animation: galeriaEntrada .55s ease both; background: var(--surface-2);
+    }
+    .galeria-thumb img {
+      display: block; width: 100%; height: 100%; object-fit: cover;
+      transition: transform .5s ease, opacity .5s ease;
+    }
+    .galeria-thumb:hover img { transform: scale(1.06); opacity: .85; }
+    .galeria-thumb span {
+      position: absolute; bottom: 0; left: 0; right: 0; padding: 10px 7px 5px;
+      color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.8));
+      font-size: .65rem; text-align: left; text-transform: capitalize;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    @keyframes galeriaEntrada {
+      from { opacity: 0; transform: translateY(7px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .lista-mais-wrap { display: flex; justify-content: center; margin-top: 18px; }
+    .btn-mostrar-mais { border-radius: 999px; padding: 10px 22px; }
+
+    @media (max-width: 800px) {
+      .resumo-percurso { grid-template-columns: 1fr; }
+      .progresso-circular { width: 165px; }
+    }
+    @media (max-width: 560px) {
+      .diario-nav { gap: 6px; }
+      .diario-nav button { padding: 8px 11px; font-size: .75rem; }
+      .diario-nav-separador { display: none; }
+      .resumo-coluna .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .resumo-coluna .stat { padding: 10px; gap: 8px; }
+      .resumo-coluna .stat-ico { width: 34px; height: 34px; }
+      .resumo-coluna .metrica-uc { grid-template-columns: 11px minmax(0, 1fr) auto auto; padding: 9px; gap: 7px; }
+      .metrica-nome { font-size: .76rem; }
+      .galeria-thumb { flex-basis: 110px; width: 110px; height: 78px; }
+      .galeria-recentes { padding: 12px; }
+    }
+
   </style>
 </head>
 <body>
@@ -812,37 +941,50 @@
       </aside>
     </header>
 
-    <section class="progresso-geral" aria-label="Evolução das unidades de competência">
-      <div class="progresso-topo">
-        <span class="progresso-titulo">
-          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="18" y1="20" x2="18" y2="10"></line>
-            <line x1="12" y1="20" x2="12" y2="4"></line>
-            <line x1="6" y1="20" x2="6" y2="14"></line>
-          </svg>
-          Evolução das Competências
-        </span>
-        <span class="progresso-atual" id="progressoAtual">0%</span>
+    <!-- TÍTULO DEL DIARIO -->
+    <section class="diario-intro">
+      <h2>DIÁRIO DE APRENDIZAGEM · IEFP</h2>
+    </section>
+
+    <!-- NAVEGACIÓN INTEGRADA -->
+    <nav class="diario-nav" id="diarioFiltros" aria-label="Navegação do diário">
+      <button type="button" data-vista="todas" class="ativo">Todas</button>
+      <button type="button" data-vista="formador">Por formador</button>
+      <button type="button" data-vista="uc">Por UC</button>
+      <button type="button" data-vista="dia">Por dia</button>
+      <button type="button" data-vista="concluidas">Só concluídas</button>
+      <span class="diario-nav-separador" aria-hidden="true"></span>
+      <button type="button" data-tipo="imagem">Imagens</button>
+      <button type="button" data-tipo="video">Vídeos</button>
+      <button type="button" data-tipo="documento">Documentos</button>
+    </nav>
+
+    <!-- INDICADORES Y RUEDA DE PROGRESO -->
+    <section class="resumo-percurso">
+      <div class="resumo-coluna">
+        <section class="stats" id="stats" aria-label="Indicadores do percurso">
+          <div class="skeleton" aria-hidden="true"></div>
+          <div class="skeleton" aria-hidden="true"></div>
+          <div class="skeleton" aria-hidden="true"></div>
+          <div class="skeleton" aria-hidden="true"></div>
+        </section>
+        <section class="metricas-uc" id="metricasUC" aria-label="Estado das unidades de competência"></section>
       </div>
-      <div class="progresso-detalhe" id="progressoDetalhe">0 de 0 UCs concluídas</div>
-      <div class="progresso-linha">
-        <span class="progresso-extremo">0%</span>
-        <div class="progresso-pista" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressoAria">
-          <div class="progresso-barra" id="progressoBarra"></div>
-          <span class="progresso-marco" style="left:25%" aria-hidden="true"></span>
-          <span class="progresso-marco" style="left:50%" aria-hidden="true"></span>
-          <span class="progresso-marco" style="left:75%" aria-hidden="true"></span>
+
+      <section class="progresso-geral" aria-label="Progresso geral">
+        <h2>Progresso geral</h2>
+        <div class="progresso-circular" id="progressoAria" role="progressbar"
+             aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
+             aria-label="Percentagem de UCs concluídas">
+          <div class="progresso-centro">
+            <strong id="progressoAtual">0%</strong>
+            <span id="progressoDetalhe">0 de 0 UCs concluídas</span>
+          </div>
         </div>
-        <span class="progresso-extremo">100%</span>
-      </div>
+      </section>
     </section>
 
-    <section class="stats" id="stats" aria-label="Indicadores do percurso">
-      <div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div>
-      <div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div>
-    </section>
-    <section class="metricas-uc" id="metricasUC" aria-label="Estado das unidades de competência"></section>
-
+    <!-- CONTENIDO DEL DIARIO -->
     <section class="seccion" id="diarioSecao">
       <div class="seccion-header">
         <div class="seccion-titulo-wrap">
@@ -861,17 +1003,18 @@
       <div id="diarioContenido"><div class="skeleton" aria-hidden="true"></div></div>
     </section>
 
-    <section class="seccion" id="categoriasSecao">
-      <div class="seccion-header">
-        <h2 class="seccion-titulo">
-          <svg class="ico ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
-          </svg>
-          Explorar por Tipo de Evidência
-        </h2>
-        <span class="seccion-count">Filtrar por Formador, UC e Dia</span>
+    <!-- ÚLTIMOS TRABAJOS: GALERÍA COMPACTA -->
+    <section class="galeria-recentes" id="galeriaRecentes" hidden>
+      <div class="galeria-cabecalho">
+        <h2>Últimos trabalhos realizados</h2>
+        <div class="galeria-controles">
+          <button type="button" id="galeriaAnterior" aria-label="Fotografias anteriores">‹</button>
+          <button type="button" id="galeriaProxima" aria-label="Fotografias seguintes">›</button>
+        </div>
       </div>
-      <div class="filtro-grid" id="categoriasGrid"></div>
+      <div class="galeria-viewport" id="galeriaViewport">
+        <div class="galeria-lista" id="galeriaTrabalhos"></div>
+      </div>
     </section>
 
     <dialog class="imagem-dialog" id="imagemDialog" aria-label="Visualização ampliada da evidência">
@@ -933,9 +1076,11 @@
       estado_ucs: {},
       orden_ucs_formador: {},
       catalogo_ucs: [],
-      resumos_diarios: {}
+      resumos_diarios: {},
+      galeria_trabalhos: []
     };
-    let navState = { formador: null, uc: null, sesion: null, tipo: null };
+    let navState = { formador: null, uc: null, sesion: null, tipo: null, vista: "todas" };
+    const EVIDENCIAS_POR_PAGINA = 24;
 
     const CATEGORIAS = [
       { id: "imagem", label: "Imagens", sub: "Fotografias e capturas de montagem" },
@@ -1181,28 +1326,20 @@
       const concluidasUCs = catalogo.filter(item => item.estado === "concluida").length;
       const pct = totalUCs > 0 ? (concluidasUCs / totalUCs) * 100 : 0;
 
-      const barra = document.getElementById("progressoBarra");
+      const roda = document.getElementById("progressoAria");
       const atual = document.getElementById("progressoAtual");
       const detalhe = document.getElementById("progressoDetalhe");
-      const aria = document.getElementById("progressoAria");
 
-      if (barra) barra.style.width = `${pct.toFixed(2)}%`;
+      if (roda) {
+        roda.style.setProperty("--progresso", `${pct.toFixed(2)}%`);
+        roda.setAttribute("aria-valuenow", Math.round(pct));
+      }
       if (atual) atual.textContent = `${pct.toFixed(1).replace(".", ",")}%`;
       if (detalhe) {
         detalhe.textContent = `${concluidasUCs} de ${totalUCs} ${totalUCs === 1 ? "UC concluída" : "UCs concluídas"}`;
       }
-      if (aria) aria.setAttribute("aria-valuenow", Math.round(pct));
     }
 
-    function seleccionarCategoria(tipoId) {
-      if (navState.tipo === tipoId) {
-        navState = { formador: null, uc: null, sesion: null, tipo: null };
-      } else {
-        navState = { formador: null, uc: null, sesion: null, tipo: tipoId };
-      }
-      renderTodo();
-      document.getElementById("diarioSecao").scrollIntoView({ behavior: "smooth", block: "start" });
-    }
 
     function renderMetricasUC() {
       const catalogo = getCatalogoCompleto();
@@ -1213,15 +1350,17 @@
       const itens = [
         { label: "UCs concluídas", valor: concluidas, pct: total ? concluidas / total * 100 : 0, cor: "concluida" },
         { label: "UCs em processo", valor: processo, pct: total ? processo / total * 100 : 0, cor: "processo" },
-        { label: "Por iniciar", valor: pendentes, pct: total ? pendentes / total * 100 : 0, cor: "pendente" }
+        { label: "UCs por iniciar", valor: pendentes, pct: total ? pendentes / total * 100 : 0, cor: "pendente" }
       ];
       const el = document.getElementById("metricasUC");
       if (!el) return;
-      el.innerHTML = itens.map(x => `<article class="metrica-uc">
-        <div class="metrica-uc-top"><span>${x.label}</span><span>${x.pct.toFixed(0).replace(".", ",")}%</span></div>
-        <strong class="metrica-uc-num" data-count="${x.valor}">${x.valor}</strong>
-        <div class="metrica-uc-track" role="progressbar" aria-label="${x.label}" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${x.valor}"><span style="width:${x.pct}%"></span></div>
-      </article>`).join("");
+      el.innerHTML = itens.map(x => `
+        <div class="metrica-uc">
+          <span class="metrica-ponto ${x.cor}" aria-hidden="true"></span>
+          <span class="metrica-nome">${x.label}</span>
+          <strong class="metrica-uc-num" data-count="${x.valor}">${x.valor}</strong>
+          <span class="metrica-percentagem">${x.pct.toFixed(1).replace(".", ",")}%</span>
+        </div>`).join("");
     }
 
     function renderStats() {
@@ -1260,32 +1399,6 @@
       `;
     }
 
-    function renderCategorias() {
-      const grid = document.getElementById("categoriasGrid");
-      const conteos = { imagem: 0, video: 0, documento: 0 };
-      datosGlobal.entradas.forEach(item => {
-        const cat = normalizarCategoria(item);
-        conteos[cat] = (conteos[cat] || 0) + 1;
-      });
-
-      grid.innerHTML = CATEGORIAS.map(cat => {
-        const activa = navState.tipo === cat.id;
-        return `
-          <button type="button" class="filtro-card ${activa ? "ativo" : ""}" data-tipo="${escapeHtml(cat.id)}">
-            <div class="filtro-topo">
-              <div class="filtro-valor">${conteos[cat.id] || 0}</div>
-              <div class="filtro-ico">${ICONOS_SVG[cat.id] || ""}</div>
-            </div>
-            <div class="filtro-label">${escapeHtml(cat.label)}</div>
-            <div class="filtro-sub">${escapeHtml(cat.sub)}</div>
-          </button>
-        `;
-      }).join("");
-
-      grid.querySelectorAll(".filtro-card").forEach(btn => {
-        btn.addEventListener("click", () => seleccionarCategoria(btn.dataset.tipo));
-      });
-    }
 
     function renderFiltroActivo() {
       const wrap = document.getElementById("filtroActivoWrap");
@@ -1299,13 +1412,17 @@
         <button type="button" class="btn-limpiar-filtro" id="btnLimpiarFiltro">Mostrar tudo</button>
       `;
       document.getElementById("btnLimpiarFiltro").addEventListener("click", () => {
-        navState = { formador: null, uc: null, sesion: null, tipo: null };
+        navState.tipo = null;
         renderTodo();
       });
     }
 
     function renderBreadcrumbs() {
       const cont = document.getElementById("breadcrumbs");
+      if (navState.vista !== "formador") {
+        cont.innerHTML = "";
+        return;
+      }
       const partes = [];
 
       if (navState.tipo) {
@@ -1488,12 +1605,216 @@
       `;
     }
 
+    function atualizarNavegacaoDiario() {
+      document.querySelectorAll("#diarioFiltros button").forEach(btn => {
+        let ativo = false;
+        if (btn.dataset.vista) ativo = navState.vista === btn.dataset.vista && !navState.tipo;
+        if (btn.dataset.tipo) ativo = navState.tipo === btn.dataset.tipo;
+        btn.classList.toggle("ativo", ativo);
+        btn.setAttribute("aria-pressed", ativo ? "true" : "false");
+      });
+    }
+
+    function prepararNavegacaoDiario() {
+      const nav = document.getElementById("diarioFiltros");
+      if (!nav) return;
+      nav.addEventListener("click", e => {
+        const btn = e.target.closest("button");
+        if (!btn) return;
+        if (btn.dataset.tipo) {
+          const tipo = btn.dataset.tipo;
+          navState = {
+            formador: null, uc: null, sesion: null,
+            tipo: navState.tipo === tipo ? null : tipo,
+            vista: "todas"
+          };
+        } else if (btn.dataset.vista) {
+          navState = {
+            formador: null, uc: null, sesion: null, tipo: null,
+            vista: btn.dataset.vista
+          };
+        } else {
+          return;
+        }
+        renderTodo();
+      });
+    }
+
+    function ordenarEvidenciasRecentes(itens) {
+      return itens.slice().sort((a, b) =>
+        (b.fecha || "").localeCompare(a.fecha || "") ||
+        (a.ruta || "").localeCompare(b.ruta || ""));
+    }
+
+    function renderListaEvidencias(evidencias, limite = EVIDENCIAS_POR_PAGINA) {
+      const cont = document.getElementById("diarioContenido");
+      const countEl = document.getElementById("diarioCount");
+      if (!cont) return;
+      const ordenadas = ordenarEvidenciasRecentes(evidencias);
+      if (countEl) {
+        countEl.textContent = `${ordenadas.length} ${ordenadas.length === 1 ? "evidência" : "evidências"}`;
+      }
+      if (!ordenadas.length) {
+        cont.innerHTML = `<div class="empty-state">Sem evidências disponíveis.</div>`;
+        return;
+      }
+      const visiveis = ordenadas.slice(0, limite);
+      cont.innerHTML = `
+        <div class="entradas-grid">
+          ${visiveis.map(item => {
+            const ruta = codificarRuta(item.ruta || "");
+            const ext = (item.archivo || "").split(".").pop().toUpperCase() || "DOC";
+            const cat = normalizarCategoria(item);
+            const tagPrincipal = ehMaterialGeral(item.uc)
+              ? "Material de Apoio"
+              : (extrairCodigoUC(item.uc) || (item.uc || "").split(" - ")[0]);
+            let mediaHtml = "";
+            if (cat === "imagem") {
+              const miniatura = item.miniatura ? codificarRuta(item.miniatura) : ruta;
+              mediaHtml = `<img src="${miniatura}" data-original="${ruta}" alt="Fotografia de evidência" loading="lazy" decoding="async" onerror="this.closest('.entrada-media').classList.add('media-falha');this.remove()" />`;
+            } else if (cat === "video") {
+              mediaHtml = `<video src="${ruta}" controls preload="metadata" playsinline></video>`;
+            } else {
+              mediaHtml = `<div class="doc-placeholder doc-${escapeHtml(ext.toLowerCase())}">${ICONOS_SVG.documento}<span class="doc-ext">${escapeHtml(ext.slice(0, 5))}</span></div>`;
+            }
+            return `
+              <article class="entrada-card">
+                <div class="entrada-media">${mediaHtml}</div>
+                <div class="entrada-body">
+                  <div class="entrada-meta">
+                    <span class="uc-tag">${escapeHtml(tagPrincipal)}</span>
+                    <span class="sesion-tag">${escapeHtml(item.sessao || "")}</span>
+                  </div>
+                  <div class="entrada-footer">
+                    <a class="btn-abrir" href="${ruta}" target="_blank" rel="noopener">${ICONOS_SVG.abrir}Abrir</a>
+                  </div>
+                </div>
+              </article>`;
+          }).join("")}
+        </div>
+        ${ordenadas.length > limite ? `
+          <div class="lista-mais-wrap">
+            <button type="button" class="btn-mostrar-mais" id="btnMostrarMais">
+              Mostrar mais (${ordenadas.length - limite} restantes)
+            </button>
+          </div>` : ""}`;
+      document.getElementById("btnMostrarMais")?.addEventListener("click", () => {
+        renderListaEvidencias(ordenadas, limite + EVIDENCIAS_POR_PAGINA);
+      });
+    }
+
+    function renderVistaGlobal(vista, cont, countEl) {
+      const itens = getEntradasFiltradas();
+
+      if (vista === "todas") {
+        renderListaEvidencias(itens);
+        return;
+      }
+
+      if (vista === "uc" || vista === "dia") {
+        const mapa = new Map();
+        itens.forEach(item => {
+          const chave = vista === "uc" ? (item.uc || "Sem UC") : (item.fecha || "Sem data");
+          if (!mapa.has(chave)) mapa.set(chave, []);
+          mapa.get(chave).push(item);
+        });
+        const grupos = Array.from(mapa.entries());
+        grupos.sort((a, b) => vista === "dia"
+          ? b[0].localeCompare(a[0])
+          : a[0].localeCompare(b[0]));
+        countEl.textContent = `${grupos.length} ${vista === "uc" ? "UCs" : "datas"}`;
+        if (!grupos.length) {
+          cont.innerHTML = `<div class="empty-state">Sem registos disponíveis.</div>`;
+          return;
+        }
+        cont.innerHTML = `
+          <div class="uc-grid">
+            ${grupos.map(([nome, evidencias], i) => `
+              <button type="button" class="uc-card vista-grupo" data-grupo="${i}">
+                <span class="uc-nombre">${escapeHtml(vista === "dia"
+                  ? (nome === "Sem data" ? nome : formatearFecha(nome))
+                  : nome)}</span>
+                <span class="uc-meta">${evidencias.length} ${evidencias.length === 1 ? "evidência" : "evidências"}</span>
+              </button>`).join("")}
+          </div>`;
+        cont.querySelectorAll("[data-grupo]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            renderListaEvidencias(grupos[Number(btn.dataset.grupo)][1]);
+          });
+        });
+        return;
+      }
+
+      if (vista === "concluidas") {
+        const ucs = getCatalogoCompleto().filter(item => item.estado === "concluida");
+        const grupos = ucs.map(uc => ({
+          ...uc,
+          evidencias: itens.filter(e => extrairCodigoUC(e.uc) === uc.codigo)
+        })).filter(uc => uc.evidencias.length > 0);
+        countEl.textContent = `${grupos.length} UCs concluídas`;
+        if (!grupos.length) {
+          cont.innerHTML = `<div class="empty-state">Sem UCs concluídas com evidências.</div>`;
+          return;
+        }
+        cont.innerHTML = `
+          <div class="uc-grid">
+            ${grupos.map((uc, i) => `
+              <button type="button" class="uc-card" data-concluida="${i}">
+                <span class="uc-nombre">${escapeHtml(uc.descricao)}</span>
+                <span class="uc-curta">${escapeHtml(uc.codigo)}</span>
+                <span class="uc-meta">${uc.evidencias.length} evidências</span>
+              </button>`).join("")}
+          </div>`;
+        cont.querySelectorAll("[data-concluida]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            renderListaEvidencias(grupos[Number(btn.dataset.concluida)].evidencias);
+          });
+        });
+      }
+    }
+
+    function renderGaleriaRecentes() {
+      const secao = document.getElementById("galeriaRecentes");
+      const galeria = document.getElementById("galeriaTrabalhos");
+      if (!secao || !galeria) return;
+      const trabalhos = (datosGlobal.galeria_trabalhos || [])
+        .slice()
+        .sort((a, b) => (b.fecha || "").localeCompare(a.fecha || "") ||
+                        (b.pontuacao || 0) - (a.pontuacao || 0))
+        .slice(0, 12);
+      if (!trabalhos.length) {
+        secao.hidden = true;
+        galeria.innerHTML = "";
+        return;
+      }
+      secao.hidden = false;
+      galeria.innerHTML = trabalhos.map(item => {
+        const miniatura = codificarRuta(item.miniatura || item.ruta);
+        const original = codificarRuta(item.ruta);
+        const descricao = item.descricao_visual || "Trabalho elétrico realizado na formação";
+        const etiqueta = (item.categoria_visual || "Trabalho elétrico").replaceAll("_", " ");
+        return `
+          <button type="button" class="galeria-thumb"
+                  data-original="${original}" data-alt="${escapeHtml(descricao)}"
+                  aria-label="Ampliar fotografia: ${escapeHtml(descricao)}">
+            <img src="${miniatura}" alt="${escapeHtml(descricao)}" loading="lazy" decoding="async"
+                 onerror="this.closest('.galeria-thumb').remove()" />
+            <span>${escapeHtml(etiqueta)}</span>
+          </button>`;
+      }).join("");
+    }
+
     function renderDiario() {
       renderFiltroActivo();
       renderBreadcrumbs();
       const cont = document.getElementById("diarioContenido");
       const countEl = document.getElementById("diarioCount");
       const nomeCat = navState.tipo ? obtenerNombreCategoria(navState.tipo).toLowerCase() : "";
+
+      if (navState.vista !== "formador") {
+        renderVistaGlobal(navState.vista, cont, countEl);
+        return;
+      }
 
       if (!navState.formador) {
         countEl.textContent = "";
@@ -1724,8 +2045,9 @@
       atualizarBarraProgresso();
       renderMetricasUC();
       renderStats();
-      renderCategorias();
+      atualizarNavegacaoDiario();
       renderDiario();
+      renderGaleriaRecentes();
       animarContadores();
     }
 
@@ -1743,7 +2065,8 @@
           estado_ucs: data.estado_ucs && typeof data.estado_ucs === "object" ? data.estado_ucs : {},
           orden_ucs_formador: data.orden_ucs_formador && typeof data.orden_ucs_formador === "object" ? data.orden_ucs_formador : {},
           catalogo_ucs: Array.isArray(data.catalogo_ucs) ? data.catalogo_ucs : [],
-          resumos_diarios: data.resumos_diarios && typeof data.resumos_diarios === "object" ? data.resumos_diarios : {}
+          resumos_diarios: data.resumos_diarios && typeof data.resumos_diarios === "object" ? data.resumos_diarios : {},
+          galeria_trabalhos: Array.isArray(data.galeria_trabalhos) ? data.galeria_trabalhos : []
         };
       } catch (err) {
         console.error("Erro ao carregar datos.json:", err);
@@ -1766,6 +2089,21 @@
         original.href = img.dataset.original || img.src;
         dialog.showModal();
       });
+      document.getElementById("galeriaTrabalhos")?.addEventListener("click", e => {
+        const boton = e.target.closest(".galeria-thumb");
+        if (!boton || !dialog || typeof dialog.showModal !== "function") return;
+        grande.src = boton.dataset.original;
+        grande.alt = boton.dataset.alt || "Trabalho realizado";
+        original.href = boton.dataset.original;
+        dialog.showModal();
+      });
+      const viewport = document.getElementById("galeriaViewport");
+      document.getElementById("galeriaAnterior")?.addEventListener("click", () => {
+        viewport?.scrollBy({ left: -viewport.clientWidth * 0.75, behavior: "smooth" });
+      });
+      document.getElementById("galeriaProxima")?.addEventListener("click", () => {
+        viewport?.scrollBy({ left: viewport.clientWidth * 0.75, behavior: "smooth" });
+      });
       const topo = document.getElementById("voltarTopo");
       window.addEventListener("scroll", () => topo?.classList.toggle("visivel", window.scrollY > 500), { passive: true });
       topo?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
@@ -1783,6 +2121,7 @@
 
     document.addEventListener("DOMContentLoaded", () => {
       inicializarAvatarWebp();
+      prepararNavegacaoDiario();
       prepararInteracoesGlobais();
       atualizarBarraProgresso();
       cargarDatos();
