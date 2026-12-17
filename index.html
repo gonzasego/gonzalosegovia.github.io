@@ -1794,7 +1794,16 @@
         const miniatura = codificarRuta(item.miniatura || item.ruta);
         const original = codificarRuta(item.ruta);
         const descricao = item.descricao_visual || "Trabalho elétrico realizado na formação";
-        const etiqueta = (item.categoria_visual || "Trabalho elétrico").replaceAll("_", " ");
+        const etiquetas = {
+          quadro_eletrico: "Quadro elétrico",
+          painel_montagem: "Painel de montagem",
+          instalacao_eletrica: "Instalação elétrica",
+          cablagem: "Cablagem",
+          medicao_ensaio: "Medição e ensaio",
+          equipamento: "Equipamento",
+          outro_tecnico: "Trabalho técnico"
+        };
+        const etiqueta = etiquetas[item.categoria_visual] || "Trabalho elétrico";
         return `
           <button type="button" class="galeria-thumb"
                   data-original="${original}" data-alt="${escapeHtml(descricao)}"
