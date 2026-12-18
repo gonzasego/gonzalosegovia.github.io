@@ -833,9 +833,9 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 14px;
-      transition: opacity 0.35s ease, transform 0.35s ease;
+      transition: opacity 0.7s ease;
     }
-    .gallery-grid.is-transitioning { opacity: 0; transform: translateY(6px); }
+    .gallery-grid.is-transitioning { opacity: 0; }
     #trabalhosSection.is-hidden { display: none; }
     .gallery-item {
       position: relative; display: block;
@@ -2470,8 +2470,8 @@
       window.clearTimeout(state.galleryTransitionTimer);
       state.galleryTransitionTimer = window.setTimeout(() => {
         renderGallery();
-        grid.classList.remove("is-transitioning");
-      }, 180);
+        requestAnimationFrame(() => grid.classList.remove("is-transitioning"));
+      }, 700);
     }
 
     function hideWorksSection() {
