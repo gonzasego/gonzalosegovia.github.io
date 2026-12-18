@@ -21,8 +21,9 @@ def sha256_ficheiro(caminho: Path) -> str:
     return digest.hexdigest()
 
 
-def gerar_miniatura(origem: Path) -> bool:
+def gerar_miniatura(origem: Path, validas: set[str]) -> bool:
     identificador = sha256_ficheiro(origem)
+    validas.add(f"{identificador}.webp")
     destino = DESTINO / f"{identificador}.webp"
     if destino.exists() and destino.stat().st_mtime >= origem.stat().st_mtime:
         return False
@@ -45,14 +46,27 @@ def main() -> None:
         print(f"[INFO] {RAIZ} não existe; não há fotografias para miniaturizar.")
         return
     total = criadas = 0
+    validas: set[str] = set()
     for origem in sorted(RAIZ.rglob("*")):
         if not origem.is_file() or origem.suffix.lower() not in EXTENSOES:
             continue
         if any(p.lower() in {"miniaturas", "thumbnails"} for p in origem.parts):
             continue
         total += 1
-        criadas += int(gerar_miniatura(origem))
-    print(f"[OK] {criadas} miniaturas WebP criadas/atualizadas; {total} imagens analisadas.")
+        criadas += int(gerar_miniatura(origem, validas))
+    # Apagar miniaturas órfãs: quando uma fotografia é substituída (por
+    # exemplo, pela cópia com rostos difuminados), o hash muda e a
+    # miniatura antiga ficaria publicada no repo com a cara visível.
+    # Só apaga se houve imagens analisadas, para nunca esvaziar a pasta
+    # por engano se Formacao_IEFP estiver vazia ou em falta.
+    apagadas = 0
+    if total > 0:
+        for miniatura in DESTINO.glob("*.webp"):
+            if miniatura.name not in validas:
+                miniatura.unlink()
+                apagadas += 1
+    print(f"[OK] {criadas} miniaturas WebP criadas/atualizadas; "
+          f"{apagadas} órfãs apagadas; {total} imagens analisadas.")
 
 
 if __name__ == "__main__":
