@@ -1057,6 +1057,55 @@
     :root[data-theme="dark"] .gallery-item { background: #334155; }
     :root[data-theme="dark"] .carousel-dots span { background: #475569; }
     :root[data-theme="dark"] .carousel-dots span.active { background: #93c5fd; }
+
+    /* ---------- Visor de fotos (lightbox) ---------- */
+    .evidence-thumb img { cursor: zoom-in; }
+    .lightbox {
+      position: fixed; inset: 0; z-index: 1000;
+      background: rgba(4, 18, 36, 0.92);
+      display: none; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 18px; box-sizing: border-box;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-stage {
+      position: relative; max-width: min(1100px, 96vw);
+      width: 100%; text-align: center;
+    }
+    .lightbox-img {
+      max-width: 100%; max-height: 72vh; border-radius: 14px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.5); background: #0b2948;
+    }
+    .lightbox-caption { color: #fff; font-weight: 700; margin-top: 12px; font-size: 0.95rem; }
+    .lightbox-counter { color: rgba(255,255,255,0.75); font-size: 0.82rem; margin-top: 2px; }
+    .lightbox-btn {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 44px; height: 44px; border-radius: 50%; border: none;
+      background: rgba(0,0,0,0.5); color: #fff; font-size: 22px;
+      cursor: pointer; z-index: 2;
+    }
+    .lightbox-btn:hover { background: rgba(0,0,0,0.75); }
+    .lightbox-prev { left: 8px; } .lightbox-next { right: 8px; }
+    .lightbox-close {
+      position: absolute; top: -6px; right: -6px; transform: none;
+      width: 38px; height: 38px; font-size: 17px;
+    }
+    .lightbox-thumbs {
+      display: flex; gap: 8px; margin-top: 14px; max-width: min(1100px, 96vw);
+      overflow-x: auto; padding: 4px; box-sizing: border-box;
+    }
+    .lightbox-thumbs button {
+      flex: 0 0 auto; width: 92px; height: 60px; padding: 0;
+      border-radius: 8px; overflow: hidden; cursor: pointer;
+      border: 3px solid transparent; background: #0b2948;
+    }
+    .lightbox-thumbs button.active { border-color: #f59e0b; }
+    .lightbox-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    @media (max-width: 620px) {
+      .lightbox-img { max-height: 62vh; }
+      .lightbox-thumbs button { width: 68px; height: 46px; }
+      .lightbox-btn { width: 38px; height: 38px; }
+    }
   </style>
 </head>
 <body>
@@ -1264,6 +1313,18 @@
     </div>
   </footer>
 
+  
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visor de fotografias">
+    <div class="lightbox-stage">
+      <button type="button" class="lightbox-btn lightbox-prev" id="lightboxPrev" aria-label="Anterior">&#8249;</button>
+      <img class="lightbox-img" id="lightboxImg" alt="" />
+      <button type="button" class="lightbox-btn lightbox-next" id="lightboxNext" aria-label="Seguinte">&#8250;</button>
+      <button type="button" class="lightbox-btn lightbox-close" id="lightboxClose" aria-label="Fechar">&#10005;</button>
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+      <div class="lightbox-counter" id="lightboxCounter"></div>
+    </div>
+    <div class="lightbox-thumbs" id="lightboxThumbs"></div>
+  </div>
   <script>
     const CATALOGO_FALLBACK = [
       { codigo: "UC00493", descricao: "Trabalhos em altura em estruturas e plataformas", horas: 25 },
@@ -2236,7 +2297,7 @@
           let mediaHtml;
           if (cat === "imagem") {
             const miniatura = item.miniatura ? codificarRuta(item.miniatura) : ruta;
-            mediaHtml = `<img src="${miniatura}" alt="${esc(t("Fotografia de evidência"))}" loading="lazy" decoding="async" onerror="this.remove()" />`;
+            mediaHtml = `<img src="${miniatura}" data-lightbox-src="${ruta}" data-lightbox-thumb="${miniatura}" alt="${esc(t("Fotografia de evidência"))}" loading="lazy" decoding="async" onerror="this.remove()" />`;
           } else if (cat === "video") {
             mediaHtml = `<video src="${ruta}" controls preload="metadata" playsinline></video>`;
           } else {
@@ -2265,6 +2326,62 @@
         }).join("")
       }</div>`;
     }
+
+
+    /* ---------- Visor de fotos (lightbox) ---------- */
+    const lightboxState = { items: [], index: 0 };
+    function openLightbox(items, index) {
+      if (!items || !items.length) return;
+      lightboxState.items = items;
+      lightboxState.index = Math.max(0, Math.min(index || 0, items.length - 1));
+      renderLightbox();
+      document.getElementById("lightbox").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+    function stepLightbox(delta) {
+      const n = lightboxState.items.length;
+      if (!n) return;
+      lightboxState.index = (lightboxState.index + delta + n) % n;
+      renderLightbox();
+    }
+    function renderLightbox() {
+      const item = lightboxState.items[lightboxState.index];
+      if (!item) return;
+      const img = document.getElementById("lightboxImg");
+      img.src = item.src;
+      img.alt = item.label || "";
+      document.getElementById("lightboxCaption").textContent = item.label || "";
+      document.getElementById("lightboxCounter").textContent =
+        (lightboxState.index + 1) + " / " + lightboxState.items.length;
+      const thumbs = document.getElementById("lightboxThumbs");
+      thumbs.innerHTML = lightboxState.items.map((it, j) =>
+        `<button type="button" data-j="${j}" class="${j === lightboxState.index ? "active" : ""}" aria-label="${j + 1}"><img src="${it.thumb || it.src}" alt="" loading="lazy" /></button>`
+      ).join("");
+      thumbs.querySelectorAll("button").forEach(b => {
+        b.addEventListener("click", () => {
+          lightboxState.index = Number(b.dataset.j);
+          renderLightbox();
+        });
+      });
+      const active = thumbs.querySelector("button.active");
+      if (active) active.scrollIntoView({ block: "nearest", inline: "center" });
+    }
+    document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+    document.getElementById("lightboxPrev").addEventListener("click", () => stepLightbox(-1));
+    document.getElementById("lightboxNext").addEventListener("click", () => stepLightbox(1));
+    document.getElementById("lightbox").addEventListener("click", e => {
+      if (e.target.id === "lightbox") closeLightbox();
+    });
+    document.addEventListener("keydown", e => {
+      if (!document.getElementById("lightbox").classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowLeft") stepLightbox(-1);
+      else if (e.key === "ArrowRight") stepLightbox(1);
+    });
 
     /* ---------- Gallery ---------- */
     function getGalleryItems() {
@@ -2296,12 +2413,13 @@
       const start = state.galleryPage * perPage;
       const slice = items.slice(start, start + perPage);
 
-      grid.innerHTML = slice.map(item => {
+      grid.innerHTML = slice.map((item, pos) => {
         const imgSrc = codificarRuta(item.miniatura || item.ruta);
         const linkHref = codificarRuta(item.ruta || item.miniatura);
+        const globalIndex = start + pos;
         const label = extrairCodigoUC(item.uc) || item.formador || (language === "en" ? "Practical work" : (language === "es" ? "Trabajo práctico" : "Trabalho prático"));
         return `
-          <a class="gallery-item" href="${linkHref}" target="_blank" rel="noopener">
+          <a class="gallery-item" href="${linkHref}" data-lightbox-gallery="${globalIndex}">
             <img src="${imgSrc}" alt="${esc(item.archivo || label)}" loading="lazy" />
             <span class="gallery-caption">${esc(label)} • ${esc(translateSession(item.sessao || ""))}</span>
           </a>
@@ -2312,6 +2430,16 @@
         `<span class="${idx === state.galleryPage ? "active" : ""}" data-page="${idx}"></span>`
       ).join("");
 
+      grid.querySelectorAll("[data-lightbox-gallery]").forEach(a => {
+        a.addEventListener("click", e => {
+          e.preventDefault();
+          openLightbox(items.map(it => ({
+            src: codificarRuta(it.ruta || it.miniatura),
+            thumb: codificarRuta(it.miniatura || it.ruta),
+            label: (extrairCodigoUC(it.uc) || it.formador || "") + " \u2022 " + translateSession(it.sessao || "")
+          })), Number(a.dataset.lightboxGallery));
+        });
+      });
       dots.querySelectorAll("span").forEach(dot => {
         dot.addEventListener("click", () => {
           transitionGalleryTo(Number(dot.dataset.page));
