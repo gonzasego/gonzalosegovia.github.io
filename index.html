@@ -1062,7 +1062,7 @@
     .evidence-thumb img { cursor: zoom-in; }
     .lightbox {
       position: fixed; inset: 0; z-index: 1000;
-      background: rgba(4, 18, 36, 0.92);
+      background: rgba(0, 0, 0, 0.94);
       display: none; flex-direction: column;
       align-items: center; justify-content: center;
       padding: 18px; box-sizing: border-box;
@@ -1074,7 +1074,7 @@
     }
     .lightbox-img {
       max-width: 100%; max-height: 72vh; border-radius: 14px;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.5); background: #0b2948;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.5); background: transparent;
     }
     .lightbox-caption { color: #fff; font-weight: 700; margin-top: 12px; font-size: 0.95rem; }
     .lightbox-counter { color: rgba(255,255,255,0.75); font-size: 0.82rem; margin-top: 2px; }
@@ -1097,7 +1097,7 @@
     .lightbox-thumbs button {
       flex: 0 0 auto; width: 92px; height: 60px; padding: 0;
       border-radius: 8px; overflow: hidden; cursor: pointer;
-      border: 3px solid transparent; background: #0b2948;
+      border: 3px solid transparent; background: #111;
     }
     .lightbox-thumbs button.active { border-color: #f59e0b; }
     .lightbox-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
