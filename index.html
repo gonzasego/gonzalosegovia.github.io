@@ -2325,6 +2325,16 @@
           `;
         }).join("")
       }</div>`;
+      const fotosSesion = Array.from(cont.querySelectorAll("img[data-lightbox-src]"));
+      fotosSesion.forEach((imgEl, pos) => {
+        imgEl.addEventListener("click", () => {
+          openLightbox(fotosSesion.map(el => ({
+            src: el.dataset.lightboxSrc,
+            thumb: el.dataset.lightboxThumb,
+            label: translateSession(state.sesion || "")
+          })), pos);
+        });
+      });
     }
 
 
