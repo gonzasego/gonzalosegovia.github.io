@@ -32,7 +32,7 @@ MODEL_DELAY_SECONDS = {
 }
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".bmp", ".gif", ".heic", ".tif", ".tiff"}
 MAX_IMAGE_SIDE = 1280
-MAX_CLASSIFICATIONS_PER_RUN = 20
+MAX_CLASSIFICATIONS_PER_RUN = 60
 
 PROMPT = """
 És um avaliador visual de evidências práticas de uma formação de Técnico de
