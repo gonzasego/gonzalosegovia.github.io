@@ -18,26 +18,21 @@ from typing import Any
 from PIL import Image, ImageOps, UnidentifiedImageError
 from google import genai
 from google.genai import types
-from pillow_heif import register_heif_opener
 
 ROOT = Path.cwd()
 DATA_FILE = ROOT / "datos.json"
 CACHE_FILE = ROOT / "cache_galeria.json"
-MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash-lite"]
+MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.8-flash"]
 # Intervalos conservadores por modelo para reduzir erros 429 em projetos com
 # limites gratuitos. O último modelo tem uma quota típica mais baixa.
 MODEL_DELAY_SECONDS = {
     "gemini-3.5-flash-lite": 4.2,
     "gemini-3.1-flash-lite": 4.2,
-    "gemini-2.5-flash-lite": 4.2,
+    "gemini-3.8-flash": 12.5,
 }
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".bmp", ".gif", ".heic", ".tif", ".tiff"}
 MAX_IMAGE_SIDE = 1280
-MAX_GALLERY_ITEMS = 16
-MAX_ITEMS_PER_SESSION = 2
-MIN_INTEREST = 4
-
-register_heif_opener()
+MAX_CLASSIFICATIONS_PER_RUN = 20
 
 PROMPT = """
 És um avaliador visual de evidências práticas de uma formação de Técnico de
@@ -67,15 +62,9 @@ ATENÇÃO: uma placa física de montagem com componentes e fios é um trabalho a
 INCLUIR; uma pizarra/quadro branco com escrita é para EXCLUIR. Não confundir os
 dois casos. Não inventes detalhes que não sejam visíveis.
 
-Classifica o interesse visual de 1 a 5: 1 = irrelevante, 2 = pouco claro,
-3 = comum, 4 = trabalho prático claro e interessante, 5 = evidência
-especialmente informativa e bem apresentada. Só incluir fotografias com
-pontuação 4 ou 5.
-
 Responde exclusivamente com JSON válido, sem markdown, com esta estrutura:
 {
   "incluir": true,
-  "interesse": 4,
   "categoria": "quadro_eletrico",
   "descricao": "Descrição curta em português de Portugal"
 }
@@ -83,14 +72,13 @@ Responde exclusivamente com JSON válido, sem markdown, com esta estrutura:
 Categorias permitidas: quadro_eletrico, montagem_placa, instalacao, cablagem,
 excluir. Se não houver certeza suficiente, define incluir=false e categoria=excluir.
 """.strip()
-PROMPT_HASH = hashlib.sha256(f"{PROMPT}\nminimum-interest={MIN_INTEREST}".encode("utf-8")).hexdigest()
+PROMPT_HASH = hashlib.sha256(PROMPT.encode("utf-8")).hexdigest()
 
 
 def load_json(path: Path, default: Any) -> Any:
     try:
         return json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as error:
-        print(f"[AVISO] Não foi possível ler {path.name}: {error}")
+    except (OSError, json.JSONDecodeError):
         return default
 
 
@@ -134,21 +122,13 @@ def parse_model_response(text: str) -> dict[str, Any] | None:
         return None
     if not isinstance(result, dict) or not isinstance(result.get("incluir"), bool):
         return None
-    interest = result.get("interesse")
-    if type(interest) is not int or not 1 <= interest <= 5:
-        return None
     allowed = {"quadro_eletrico", "montagem_placa", "instalacao", "cablagem", "excluir"}
     category = result.get("categoria", "excluir")
     if category not in allowed:
         category = "excluir"
-    include = result["incluir"] and interest >= MIN_INTEREST and category != "excluir"
+    include = result["incluir"] and category != "excluir"
     description = str(result.get("descricao", ""))[:180].strip()
-    return {
-        "incluir": include,
-        "interesse": interest,
-        "categoria": category if include else "excluir",
-        "descricao": description,
-    }
+    return {"incluir": include, "categoria": category if include else "excluir", "descricao": description}
 
 
 def classify_image(client: genai.Client, path: Path) -> tuple[dict[str, Any], str] | None:
@@ -182,41 +162,12 @@ def relative_path(value: str) -> Path:
     return path if path.is_absolute() else ROOT / path
 
 
-def select_gallery(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    ordered = sorted(
-        items,
-        key=lambda item: (
-            int(item.get("interesse_visual") or 0),
-            str(item.get("fecha") or ""),
-            str(item.get("ruta") or ""),
-        ),
-        reverse=True,
-    )
-    gallery: list[dict[str, Any]] = []
-    session_counts: dict[str, int] = {}
-    for item in ordered:
-        session_key = "||".join(str(item.get(field) or "") for field in ("formador", "uc", "sessao"))
-        if not session_key.strip("|"):
-            session_key = str(item.get("ruta") or "")
-        if session_counts.get(session_key, 0) >= MAX_ITEMS_PER_SESSION:
-            continue
-        gallery.append(item)
-        session_counts[session_key] = session_counts.get(session_key, 0) + 1
-        if len(gallery) >= MAX_GALLERY_ITEMS:
-            break
-    return gallery
-
-
 def main() -> int:
     if not DATA_FILE.is_file():
         print("[ERRO] datos.json não existe. Executa primeiro scripts/analizar_archivos.py.")
         return 1
 
-    try:
-        data = json.loads(DATA_FILE.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as error:
-        print(f"[ERRO] Não foi possível ler {DATA_FILE.name}: {error}")
-        return 1
+    data = load_json(DATA_FILE, {})
     if not isinstance(data, dict):
         print("[ERRO] datos.json não contém um objeto JSON válido.")
         return 1
@@ -228,8 +179,10 @@ def main() -> int:
 
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
-        print("[ERRO] GEMINI_API_KEY não está definida; a galeria existente foi preservada.")
-        return 1
+        print("[AVISO] GEMINI_API_KEY não está definida; galeria não foi classificada.")
+        data["galeria_trabalhos"] = []
+        write_json_atomic(DATA_FILE, data)
+        return 0
 
     cache = load_json(CACHE_FILE, {})
     if not isinstance(cache, dict):
@@ -238,28 +191,23 @@ def main() -> int:
     client = genai.Client(api_key=api_key)
     selected: list[dict[str, Any]] = []
     seen_hashes: set[str] = set()
-    failures: list[str] = []
     photos = [item for item in entries if isinstance(item, dict) and (item.get("tipo") == "imagem" or Path(str(item.get("ruta", ""))).suffix.lower() in IMAGE_EXTENSIONS)]
     print(f"[INFO] Fotografias encontradas para avaliação: {len(photos)}")
 
+    classifications_attempted = 0
+    has_deferred_photos = False
     for index, item in enumerate(photos, start=1):
         route_text = str(item.get("ruta", "")).strip()
         if not route_text:
-            failures.append(f"entrada de imagem {index} sem caminho")
             continue
         path = relative_path(route_text)
-        if path.suffix.lower() not in IMAGE_EXTENSIONS:
-            failures.append(f"formato de imagem não suportado: {path}")
-            continue
-        if not path.is_file():
-            failures.append(f"ficheiro de imagem não encontrado: {path}")
+        if not path.is_file() or path.suffix.lower() not in IMAGE_EXTENSIONS:
             continue
 
         try:
             image_hash = sha256_file(path)
         except OSError as error:
             print(f"[AVISO] Não foi possível calcular hash de {path}: {error}")
-            failures.append(str(path))
             continue
 
         if image_hash in seen_hashes:
@@ -272,10 +220,15 @@ def main() -> int:
             or classification.get("status") != "done"
             or classification.get("prompt_hash") != PROMPT_HASH
         ):
+            if classifications_attempted >= MAX_CLASSIFICATIONS_PER_RUN:
+                has_deferred_photos = True
+                continue
+
+            classifications_attempted += 1
             print(f"[INFO] A avaliar fotografia {index}/{len(photos)}: {path.name}")
             classified = classify_image(client, path)
             if classified is None:
-                failures.append(str(path))
+                # Não guardar falhas: a imagem poderá ser tentada novamente na próxima execução.
                 continue
             result, used_model = classified
             classification = {"status": "done", "prompt_hash": PROMPT_HASH, **result}
@@ -297,22 +250,20 @@ def main() -> int:
             "miniatura": thumbnail,
             "categoria_visual": classification.get("categoria", "trabalho_eletrico"),
             "descricao_visual": classification.get("descricao", "Trabalho prático realizado na formação"),
-            "interesse_visual": classification.get("interesse", 0),
         })
 
-    if failures:
-        print(f"[ERRO] {len(failures)} fotografia(s) ficaram por classificar; a galeria existente foi preservada.")
-        for path in failures:
-            print(f"  - {path}")
-        return 1
-
-    gallery = select_gallery(selected)
-    data["galeria_trabalhos"] = gallery
+    selected.sort(key=lambda item: str(item.get("fecha") or ""), reverse=True)
+    data["galeria_trabalhos"] = selected
     write_json_atomic(DATA_FILE, data)
     write_json_atomic(CACHE_FILE, cache)
 
-    print(f"[OK] Galeria atualizada com {len(gallery)} fotografias selecionadas por interesse visual.")
+    print(f"[OK] Galeria atualizada com {len(selected)} fotografias selecionadas.")
     print(f"[OK] Cache visual guardado em {CACHE_FILE.name} ({len(cache)} classificações).")
+    if has_deferred_photos:
+        print(
+            f"[INFO] Limite de {MAX_CLASSIFICATIONS_PER_RUN} classificações por execução "
+            "atingido; as fotografias restantes serão processadas numa próxima execução."
+        )
     return 0
 
 
