@@ -20,6 +20,7 @@ O diário é mantido por **Gonzalo Segovia** e documenta o seu percurso de apren
 - Navegação hierárquica por formador, UC, sessão e evidência.
 - Consulta de fotografias, vídeos e documentos originais.
 - Miniaturas WebP para fotografias, mantendo os ficheiros originais.
+- Galeria de trabalhos práticos selecionada por análise visual, sem quadros brancos com apontamentos ou imagens sem interesse.
 - Resumos de sessões gerados a partir das evidências e dos excertos documentais disponíveis.
 - Catálogo de UCs com estados `concluida`, `em_processo` e `por_iniciar`.
 - Indicadores calculados a partir de `datos.json`.
@@ -52,6 +53,7 @@ O diário é mantido por **Gonzalo Segovia** e documenta o seu percurso de apren
 │   └── miniaturas/
 ├── scripts/
 │   ├── analizar_archivos.py
+│   ├── classificar_galeria.py
 │   ├── gerar_miniaturas.py
 │   └── convertir_imagenes_webp.py
 ├── 404.html
@@ -60,10 +62,13 @@ O diário é mantido por **Gonzalo Segovia** e documenta o seu percurso de apren
 ├── index.html
 ├── perfil.jpg
 ├── requirements.txt
+├── resumos-i18n.json
 └── version.txt
 ```
 
-`Formacao_IEFP/` é a origem dos ficheiros de formação. A estrutura interna deve conservar os nomes de pastas utilizados para identificar formadores, UCs e sessões. O arquivo original disponibilizado para esta revisão não continha os ficheiros dessa pasta; o marcador `.gitkeep` apenas preserva a estrutura. Antes de publicar, mantenha/restaure os ficheiros originais de evidência a partir da cópia de segurança.
+`resumos-i18n.json` contém as traduções usadas pelo índice. `cache_galeria.json` é gerado pelo classificador e preserva as avaliações entre execuções.
+
+`Formacao_IEFP/` é a origem dos ficheiros de formação. A estrutura interna deve conservar os nomes de pastas utilizados para identificar formadores, UCs e sessões. Mantenha os ficheiros originais de evidência nessa estrutura, pois são a fonte usada para regenerar `datos.json`.
 
 ## Como funciona o processamento
 
@@ -81,7 +86,11 @@ As fotografias podem ser enviadas ao Gemini para análise visual. O texto extra�
 
 O JSON público não inclui o hash individual dos ficheiros. Os hashes continuam a ser utilizados internamente para as assinaturas das evidências e para identificar miniaturas.
 
-### 3. Resumos com IA
+### 3. Seleção de fotografias para a galeria
+
+Depois de atualizar `datos.json`, o workflow executa `scripts/classificar_galeria.py`. O Gemini avalia se cada imagem mostra um trabalho prático nítido e interessante; rejeita quadros brancos com apontamentos, esquemas isolados e fotografias sem contexto técnico. Só imagens com interesse visual elevado entram em `galeria_trabalhos`. A seleção prioriza as imagens mais interessantes, limita a duas fotografias por sessão e a 16 no total. `cache_galeria.json` evita reanálises e é atualizado quando muda o critério de classificação. Se `Formacao_IEFP/` não contiver ficheiros de evidência suportados, o workflow ignora a geração e preserva o `datos.json` publicado.
+
+### 4. Resumos com IA
 
 O Gemini é o fornecedor principal. Se não estiver disponível, se ocorrer um erro ou se a resposta não cumprir os critérios mínimos, o processamento tenta recorrer ao Groq.
 
